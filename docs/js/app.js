@@ -309,10 +309,15 @@
       speech = `${t("extraCare")} ${speech}`;
     }
 
-    // Play result clip (ElevenLabs pre-recorded for Find Medicine tab), then auto-play safety.mp3
-    await global.DawaSpeech.speak(speech, code, med.id, "medicine", () => {
-      global.DawaSpeech.playClip(shortLang, "safety");
-    });
+    // Play allergy alert first if matched, otherwise play medicine result -> safety.mp3
+    const playSafety = () => global.DawaSpeech.playClip(shortLang, "safety");
+    if (allergyHit && hasClip) {
+      await global.DawaSpeech.speak(t("allergyAlert", { salt: allergyHit.name }), code, null, "medicine", () => {
+        global.DawaSpeech.speak(speech, code, med.id, "medicine", playSafety);
+      });
+    } else {
+      await global.DawaSpeech.speak(speech, code, allergyHit ? null : med.id, "medicine", playSafety);
+    }
   }
 
   function getActiveMicLangCode() {
@@ -371,6 +376,7 @@
           state.retryCount += 1;
           $("voice-status").textContent = t("retryAudio");
           $("voice-status").classList.remove("hidden");
+          global.DawaSpeech.speak(t("retryAudio"), global.DAWAVANI_I18N[state.lang].code, "retry", "medicine");
         } else {
           global.DawaSpeech.playClip(state.lang, "error");
         }
@@ -495,7 +501,10 @@
     // Offline indicator
     const syncOnline = () => $("offline-banner").classList.toggle("hidden", navigator.onLine);
     window.addEventListener("online", syncOnline);
-    window.addEventListener("offline", syncOnline);
+    window.addEventListener("offline", () => {
+      syncOnline();
+      global.DawaSpeech.playClip(state.lang, "offline");
+    });
     syncOnline();
 
     // Theme toggle
@@ -514,8 +523,8 @@
       btn.onclick = () => {
         state.forceEnglishMic = false;
         $("btn-say-english").classList.remove("active");
-        applyLanguage(btn.dataset.lang, true);
         showScreen("screen-listen");
+        applyLanguage(btn.dataset.lang, true);
       };
     });
 

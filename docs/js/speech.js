@@ -6,31 +6,45 @@
 */
 (function (global) {
   let activeAudio = null;
+  let activeUtterance = null;
   let activeRecognition = null;
   let audioManifest = {};
+  let manifestLoaded = false;
+  let speakSeq = 0; // monotonic token to cancel stale async speaks
   // In-memory session cache: avoids re-calling Sarvam/ElevenLabs for repeated phrases
   const sessionTtsCache = new Map();
 
-  fetch("audio/index.json")
+  const manifestReady = fetch("audio/index.json")
     .then((r) => (r.ok ? r.json() : {}))
     .then((m) => {
       audioManifest = m || {};
+      manifestLoaded = true;
       // Pre-cache offline clips for all 3 languages immediately
       ["hi", "en", "mr"].forEach((lang) => {
         const key = `${lang}/offline`;
         if (audioManifest[key]) {
           const a = new Audio(`audio/${audioManifest[key]}`);
-          a.load(); // prime browser cache
+          a.preload = "auto";
+          a.load();
         }
       });
     })
-    .catch(() => { audioManifest = {}; });
+    .catch(() => {
+      audioManifest = {};
+      manifestLoaded = true;
+    });
 
   /* ─── Core audio helpers ─── */
 
   function stopSpeaking() {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    speakSeq += 1;
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
     if (activeAudio) {
+      activeAudio.onended = null;
+      activeAudio.onerror = null;
       activeAudio.pause();
       activeAudio = null;
     }
@@ -47,71 +61,82 @@
    * Play an audio URL; call fallbackFn if the Audio element errors.
    * Returns the Audio element so callers can chain .onended.
    */
-  function playUrl(url, fallbackFn, onEnded) {
+  function playUrl(url, fallbackFn, onEnded, mySeq) {
+    if (mySeq !== undefined && mySeq !== speakSeq) return null;
     const audio = new Audio(url);
     activeAudio = audio;
-    audio.onended = () => {
+    let settled = false;
+    const done = (fn) => {
+      if (settled) return;
+      settled = true;
       if (activeAudio === audio) activeAudio = null;
-      if (onEnded) onEnded();
+      if (mySeq !== undefined && mySeq !== speakSeq) return;
+      if (fn) fn();
     };
-    audio.onerror = () => {
-      if (activeAudio === audio) activeAudio = null;
-      if (fallbackFn) fallbackFn();
-      else if (onEnded) onEnded();
-    };
-    audio.play().catch(() => {
-      if (activeAudio === audio) activeAudio = null;
-      if (fallbackFn) fallbackFn();
-      else if (onEnded) onEnded();
-    });
+    audio.onended = () => done(onEnded);
+    audio.onerror = () => done(fallbackFn || onEnded);
+    audio.play().catch(() => done(fallbackFn || onEnded));
     return audio;
   }
 
   /**
-   * Play a named pre-recorded clip from the manifest (e.g. "safety", "error").
-   * Returns the Audio element (or null if clip not found).
+   * Play a named pre-recorded clip from the manifest (e.g. "safety", "error", "offline").
+   * Stops any current speech first to prevent overlap.
    */
-  function playClip(lang, clipKey) {
-    const manifestKey = `${lang}/${clipKey}`;
+  async function playClip(lang, clipKey, onEnded) {
+    stopSpeaking();
+    const mySeq = speakSeq;
+    if (!manifestLoaded) await manifestReady;
+    if (mySeq !== speakSeq) return null;
+
+    const shortLang = (lang || "hi").split("-")[0];
+    const manifestKey = `${shortLang}/${clipKey}`;
     if (audioManifest[manifestKey]) {
-      return playUrl(`audio/${audioManifest[manifestKey]}`, null);
+      return playUrl(`audio/${audioManifest[manifestKey]}`, null, onEnded, mySeq);
     }
+    if (onEnded) onEnded();
     return null;
   }
 
   /* ─── Provider-aware speak ─── */
 
   /**
-   * speak(text, langCode, audioKey, tab)
+   * speak(text, langCode, audioKey, tab, onEnded)
    *   tab: "medicine" (default) | "advisor"
-   *
-   * Find Medicine tab (tab="medicine"):
-   *   1. Pre-recorded ElevenLabs clip in docs/audio/  (0 API, 0ms latency)
-   *   2. Session TTS cache
-   *   3. Sarvam AI live TTS (cached for replay)
-   *   4. Browser speechSynthesis fallback
-   *
-   * Health Advisor tab (tab="advisor"):
-   *   1. Session TTS cache (Sarvam audio already generated this session)
-   *   2. Sarvam AI live TTS (bulbul:v3)
-   *   3. Browser speechSynthesis fallback
    */
   async function speak(text, langCode, audioKey, tab, onEnded) {
     stopSpeaking();
+    const mySeq = speakSeq;
     const cleanText = (text || "").trim();
-    if (!cleanText) return;
+    if (!cleanText && !audioKey) {
+      if (onEnded) onEnded();
+      return;
+    }
+
+    if (!manifestLoaded) await manifestReady;
+    if (mySeq !== speakSeq) return;
+
     const shortLang = (langCode || "hi-IN").split("-")[0];
     const isAdvisorTab = tab === "advisor";
 
     const playSynth = () => {
-      if (!("speechSynthesis" in window)) {
+      if (mySeq !== speakSeq) return;
+      if (!cleanText || !("speechSynthesis" in window)) {
         if (onEnded) onEnded();
         return;
       }
       const utter = new SpeechSynthesisUtterance(cleanText);
+      activeUtterance = utter;
       utter.lang = langCode;
       utter.rate = 0.95;
-      if (onEnded) utter.onend = onEnded;
+      utter.onend = () => {
+        if (activeUtterance === utter) activeUtterance = null;
+        if (mySeq === speakSeq && onEnded) onEnded();
+      };
+      utter.onerror = () => {
+        if (activeUtterance === utter) activeUtterance = null;
+        if (mySeq === speakSeq && onEnded) onEnded();
+      };
       const voices = window.speechSynthesis.getVoices();
       const exact = voices.find((v) => v.lang.toLowerCase() === (langCode || "").toLowerCase());
       const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(shortLang));
@@ -123,14 +148,15 @@
     if (isAdvisorTab) {
       const cacheKey = `${shortLang}::${cleanText.toLowerCase()}`;
       if (sessionTtsCache.has(cacheKey)) {
-        playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded);
+        playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded, mySeq);
         return;
       }
       if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
         const uri = await global.DawaSarvam.synthesizeSpeech(cleanText, langCode);
+        if (mySeq !== speakSeq) return;
         if (uri) {
           sessionTtsCache.set(cacheKey, uri);
-          playUrl(uri, playSynth, onEnded);
+          playUrl(uri, playSynth, onEnded, mySeq);
           return;
         }
       }
@@ -142,23 +168,24 @@
     // 1. Pre-recorded clip in docs/audio/ (ElevenLabs voices)
     const manifestKey = audioKey ? `${shortLang}/${audioKey}` : null;
     if (manifestKey && audioManifest[manifestKey]) {
-      playUrl(`audio/${audioManifest[manifestKey]}`, playSynth, onEnded);
+      playUrl(`audio/${audioManifest[manifestKey]}`, playSynth, onEnded, mySeq);
       return;
     }
 
     // 2. Session TTS cache
     const cacheKey = `${shortLang}::${cleanText.toLowerCase()}`;
     if (sessionTtsCache.has(cacheKey)) {
-      playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded);
+      playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded, mySeq);
       return;
     }
 
     // 3. Sarvam live TTS (fallback for Find Medicine if no clip)
     if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
       const uri = await global.DawaSarvam.synthesizeSpeech(cleanText, langCode);
+      if (mySeq !== speakSeq) return;
       if (uri) {
         sessionTtsCache.set(cacheKey, uri);
-        playUrl(uri, playSynth, onEnded);
+        playUrl(uri, playSynth, onEnded, mySeq);
         return;
       }
     }
@@ -167,37 +194,8 @@
     playSynth();
   }
 
-  /**
-   * Play safety.mp3 after a medicine result clip ends.
-   * Pass the Audio element returned by speak() result chain.
-   * If audioEl is null (no pre-recorded clip), schedule after a short delay.
-   */
-  function playSafetyAfter(audioEl, lang) {
-    if (audioEl && audioEl.duration > 0) {
-      audioEl.onended = () => playClip(lang, "safety");
-    } else if (audioEl) {
-      // duration not known yet — wait for loadedmetadata
-      audioEl.addEventListener("loadedmetadata", () => {
-        audioEl.onended = () => playClip(lang, "safety");
-      }, { once: true });
-      // also cover the case duration is never known (short clip)
-      setTimeout(() => {
-        if (!audioEl.paused) return; // still playing, onended will fire
-        playClip(lang, "safety");
-      }, 4000);
-    } else {
-      // No audio element (synth path) — just play after a fixed delay
-      setTimeout(() => playClip(lang, "safety"), 4500);
-    }
-  }
-
   /* ─── SpeechRecognition listener ─── */
 
-  /**
-   * Fluent voice listener:
-   * - Zero competing getUserMedia stream (eliminates audio lockouts)
-   * - continuous=true + interimResults=true with 1.2s-1.8s post-speech auto-finalize timer
-   */
   function listen(langCode, callbacks = {}) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
@@ -318,7 +316,6 @@
   global.DawaSpeech = {
     speak,
     playClip,
-    playSafetyAfter,
     stopSpeaking,
     stopListening,
     listen,

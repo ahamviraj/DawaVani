@@ -98,7 +98,7 @@
         const msg = item.langCode.startsWith("hi")
           ? `दवाई का समय हो गया है: ${item.medicineName}। लेने के बाद हो गया बोलें।`
           : `Time to take your medicine: ${item.medicineName}. Say done after taking it.`;
-        global.DawaSpeech.speak(msg, item.langCode);
+        global.DawaSpeech.speak(msg, item.langCode, "alarm", "medicine");
       }
     };
 
