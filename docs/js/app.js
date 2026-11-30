@@ -279,6 +279,7 @@
 
   async function speakResult(med, samePackJaPrice, allergyHit) {
     const code = global.DAWAVANI_I18N[state.lang].code;
+    const shortLang = state.lang;
     const monthSave = med.saving.per_month_estimate ? Math.round(med.saving.per_month_estimate) : null;
     let speech = null;
 
@@ -307,7 +308,11 @@
     } else if (med.needs_extra_care) {
       speech = `${t("extraCare")} ${speech}`;
     }
-    global.DawaSpeech.speak(speech, code, med.id);
+
+    // Play result clip (ElevenLabs pre-recorded for Find Medicine tab), then auto-play safety.mp3
+    await global.DawaSpeech.speak(speech, code, med.id, "medicine", () => {
+      global.DawaSpeech.playClip(shortLang, "safety");
+    });
   }
 
   function getActiveMicLangCode() {
@@ -350,7 +355,7 @@
           $("voice-status").textContent = t("retryAudio");
         }
         $("voice-status").classList.remove("hidden");
-        global.DawaSpeech.speak(t("retryAudio"), global.DAWAVANI_I18N[state.lang].code, "retry");
+        global.DawaSpeech.speak(t("retryAudio"), global.DAWAVANI_I18N[state.lang].code, "retry", "medicine");
       },
       onResult: (transcript) => {
         state.retryCount = 0;
@@ -361,10 +366,13 @@
           $("voice-status").textContent = t("micDenied");
           $("voice-status").classList.remove("hidden");
           $("input-manual").focus();
+          global.DawaSpeech.playClip(state.lang, "error");
         } else if (errType === "silence") {
           state.retryCount += 1;
           $("voice-status").textContent = t("retryAudio");
           $("voice-status").classList.remove("hidden");
+        } else {
+          global.DawaSpeech.playClip(state.lang, "error");
         }
       },
       onEnd: () => {
@@ -404,15 +412,17 @@
       const spk = document.createElement("button");
       spk.type = "button";
       spk.className = "chat-speak-btn";
-      spk.innerHTML = `${global.DawaIcons.svg("speaker")} Listen`;
-      spk.onclick = () => global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code);
+      spk.innerHTML = `${global.DawaIcons.svg("speaker")} सुनें`;
+      // Health Advisor always uses Sarvam TTS
+      spk.onclick = () => global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code, null, "advisor");
       div.appendChild(spk);
     }
 
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
     if (speakNow && role !== "user") {
-      global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code);
+      // Health Advisor tab → Sarvam live TTS
+      global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code, null, "advisor");
     }
   }
 
@@ -434,6 +444,7 @@
         replyText = await global.DawaGemini.chatHealthAdvisor(state.chatHistory, text, state.lang, state.selectedMedicine);
       } catch (err) {
         replyText = "";
+        global.DawaSpeech.playClip(state.lang, "error");
       }
     }
     if (!replyText) {
@@ -547,6 +558,45 @@
       btn.onclick = () => handleMedicineQuery(btn.dataset.query);
     });
 
+    // Demo voice buttons for hero medicines (pre-recorded ElevenLabs clips)
+    const DEMO_MEDS = [
+      { id: "m007", label: "Metformin 500" },
+      { id: "m035", label: "Atorvastatin 10" },
+      { id: "m015", label: "Telmisartan 40" },
+      { id: "m075", label: "Amoxicillin+Clav" },
+      { id: "m103", label: "Levothyroxine 100" },
+    ];
+
+    function renderDemoVoiceBar() {
+      const wrap = $("demo-voice-bar");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      DEMO_MEDS.forEach(({ id, label }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "demo-chip demo-voice-chip";
+        btn.dataset.medId = id;
+        btn.innerHTML = `${global.DawaIcons.svg("speaker")} ${label}`;
+        btn.title = `Play pre-recorded demo for ${label}`;
+        btn.onclick = () => {
+          // Find medicine and show result + play clip
+          const med = state.medicines.find((m) => m.id === id);
+          if (med) {
+            showResults(med);
+          } else {
+            // Fallback: just play the audio clip in the current language
+            const shortLang = state.lang;
+            global.DawaSpeech.playClip(shortLang, id);
+          }
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    renderDemoVoiceBar();
+    // Re-render after medicines load (in case called before init)
+    document.addEventListener("dawavani:medicines_loaded", renderDemoVoiceBar, { once: true });
+
     // Spell-it mode
     $("btn-open-spell").onclick = () => $("spell-drawer").classList.toggle("hidden");
     $("btn-spell-mic").onclick = () => {
@@ -593,6 +643,7 @@
           handleMedicineQuery(ocr.primary_query);
         } catch (err) {
           $("voice-status").textContent = `Could not read photo (${err.message}). Try typing or speaking.`;
+          global.DawaSpeech.playClip(state.lang, "error");
         }
       };
       reader.readAsDataURL(file);
@@ -760,8 +811,10 @@
     try {
       const resp = await fetch("data/medicines.json");
       state.medicines = await resp.json();
+      document.dispatchEvent(new Event("dawavani:medicines_loaded"));
     } catch (err) {
       console.error("Failed to load medicines.json", err);
+      global.DawaSpeech.playClip(state.lang, "error");
     }
     // Expose clean API for debugging & automated verification
     global.DawaApp = { searchOptions, state };

@@ -547,6 +547,29 @@ body {
 }
 .demo-chip:hover { border-color: var(--primary-bright); }
 
+.demo-voice-section {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-alt, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border);
+}
+.demo-voice-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.demo-voice-bar { gap: 8px; }
+.demo-voice-chip {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.demo-voice-chip:hover {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--primary-bright);
+}
+
 .voice-dock {
   margin-top: auto;
   display: flex;
