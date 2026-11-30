@@ -8,7 +8,7 @@
 
 *A voice-first Indian medicine price-comparison, health advisor, smart reminder & emergency SOS companion — built for everyday families, seniors, and regional-language speakers.*
 
-[![Scaler × Wispr Flow Hackathon](https://img.shields.io/badge/Hackathon-Scaler%20%C3%97%20Wispr%20Flow-10B981?style=for-the-badge)](https://github.com/ahamviraj/DawaVani)
+[![Scaler × Wispr Flow Hackathon](https://img.shields.io/badge/Hackathon-Scaler%20%C3%97%20Wispr%20Flow-10B981?style=for-the-badge)](https://github.com/zyron-astra/DawaVani)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=for-the-badge&logo=github)](https://ahamviraj.github.io/DawaVani/)
 [![Video Demo](https://img.shields.io/badge/Video%20Demo-YouTube-EF4444?style=for-the-badge&logo=youtube)](https://youtu.be/ZKkYkhK6Sys)
 [![Team ZYRON ASTRA](https://img.shields.io/badge/Team-ZYRON%20ASTRA-0F172A?style=for-the-badge&logo=github)](https://github.com/zyron-astra)
@@ -150,7 +150,7 @@ flowchart LR
 The app starts in **Offline Safe Mode** with zero API keys required, or automatically injects runtime keys from `.env` (`GEMINI_API_KEY`, `SARVAM_API_KEY`, `ELEVENLABS_API_KEY`) via `docker-entrypoint-env.sh`:
 
 ```bash
-git clone https://github.com/ahamviraj/DawaVani.git
+git clone https://github.com/zyron-astra/DawaVani.git
 cd DawaVani
 docker compose up -d --build
 ```
