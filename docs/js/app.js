@@ -393,6 +393,7 @@
   function updateChatBadge() {
     const hasGemini = Boolean(global.DawaGemini && global.DawaGemini.getApiKey());
     const hasSarvam = Boolean(global.DawaSarvam && global.DawaSarvam.getApiKey());
+    const hasEleven = Boolean(global.DawaElevenLabs && global.DawaElevenLabs.getApiKey());
     if (hasGemini) {
       $("chat-mode-badge").innerHTML = `${global.DawaIcons.svg("sparkles")} Google AI Studio (Gemini) Connected`;
     } else if (hasSarvam) {
@@ -403,6 +404,7 @@
     const parts = [];
     if (hasGemini) parts.push("Gemini key saved");
     if (hasSarvam) parts.push("Sarvam key saved");
+    if (hasEleven) parts.push("ElevenLabs key saved");
     $("key-status-msg").textContent = parts.length ? parts.join(" · ") : "No keys set (offline safe mode active).";
   }
 
@@ -760,6 +762,9 @@
     $("btn-open-settings").onclick = () => {
       $("input-gemini-key").value = global.DawaGemini ? global.DawaGemini.getApiKey() : "";
       $("input-sarvam-key").value = global.DawaSarvam.getApiKey();
+      if ($("input-elevenlabs-key") && global.DawaElevenLabs) {
+        $("input-elevenlabs-key").value = global.DawaElevenLabs.getApiKey();
+      }
       updateChatBadge();
       $("settings-drawer").classList.toggle("hidden");
     };
@@ -767,6 +772,9 @@
     $("btn-save-key").onclick = () => {
       if (global.DawaGemini) global.DawaGemini.setApiKey($("input-gemini-key").value);
       global.DawaSarvam.setApiKey($("input-sarvam-key").value);
+      if ($("input-elevenlabs-key") && global.DawaElevenLabs) {
+        global.DawaElevenLabs.setApiKey($("input-elevenlabs-key").value);
+      }
       updateChatBadge();
       $("settings-drawer").classList.add("hidden");
     };

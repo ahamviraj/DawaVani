@@ -167,6 +167,7 @@
         body: JSON.stringify({
           inputs: [text.slice(0, 480)],
           target_language_code: langCode === "pa-Guru-IN" ? "pa-IN" : langCode,
+          speaker: "priya",
           model: "bulbul:v3",
           pace: 0.95,
         }),

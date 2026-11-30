@@ -54,9 +54,11 @@
       <p class="sub-text">App works with zero keys. Add keys in browser memory only to enable Google AI Studio (Gemini) NLU, real Prescription OCR &amp; Health Chat, plus optional Sarvam AI.</p>
       <label class="field-label" for="input-gemini-key">Google AI Studio Key (Gemini)</label>
       <input type="password" id="input-gemini-key" class="text-input" placeholder="Paste Google AI Studio key..." autocomplete="off" />
-      <label class="field-label" for="input-sarvam-key">Sarvam AI Key (Optional Indic TTS/Fallback)</label>
+      <label class="field-label" for="input-sarvam-key">Sarvam AI Key (Health Advisor Voice)</label>
+      <input type="password" id="input-sarvam-key" class="text-input" placeholder="Paste Sarvam API key..." autocomplete="off" />
+      <label class="field-label" for="input-elevenlabs-key">ElevenLabs Key (Find Medicine Voice)</label>
       <div class="inline-row">
-        <input type="password" id="input-sarvam-key" class="text-input" placeholder="Paste Sarvam API key..." autocomplete="off" />
+        <input type="password" id="input-elevenlabs-key" class="text-input" placeholder="Paste ElevenLabs API key..." autocomplete="off" />
         <button type="button" class="btn btn-primary btn-sm" id="btn-save-key">Save</button>
       </div>
       <div id="key-status-msg" class="sub-text"></div>
@@ -427,6 +429,7 @@
   <script src="js/i18n.js"></script>
   <script src="js/gemini.js"></script>
   <script src="js/sarvam.js"></script>
+  <script src="js/elevenlabs.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/matcher.js"></script>
   <script src="js/reminders.js"></script>

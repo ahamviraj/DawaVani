@@ -144,9 +144,9 @@
       window.speechSynthesis.speak(utter);
     };
 
-    // Health Advisor tab → always Sarvam live TTS (skip ElevenLabs clips)
+    // Health Advisor tab → strictly Sarvam AI female voice (bulbul:v3 / priya)
     if (isAdvisorTab) {
-      const cacheKey = `${shortLang}::${cleanText.toLowerCase()}`;
+      const cacheKey = `sarvam::${shortLang}::${cleanText.toLowerCase()}`;
       if (sessionTtsCache.has(cacheKey)) {
         playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded, mySeq);
         return;
@@ -164,24 +164,24 @@
       return;
     }
 
-    // Find Medicine tab (default):
-    // 1. Pre-recorded clip in docs/audio/ (ElevenLabs voices)
+    // Find Medicine tab (default) → strictly ElevenLabs (Pooja EN, Zara HI/MR):
+    // 1. Pre-recorded ElevenLabs clip in docs/audio/ (0 API calls, 0ms latency)
     const manifestKey = audioKey ? `${shortLang}/${audioKey}` : null;
     if (manifestKey && audioManifest[manifestKey]) {
       playUrl(`audio/${audioManifest[manifestKey]}`, playSynth, onEnded, mySeq);
       return;
     }
 
-    // 2. Session TTS cache
-    const cacheKey = `${shortLang}::${cleanText.toLowerCase()}`;
+    // 2. Session TTS cache (ElevenLabs audio already generated in this session)
+    const cacheKey = `eleven::${shortLang}::${cleanText.toLowerCase()}`;
     if (sessionTtsCache.has(cacheKey)) {
       playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded, mySeq);
       return;
     }
 
-    // 3. Sarvam live TTS (fallback for Find Medicine if no clip)
-    if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
-      const uri = await global.DawaSarvam.synthesizeSpeech(cleanText, langCode);
+    // 3. Live ElevenLabs TTS (Pooja for EN, Zara for HI/MR)
+    if (global.DawaElevenLabs && global.DawaElevenLabs.getApiKey()) {
+      const uri = await global.DawaElevenLabs.synthesizeSpeech(cleanText, langCode);
       if (mySeq !== speakSeq) return;
       if (uri) {
         sessionTtsCache.set(cacheKey, uri);
@@ -190,7 +190,7 @@
       }
     }
 
-    // 4. Browser speechSynthesis
+    // 4. Browser speechSynthesis fallback
     playSynth();
   }
 
