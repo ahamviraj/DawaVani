@@ -16,7 +16,7 @@ Open **http://localhost:3000** in Chrome or Edge (`localhost` is treated as a se
 
 ### Environment Variables
 
-See `.env.example`. No keys are required for the core prototype; optional voice/storage integrations degrade gracefully when unset.
+See `.env.example`. **Zero keys are required** for the core prototype (voice matching, 110-medicine dataset, reminders, and Offline Safe Health Mode all run out of the box). Optional **Google AI Studio (`GEMINI_API_KEY`)** and **Sarvam AI (`SARVAM_API_KEY`)** keys can be pasted in the in-app **⚙️ Settings** drawer to enable live Gemini NLU, Prescription Vision OCR, and AI Health Advisor chat.
 
 ## Features (v1 Prototype)
 

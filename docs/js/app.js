@@ -112,7 +112,7 @@
     return null;
   }
 
-  function handleMedicineQuery(query) {
+  async function handleMedicineQuery(query) {
     if (!query || !query.trim()) return;
     const switchLang = detectVoiceLangSwitch(query);
     if (switchLang) {
@@ -124,7 +124,39 @@
     $("transcript-text").textContent = query;
     $("voice-status").classList.add("hidden");
 
-    const res = global.DawaMatcher.matchMedicine(query, state.medicines);
+    let searchQuery = query;
+    if (global.DawaGemini && global.DawaGemini.getApiKey()) {
+      $("voice-status").textContent = "✨ Google AI Studio understanding speech...";
+      $("voice-status").classList.remove("hidden");
+      const nlu = await global.DawaGemini.extractMedicineIntent(query, state.lang);
+      $("voice-status").classList.add("hidden");
+
+      if (nlu) {
+        if (nlu.intent === "health_question") {
+          $("tab-advisor").click();
+          sendHealthMessage(query);
+          return;
+        }
+        if (nlu.intent === "add_allergy" && nlu.allergy) {
+          const al = nlu.allergy.trim().toLowerCase();
+          if (al && !state.allergies.includes(al)) {
+            state.allergies.push(al);
+            renderAllergies();
+          }
+          $("allergy-drawer").classList.remove("hidden");
+          global.DawaSpeech.speak(`Added allergy ${al}`, global.DAWAVANI_I18N[state.lang].code);
+          return;
+        }
+        if (nlu.intent === "set_reminder" && nlu.reminder_time) {
+          $("btn-go-remind").click();
+          $("input-remind-time").value = nlu.reminder_time;
+          return;
+        }
+        if (nlu.medicine_query) searchQuery = nlu.medicine_query;
+      }
+    }
+
+    const res = global.DawaMatcher.matchMedicine(searchQuery, state.medicines);
     if (res.status === "not_found") {
       $("voice-status").textContent = t("notFoundMsg");
       $("voice-status").classList.remove("hidden");
@@ -236,21 +268,29 @@
     speakResult(med, samePackJaPrice, allergyHit);
   }
 
-  function speakResult(med, samePackJaPrice, allergyHit) {
+  async function speakResult(med, samePackJaPrice, allergyHit) {
     const code = global.DAWAVANI_I18N[state.lang].code;
     const monthSave = med.saving.per_month_estimate ? Math.round(med.saving.per_month_estimate) : null;
-    let speech = monthSave
-      ? t("resultSpeech", {
-          salt: med.salt_display,
-          refPrice: Math.round(med.reference_brand.price_pack),
-          jaPrice: samePackJaPrice,
-          monthSave,
-        })
-      : t("resultSpeechShort", {
-          salt: med.salt_display,
-          refPrice: Math.round(med.reference_brand.price_pack),
-          jaPrice: samePackJaPrice,
-        });
+    let speech = null;
+
+    if (global.DawaGemini && global.DawaGemini.getApiKey()) {
+      speech = await global.DawaGemini.explainResultNatural(med, samePackJaPrice, state.lang);
+    }
+
+    if (!speech) {
+      speech = monthSave
+        ? t("resultSpeech", {
+            salt: med.salt_display,
+            refPrice: Math.round(med.reference_brand.price_pack),
+            jaPrice: samePackJaPrice,
+            monthSave,
+          })
+        : t("resultSpeechShort", {
+            salt: med.salt_display,
+            refPrice: Math.round(med.reference_brand.price_pack),
+            jaPrice: samePackJaPrice,
+          });
+    }
 
     if (allergyHit) {
       speech = `${t("allergyAlert", { salt: allergyHit.name })} ${speech}`;
@@ -320,11 +360,19 @@
   }
 
   function updateChatBadge() {
-    const hasKey = Boolean(global.DawaSarvam && global.DawaSarvam.getApiKey());
-    $("chat-mode-badge").textContent = hasKey
-      ? "🟢 Sarvam AI Live Connected"
-      : "Offline Safe Mode (set Sarvam key in ⚙️ for live AI)";
-    $("key-status-msg").textContent = hasKey ? "✓ Sarvam API key saved in browser." : "No key set (offline safe mode active).";
+    const hasGemini = Boolean(global.DawaGemini && global.DawaGemini.getApiKey());
+    const hasSarvam = Boolean(global.DawaSarvam && global.DawaSarvam.getApiKey());
+    if (hasGemini) {
+      $("chat-mode-badge").textContent = "✨ Google AI Studio (Gemini) Connected";
+    } else if (hasSarvam) {
+      $("chat-mode-badge").textContent = "🟢 Sarvam AI Live Connected";
+    } else {
+      $("chat-mode-badge").textContent = "Offline Safe Mode (add AI key in ⚙️ for live AI)";
+    }
+    const parts = [];
+    if (hasGemini) parts.push("✓ Gemini key saved");
+    if (hasSarvam) parts.push("✓ Sarvam key saved");
+    $("key-status-msg").textContent = parts.length ? parts.join(" · ") : "No keys set (offline safe mode active).";
   }
 
   function appendChatBubble(role, text, speakNow = false) {
@@ -363,17 +411,28 @@
     $("chat-messages").appendChild(typingDiv);
     $("chat-messages").scrollTop = $("chat-messages").scrollHeight;
 
-    const res = await global.DawaSarvam.chat(
-      state.chatHistory,
-      text,
-      state.lang,
-      state.selectedMedicine,
-      state.medicines
-    );
+    let replyText = "";
+    if (global.DawaGemini && global.DawaGemini.getApiKey()) {
+      try {
+        replyText = await global.DawaGemini.chatHealthAdvisor(state.chatHistory, text, state.lang, state.selectedMedicine);
+      } catch (err) {
+        replyText = "";
+      }
+    }
+    if (!replyText) {
+      const res = await global.DawaSarvam.chat(
+        state.chatHistory,
+        text,
+        state.lang,
+        state.selectedMedicine,
+        state.medicines
+      );
+      replyText = res.reply;
+    }
     typingDiv.remove();
 
-    state.chatHistory.push({ role: "user", content: text }, { role: "assistant", content: res.reply });
-    appendChatBubble("assistant", res.reply, true);
+    state.chatHistory.push({ role: "user", content: text }, { role: "assistant", content: replyText });
+    appendChatBubble("assistant", replyText, true);
   }
 
   function renderAllergies() {
@@ -474,12 +533,38 @@
       if (state.spellLetters.length) handleMedicineQuery(state.spellLetters.join(""));
     };
 
-    // Mock prescription photo OCR
+    // Prescription / Medicine strip photo OCR (Real Gemini Vision if key set, else safe mock demo)
     $("btn-photo-mock").onclick = () => {
-      $("transcript-box").classList.remove("hidden");
-      $("transcript-text").textContent = "📷 Prescription OCR (Mock): Glycomet 500";
-      handleMedicineQuery("Glycomet 500");
+      if (global.DawaGemini && global.DawaGemini.getApiKey()) {
+        $("input-photo-file").click();
+      } else {
+        $("transcript-box").classList.remove("hidden");
+        $("transcript-text").textContent = "📷 Demo Prescription OCR (add Gemini key in ⚙️ for live photo scan): Metformin 500";
+        handleMedicineQuery("Metformin 500");
+      }
     };
+    $("input-photo-file").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = String(reader.result || "");
+        const b64 = dataUrl.split(",")[1] || "";
+        $("voice-status").textContent = "📷 Reading prescription with Google AI Studio...";
+        $("voice-status").classList.remove("hidden");
+        try {
+          const ocr = await global.DawaGemini.ocrPrescriptionImage(b64, file.type || "image/jpeg");
+          $("voice-status").classList.add("hidden");
+          $("transcript-box").classList.remove("hidden");
+          $("transcript-text").textContent = `📷 Gemini OCR: ${ocr.primary_query}`;
+          handleMedicineQuery(ocr.primary_query);
+        } catch (err) {
+          $("voice-status").textContent = `Could not read photo (${err.message}). Try typing or speaking.`;
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
 
     // Confirm screen
     $("btn-confirm-yes").onclick = () => {
@@ -578,12 +663,14 @@
     };
 
     $("btn-open-settings").onclick = () => {
+      $("input-gemini-key").value = global.DawaGemini ? global.DawaGemini.getApiKey() : "";
       $("input-sarvam-key").value = global.DawaSarvam.getApiKey();
       updateChatBadge();
       $("settings-drawer").classList.toggle("hidden");
     };
     $("btn-close-settings").onclick = () => $("settings-drawer").classList.add("hidden");
     $("btn-save-key").onclick = () => {
+      if (global.DawaGemini) global.DawaGemini.setApiKey($("input-gemini-key").value);
       global.DawaSarvam.setApiKey($("input-sarvam-key").value);
       updateChatBadge();
       $("settings-drawer").classList.add("hidden");

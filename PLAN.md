@@ -22,7 +22,8 @@
 | **Dataset** | 110 real medicines (`docs/data/medicines.json`) derived from MIT `indian_medicine_data.csv` + Jan Aushadhi mirror |
 | **Languages (5)** | **Hindi (`hi-IN`)** & **Indian English (`en-IN`)** polished; **Bengali (`bn-IN`)**, **Punjabi (`pa-Guru-IN`)**, **Telugu (`te-IN`)** secondary UI + voice |
 | **Voice Input (STT)** | Browser `SpeechRecognition` (`webkitSpeechRecognition`) + `"Say in English"` toggle + typing/spell fallback |
-| **Voice Output (TTS)** | Browser `speechSynthesis` primary (₹0, zero-key) + `docs/audio/` hook for optional ElevenLabs / Sarvam pre-recorded hero clips |
+| **Voice Output (TTS)** | Browser `speechSynthesis` primary (₹0, zero-key) + `docs/audio/` hook + optional Sarvam AI TTS (`bulbul:v3`) |
+| **AI Processing (Google AI Studio)** | Optional `GEMINI_API_KEY` (`gemini-4-hydrogen` / `gemini-3.5-flash-lite` via `v1/interactions`, `store: false`): (1) Multilingual NLU intent & allergy/time extraction, (2) Real Prescription/Strip Photo OCR, (3) Live Health & Medicine Advisor Chat (with Sarvam AI fallback), (4) Voice-friendly result summary. **Deterministic `matcher.js` + `medicines.json` always verifies salt, strength, form & price—AI never invents matches.** |
 | **Indic Matching** | Pre-generated Indic script `aliases` (`devanagari`, `bengali`, `gurmukhi`, `telugu`) + JS Devanagari-to-Latin phonetic/transliteration fallback + edit distance |
 
 ---
@@ -59,7 +60,9 @@ DawaVani/
 
 1. **Language Picker:** 5 large native-script buttons; speaks language name on tap; switchable anytime.
 2. **Voice Input:** Large mic button + live waveform + recognized text + `"Say in English"` button + typing fallback if mic denied.
-3. **Matching & Confirmation:** `matcher.js` strips filler words (`"mujhe"`, `"ek tablet"`), checks Indic aliases + transliteration + fuzzy edit distance. Never auto-continues below 80% confidence (shows top-3 guesses as large buttons). Confirms `"Did you say X?"` via tap or `"haan"` / `"nahi"`.
+3. **Matching & Confirmation:** When a Google AI Studio key is set, `gemini.js` (`gemini-3.5-flash-lite`) cleans messy Hinglish/dialect speech into `{ intent, medicine_query, strength, form, reminder_time, allergy }`; `matcher.js` always deterministically verifies against the 110-record `medicines.json` (Indic aliases + transliteration + fuzzy edit distance). Never auto-continues below 80% confidence (shows top-3 guesses as large buttons). Confirms `"Did you say X?"` via tap or `"haan"` / `"nahi"`.
+   - **Prescription / Strip Photo OCR:** Real `<input type="file" accept="image/*" capture="environment">` uses Gemini Vision (`gemini-4-hydrogen`) to read the brand/salt + strength from a prescription or strip photo, then runs deterministic `matcher.js` verification (falls back to mock demo if no key is set).
+4. **Live Health Advisor (`💬 Health Advisor`):** Powered by Google AI Studio (`gemini-4-hydrogen`, `store: false`) with optional Sarvam AI (`sarvam-m`) and Offline Safe Mode fallback. Answers wellness, side-effect, and generic-equivalence questions in the user's language, injects active medicine context, and strictly blocks diagnosis/dosing.
 4. **Results Card (Displayed & Spoken):**
    - Original reference brand + pack price vs **Jan Aushadhi** generic + **cheaper large-manufacturer brand** (same salt, strength, form, release type).
    - Monthly savings in ₹ (`saving.per_month_estimate` for long-term meds) + price source (`Jan Aushadhi mirror` / `Indian Medicine Dataset`).
