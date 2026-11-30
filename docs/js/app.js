@@ -3,7 +3,7 @@
   const state = {
     lang: "hi",
     forceEnglishMic: false,
-    theme: "light",
+    theme: "dark",
     medicines: [],
     allergies: [],
     retryCount: 0,
@@ -51,6 +51,8 @@
     const logoPath = theme === "dark" ? "assets/logo-dark.svg" : "assets/logo-light.svg";
     $("header-logo").src = logoPath;
     $("app-favicon").href = logoPath;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#06100C" : "#1B6B3A");
     try { localStorage.setItem("dawavani_theme", theme); } catch {}
   }
 
@@ -61,6 +63,11 @@
 
     $("current-lang-label").textContent = dict.label;
     $("hdr-tagline").textContent = dict.tagline;
+    $("txt-tab-med").textContent = dict.tabMed;
+    $("txt-tab-adv").textContent = dict.tabAdv;
+    $("t-diabetes").textContent = dict.tDiabetes;
+    $("t-chol").textContent = dict.tChol;
+    $("t-thyroid").textContent = dict.tThyroid;
     $("listen-prompt").textContent = dict.listenPrompt;
     $("listen-hint").textContent = dict.listenHint;
     $("txt-mic-label").textContent = dict.micSpeak;
@@ -509,6 +516,20 @@
     };
 
     $("btn-mic").onclick = startMicFlow;
+    $("btn-dock-mic").onclick = startMicFlow;
+    $("btn-dock-type").onclick = () => {
+      $("type-spell-drawer").classList.toggle("hidden");
+      if (!$("type-spell-drawer").classList.contains("hidden")) $("input-manual").focus();
+    };
+    $("btn-dock-cancel").onclick = () => {
+      if (state.micController && global.DawaSpeech.isListening()) {
+        state.micController.stop();
+      }
+      global.DawaSpeech.stopSpeaking();
+      $("transcript-box").classList.add("hidden");
+      $("voice-status").classList.add("hidden");
+      $("input-manual").value = "";
+    };
     $("btn-manual-search").onclick = () => handleMedicineQuery($("input-manual").value);
     $("input-manual").addEventListener("keydown", (e) => {
       if (e.key === "Enter") handleMedicineQuery($("input-manual").value);

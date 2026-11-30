@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1B6B3A" />
+  <meta name="theme-color" content="#06100C" />
   <title>DawaVani · दवावाणी — Voice Medicine Savings</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="assets/logo-light.svg" id="app-favicon" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg" id="app-favicon" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Compact 68px Header Banner -->
+    <div class="aurora-bg" aria-hidden="true"></div>
+
+    <!-- Compact Glass Header -->
     <header class="app-header">
       <div class="brand-lockup" id="btn-home-logo" role="button" tabindex="0" aria-label="DawaVani Home">
-        <img src="assets/logo-light.svg" alt="DawaVani" class="brand-logo" id="header-logo" />
+        <img src="assets/logo-dark.svg" alt="DawaVani" class="brand-logo" id="header-logo" />
         <div class="brand-text">
           <span class="brand-name">DawaVani <span class="brand-hi">· दवावाणी</span></span>
           <span class="brand-tag" id="hdr-tagline">Say medicine. Save monthly.</span>
@@ -25,7 +27,7 @@
           <span data-icon="settings"></span>
         </button>
         <button type="button" class="icon-pill" id="btn-theme" aria-label="Toggle Dark or Light Mode" title="Toggle Theme">
-          <span id="theme-icon" data-icon="moon"></span>
+          <span id="theme-icon" data-icon="sun"></span>
         </button>
         <button type="button" class="lang-pill" id="btn-open-lang" aria-label="Change Language">
           <span id="current-lang-label">हिन्दी</span> ▾
@@ -33,13 +35,13 @@
       </div>
     </header>
 
-    <!-- Mode Switcher Bar (Medicine Finder <-> Live Health Advisor) -->
+    <!-- Mode Switcher Bar -->
     <nav class="mode-tabs" aria-label="Primary Modes">
       <button type="button" class="mode-tab active" id="tab-medicine">
-        <span data-icon="pill"></span> Find Medicine
+        <span data-icon="pill"></span> <span id="txt-tab-med">Find Medicine</span>
       </button>
       <button type="button" class="mode-tab" id="tab-advisor">
-        <span data-icon="chat"></span> Health Advisor
+        <span data-icon="chat"></span> <span id="txt-tab-adv">Health Advisor</span>
       </button>
     </nav>
 
@@ -60,7 +62,7 @@
       <div id="key-status-msg" class="sub-text"></div>
     </div>
 
-    <!-- Offline / Reminder Active Banner -->
+    <!-- Offline / Reminder Active Banners -->
     <div id="offline-banner" class="banner-warn hidden" role="status">
       <span><span data-icon="wifi-off"></span> <span id="txt-offline">Offline mode — using local dataset. Prices may be old.</span></span>
     </div>
@@ -78,7 +80,14 @@
     <main class="app-main">
       <!-- SCREEN 1: Language Picker -->
       <section id="screen-lang" class="screen active" aria-labelledby="lang-heading">
-        <div class="screen-intro">
+        <div class="orb-stage-sm">
+          <div class="aurora-orb sm" aria-hidden="true">
+            <div class="orb-wave w1"></div>
+            <div class="orb-wave w2"></div>
+            <div class="orb-wave w3"></div>
+          </div>
+        </div>
+        <div class="screen-intro center">
           <h1 id="lang-heading" class="h1-title">अपनी भाषा चुनें · Choose Language</h1>
           <p class="sub-text" id="lang-sub">Tap a language to hear and speak in it.</p>
         </div>
@@ -101,7 +110,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 2: Voice Input (Home) -->
+      <!-- SCREEN 2: Aurora Voice Hub & Listening -->
       <section id="screen-listen" class="screen" aria-labelledby="listen-prompt">
         <div class="listen-top-row">
           <button type="button" class="pill-toggle" id="btn-say-english">
@@ -122,15 +131,21 @@
           <div id="allergy-chips" class="chip-row"></div>
         </div>
 
+        <!-- Luminous Aurora Voice Orb -->
         <div class="mic-stage">
-          <h1 id="listen-prompt" class="h1-title center">दवाई का नाम बोलें</h1>
-          <p class="sub-text center" id="listen-hint">Tap the microphone and speak clearly</p>
-
-          <button type="button" id="btn-mic" class="mic-orb" aria-label="Start Voice Input">
-            <span class="mic-ring"></span>
-            <span class="mic-icon" data-icon="mic"></span>
-            <span class="mic-label" id="txt-mic-label">Speak</span>
+          <button type="button" id="btn-mic" class="aurora-orb-btn" aria-label="Start Voice Input">
+            <span class="orb-halo"></span>
+            <span class="aurora-orb">
+              <span class="orb-wave w1"></span>
+              <span class="orb-wave w2"></span>
+              <span class="orb-wave w3"></span>
+              <span class="orb-mic-glyph" data-icon="mic"></span>
+            </span>
           </button>
+
+          <h1 id="listen-prompt" class="h1-title center">दवाई का नाम बोलें</h1>
+          <p class="sub-text center" id="listen-hint">Tap the orb and speak clearly</p>
+          <span class="mic-pill-status" id="txt-mic-label">Speak</span>
 
           <!-- Live Waveform -->
           <div id="waveform-wrap" class="waveform-wrap hidden" aria-hidden="true">
@@ -150,24 +165,39 @@
           <div id="voice-status" class="status-msg hidden" role="status"></div>
         </div>
 
-        <!-- Alternative Input: Type, Spell, Quick Demo Chips -->
-        <div class="alt-input-box">
+        <!-- Quick-Access Popular Topics (Common-People Visual Cards) -->
+        <div class="topics-section">
+          <div class="field-label" id="lbl-try-examples">Quick Actions &amp; Common Medicines:</div>
+          <div class="topics-grid">
+            <button type="button" class="topic-tile demo-chip" data-query="Metformin 500">
+              <span class="topic-ico" data-icon="droplet"></span>
+              <span class="topic-title" id="t-diabetes">Sugar / Metformin</span>
+            </button>
+            <button type="button" class="topic-tile demo-chip" data-query="Atorvastatin 10">
+              <span class="topic-ico" data-icon="heart-pulse"></span>
+              <span class="topic-title" id="t-chol">Heart / Cholesterol</span>
+            </button>
+            <button type="button" class="topic-tile demo-chip" data-query="Thyrox 100">
+              <span class="topic-ico" data-icon="alert"></span>
+              <span class="topic-title" id="t-thyroid">Thyroid (Care)</span>
+            </button>
+            <button type="button" class="topic-tile" id="btn-photo-mock">
+              <span class="topic-ico" data-icon="camera"></span>
+              <span class="topic-title" id="txt-photo-btn">Prescription</span>
+            </button>
+          </div>
+          <input type="file" id="input-photo-file" accept="image/*" capture="environment" class="hidden" />
+        </div>
+
+        <!-- Collapsible Type & Spell Drawer (Always reachable via Dock or when Mic Denied) -->
+        <div id="type-spell-drawer" class="alt-input-box">
           <div class="type-row">
             <input type="text" id="input-manual" class="text-input" placeholder="Or type medicine name..." aria-label="Type medicine name" />
             <button type="button" class="btn btn-primary" id="btn-manual-search">Search</button>
           </div>
           <div class="secondary-actions">
             <button type="button" class="btn btn-outline btn-sm" id="btn-open-spell"><span data-icon="spell"></span> <span id="txt-spell-btn">Spell It</span></button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-photo-mock"><span data-icon="camera"></span> <span id="txt-photo-btn">Prescription</span></button>
-            <input type="file" id="input-photo-file" accept="image/*" capture="environment" class="hidden" />
-          </div>
-          <div id="quick-demo-wrap" class="demo-chips-wrap">
-            <span class="demo-chips-label" id="lbl-try-examples">Try example:</span>
-            <div class="chip-row">
-              <button type="button" class="demo-chip" data-query="Metformin 500">Metformin 500</button>
-              <button type="button" class="demo-chip" data-query="Thyrox 100">Thyrox 100</button>
-              <button type="button" class="demo-chip" data-query="Augmentin 625">Augmentin 625</button>
-            </div>
+            <button type="button" class="btn btn-outline btn-sm demo-chip" data-query="Augmentin 625"><span data-icon="pill"></span> Augmentin 625</button>
           </div>
         </div>
 
@@ -181,10 +211,30 @@
             <button type="button" class="btn btn-primary btn-sm" id="btn-spell-go">Go →</button>
           </div>
         </div>
+
+        <!-- Reference-Inspired Bottom Voice Dock -->
+        <div class="voice-dock">
+          <button type="button" class="dock-side" id="btn-dock-type" aria-label="Type medicine name" title="Type or Spell">
+            <span data-icon="keyboard"></span>
+          </button>
+          <button type="button" class="dock-mic-ring" id="btn-dock-mic" aria-label="Tap to Speak">
+            <span class="dock-mic" data-icon="mic"></span>
+          </button>
+          <button type="button" class="dock-side" id="btn-dock-cancel" aria-label="Clear or Stop" title="Clear">
+            <span data-icon="close"></span>
+          </button>
+        </div>
       </section>
 
       <!-- SCREEN 3: Confirmation & Top-3 Disambiguation -->
       <section id="screen-confirm" class="screen" aria-labelledby="confirm-question">
+        <div class="orb-stage-sm">
+          <div class="aurora-orb sm" aria-hidden="true">
+            <div class="orb-wave w1"></div>
+            <div class="orb-wave w2"></div>
+            <div class="orb-wave w3"></div>
+          </div>
+        </div>
         <div id="confirm-single-card" class="card-surface">
           <div class="confirm-header">
             <h1 id="confirm-question" class="h1-title">Did you say Metformin 500?</h1>
@@ -209,7 +259,7 @@
       <section id="screen-results" class="screen" aria-labelledby="res-salt-title">
         <div id="allergy-alert-box" class="banner-danger hidden" role="alert"></div>
 
-        <!-- Salt & Reference Brand (Warm Tan) -->
+        <!-- Salt & Reference Brand -->
         <div class="card-tan">
           <div class="res-top-meta">
             <span class="cat-badge" id="res-category">diabetes</span>
@@ -227,7 +277,7 @@
           <div class="source-note" id="res-brand-source">Source: Indian Medicine Dataset (MIT)</div>
         </div>
 
-        <!-- Jan Aushadhi Option (Soft Sage + Forest Green) -->
+        <!-- Jan Aushadhi Option (Aurora Sage) -->
         <div class="card-sage">
           <div class="price-row">
             <div>
@@ -240,7 +290,7 @@
           <div class="source-note" id="res-ja-source">Code #372 · Jan Aushadhi Mirror (Aug 2026)</div>
         </div>
 
-        <!-- Cheaper Large-Mfr Brand (if available) -->
+        <!-- Cheaper Large-Mfr Brand -->
         <div id="cheaper-brand-card" class="card-surface hidden">
           <div class="price-row">
             <div>
