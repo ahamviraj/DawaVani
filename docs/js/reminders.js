@@ -36,8 +36,20 @@
       return { type: "delay", delayMs: secs * 1000, display: `In ${secs}s (Demo)` };
     }
 
+    if (/(\d+)\s*(min|minute|minutes|मिनट)/.test(t)) {
+      const m = t.match(/(\d+)\s*(min|minute|minutes|मिनट)/);
+      const mins = m ? Math.min(180, Math.max(1, parseInt(m[1], 10))) : 5;
+      return { type: "delay", delayMs: mins * 60 * 1000, display: `In ${mins}m` };
+    }
+
     const timeMatch = t.match(/(\d{1,2})(?::(\d{2}))?/);
-    if (!timeMatch) return null;
+    if (!timeMatch) {
+      if (/(subah|morning|सुबह|सकाळ)/.test(t)) return parseReminderTime("08:00");
+      if (/(dopahar|afternoon|दोपहर|दुपार)/.test(t)) return parseReminderTime("13:00");
+      if (/(shaam|evening|शाम|संध्याकाळ)/.test(t)) return parseReminderTime("18:00");
+      if (/(raat|night|रात|रात्री)/.test(t)) return parseReminderTime("21:00");
+      return null;
+    }
 
     let hour = parseInt(timeMatch[1], 10);
     const min = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
@@ -108,6 +120,13 @@
     repeatTimerId = setInterval(speakReminder, 10 * 60 * 1000);
   }
 
+  function deleteReminder(id) {
+    loadReminders();
+    reminders = reminders.filter((r) => r.id !== id);
+    saveToStorage();
+    return reminders;
+  }
+
   function acknowledgeAlarm() {
     activeAlertId = null;
     if (repeatTimerId) {
@@ -149,6 +168,7 @@
     loadReminders,
     parseReminderTime,
     addReminder,
+    deleteReminder,
     acknowledgeAlarm,
     toggleFamilyRecording,
   };

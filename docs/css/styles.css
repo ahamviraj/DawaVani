@@ -585,6 +585,27 @@ body {
   width: 100%;
   justify-content: center;
 }
+.reminder-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rem-del-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted, var(--text));
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.rem-del-btn:hover {
+  border-color: var(--danger, #ef4444);
+  color: var(--danger, #ef4444);
+}
 
 .voice-dock {
   margin-top: auto;

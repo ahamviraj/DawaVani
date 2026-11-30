@@ -122,6 +122,92 @@
     return null;
   }
 
+  function parseVoiceReminderFallback(query) {
+    const q = (query || "").trim();
+    if (!/(remind|reminder|alarm|yaad|याद|अलार्म|बजे)/i.test(q)) return null;
+
+    // Extract time expression (e.g. "at 8 pm", "subah 8 baje", "in 10 seconds", "in 5 min", "21:30", "night")
+    let timeStr = "";
+    const timeRegexes = [
+      /(?:in|after)\s+(\d+\s*(?:sec|second|seconds|min|minute|minutes|सेकंड|मिनट))/i,
+      /(?:subah|morning|dopahar|afternoon|shaam|evening|raat|night|सुबह|दोपहर|शाम|रात|सकाळ|रात्री)?\s*\d{1,2}(?::\d{2})?\s*(?:am|pm|baje|बजे)?/i,
+      /(subah|morning|dopahar|afternoon|shaam|evening|raat|night|सुबह|दोपहर|शाम|रात|सकाळ|रात्री)/i,
+    ];
+    for (const rx of timeRegexes) {
+      const m = q.match(rx);
+      if (m && m[0].trim()) {
+        timeStr = m[0].trim();
+        break;
+      }
+    }
+
+    // Strip reminder/time filler words to isolate the medicine name
+    let medPart = q;
+    if (timeStr) medPart = medPart.replace(timeStr, " ");
+    medPart = medPart
+      .replace(/\b(please|set|a|an|the|my|me|to|take|have|for|of|at|on|in|after|daily|remind|reminder|alarm|medicine|tablet|pill|dawai|dawa|ki|ka|ko|yaad|dilana|dila|dena|karna|kardo)\b/gi, " ")
+      .replace(/[याददिलानाकरनादवाईदवाकीकोअलार्मबजे]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    return {
+      intent: "set_reminder",
+      medicine_query: medPart,
+      reminder_time: timeStr,
+    };
+  }
+
+  function openReminderScreen(prefillMed = "", prefillTime = "") {
+    showScreen("screen-action");
+    $("panel-reminder").classList.remove("hidden");
+    $("panel-order").classList.add("hidden");
+    if ($("input-remind-med")) {
+      $("input-remind-med").value = prefillMed || (state.selectedMedicine ? state.selectedMedicine.salt_display : "");
+    }
+    if (prefillTime) $("input-remind-time").value = prefillTime;
+    renderRemindersList();
+  }
+
+  function handleVoiceReminderIntent(medQuery, timeQuery) {
+    let medName = (medQuery || "").trim();
+    if (medName && state.medicines.length) {
+      const m = global.DawaMatcher.matchMedicine(medName, state.medicines);
+      if (m.best && m.confidence >= 0.65) {
+        medName = m.best.record.salt_display;
+      }
+    }
+    if (!medName) {
+      medName = state.selectedMedicine ? state.selectedMedicine.salt_display : "Medicine";
+    }
+
+    const timeRaw = (timeQuery || "").trim();
+    if (timeRaw) {
+      const rem = global.DawaReminders.addReminder(
+        medName,
+        timeRaw,
+        global.DAWAVANI_I18N[state.lang].code,
+        (item) => {
+          $("alarm-text").textContent = `Time for ${item.medicineName} (${item.timeDisplay})!`;
+          $("active-alarm-banner").classList.remove("hidden");
+        }
+      );
+      if (rem) {
+        openReminderScreen(medName, rem.timeDisplay);
+        global.DawaSpeech.speak(
+          `Reminder set for ${medName} at ${rem.timeDisplay}`,
+          global.DAWAVANI_I18N[state.lang].code,
+          null,
+          "medicine"
+        );
+        return;
+      }
+    }
+
+    // Time missing or unparsed — open panel pre-filled so user can tap/speak time
+    openReminderScreen(medName, timeRaw);
+    $("input-remind-time").focus();
+  }
+
   async function handleMedicineQuery(query) {
     if (!query || !query.trim()) return;
     const switchLang = detectVoiceLangSwitch(query);
@@ -134,9 +220,12 @@
     $("transcript-text").textContent = query;
     $("voice-status").classList.add("hidden");
 
+    // Deterministic voice reminder check first (works even offline / without Gemini)
+    const fallbackRem = parseVoiceReminderFallback(query);
+
     // Quota guardrail: run deterministic matcher.js FIRST (0ms, 0 API calls)
     let res = global.DawaMatcher.matchMedicine(query, state.medicines);
-    const looksConversational = /(\?|allergy|remind|baje|kaise|kyu|kya|what|why|how|when|fever|pain|bukhar|dard|ऐलर्जी|याद|क्यों|क्या|कैसे)/i.test(query);
+    const looksConversational = /(\?|allergy|remind|reminder|alarm|yaad|baje|kaise|kyu|kya|what|why|how|when|fever|pain|bukhar|dard|ऐलर्जी|याद|अलार्म|बजे|क्यों|क्या|कैसे)/i.test(query);
 
     if ((res.confidence < 0.88 || looksConversational) && global.DawaGemini && global.DawaGemini.getApiKey()) {
       $("voice-status").textContent = "Google AI Studio understanding speech...";
@@ -160,15 +249,19 @@
           global.DawaSpeech.speak(`Added allergy ${al}`, global.DAWAVANI_I18N[state.lang].code);
           return;
         }
-        if (nlu.intent === "set_reminder" && nlu.reminder_time) {
-          $("btn-go-remind").click();
-          $("input-remind-time").value = nlu.reminder_time;
+        if (nlu.intent === "set_reminder") {
+          handleVoiceReminderIntent(nlu.medicine_query || fallbackRem?.medicine_query, nlu.reminder_time || fallbackRem?.reminder_time);
           return;
         }
         if (nlu.medicine_query) {
           res = global.DawaMatcher.matchMedicine(nlu.medicine_query, state.medicines);
         }
       }
+    }
+
+    if (fallbackRem) {
+      handleVoiceReminderIntent(fallbackRem.medicine_query, fallbackRem.reminder_time);
+      return;
     }
 
     if (res.status === "not_found") {
@@ -496,10 +589,33 @@
     const list = global.DawaReminders.loadReminders();
     const wrap = $("saved-reminders-list");
     wrap.innerHTML = "";
-    list.slice(-4).forEach((r) => {
+    if (!list.length) {
+      const empty = document.createElement("p");
+      empty.className = "sub-text";
+      empty.textContent = "No reminders saved yet. Speak or add one above.";
+      wrap.appendChild(empty);
+      return;
+    }
+    [...list].reverse().forEach((r) => {
       const div = document.createElement("div");
       div.className = "reminder-item";
-      div.innerHTML = `<span>${global.DawaIcons.svg("pill")} ${r.medicineName}</span><span>${global.DawaIcons.svg("clock")} ${r.timeDisplay}</span>`;
+      const left = document.createElement("span");
+      left.innerHTML = `${global.DawaIcons.svg("pill")} ${r.medicineName}`;
+      const right = document.createElement("span");
+      right.className = "reminder-item-right";
+      right.innerHTML = `${global.DawaIcons.svg("clock")} ${r.timeDisplay}`;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "rem-del-btn";
+      del.setAttribute("aria-label", `Delete ${r.medicineName}`);
+      del.innerHTML = global.DawaIcons.svg("close");
+      del.onclick = () => {
+        global.DawaReminders.deleteReminder(r.id);
+        renderRemindersList();
+      };
+      right.appendChild(del);
+      div.appendChild(left);
+      div.appendChild(right);
       wrap.appendChild(div);
     });
   }
@@ -523,6 +639,7 @@
 
     // Header navigation
     if ($("btn-open-lang")) $("btn-open-lang").onclick = () => showScreen("screen-lang");
+    if ($("btn-open-reminders")) $("btn-open-reminders").onclick = () => openReminderScreen();
     $("btn-home-logo").onclick = () => showScreen("screen-listen");
 
     // Language picker (onboarding screen + Settings drawer)
@@ -696,12 +813,7 @@
       if (state.selectedMedicine) showResults(state.selectedMedicine);
     };
     $("btn-check-another").onclick = () => showScreen("screen-listen");
-    $("btn-go-remind").onclick = () => {
-      showScreen("screen-action");
-      $("panel-reminder").classList.remove("hidden");
-      $("panel-order").classList.add("hidden");
-      renderRemindersList();
-    };
+    $("btn-go-remind").onclick = () => openReminderScreen();
     $("btn-go-order").onclick = () => {
       if (!state.selectedMedicine) return;
       const ord = global.DawaOrders.placeOrder(state.selectedMedicine);
@@ -727,7 +839,8 @@
     };
     $("btn-save-reminder").onclick = () => {
       const timeRaw = $("input-remind-time").value.trim() || "08:00";
-      const medName = state.selectedMedicine ? state.selectedMedicine.salt_display : "Medicine";
+      const medInput = $("input-remind-med") ? $("input-remind-med").value.trim() : "";
+      const medName = medInput || (state.selectedMedicine ? state.selectedMedicine.salt_display : "Medicine");
       const rem = global.DawaReminders.addReminder(
         medName,
         timeRaw,
@@ -739,7 +852,7 @@
       );
       if (rem) {
         renderRemindersList();
-        global.DawaSpeech.speak(`Reminder set for ${rem.timeDisplay}`, global.DAWAVANI_I18N[state.lang].code);
+        global.DawaSpeech.speak(`Reminder set for ${medName} at ${rem.timeDisplay}`, global.DAWAVANI_I18N[state.lang].code);
       }
     };
     $("btn-alarm-done").onclick = () => {
