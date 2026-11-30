@@ -23,14 +23,8 @@
         </div>
       </div>
       <div class="header-controls">
-        <button type="button" class="icon-pill" id="btn-open-settings" aria-label="AI Key Settings" title="AI Settings">
+        <button type="button" class="icon-pill" id="btn-open-settings" aria-label="Settings" title="Settings">
           <span data-icon="settings"></span>
-        </button>
-        <button type="button" class="icon-pill" id="btn-theme" aria-label="Toggle Dark or Light Mode" title="Toggle Theme">
-          <span id="theme-icon" data-icon="sun"></span>
-        </button>
-        <button type="button" class="lang-pill" id="btn-open-lang" aria-label="Change Language">
-          <span id="current-lang-label">हिन्दी</span> ▾
         </button>
       </div>
     </header>
@@ -45,23 +39,34 @@
       </button>
     </nav>
 
-    <!-- Optional AI Keys Drawer (Zero-key compatible) -->
-    <div id="settings-drawer" class="settings-drawer hidden" role="dialog" aria-label="AI Settings">
+    <!-- Settings Drawer (Language, Theme & System Status) -->
+    <div id="settings-drawer" class="settings-drawer hidden" role="dialog" aria-label="Settings">
       <div class="settings-head">
-        <strong><span data-icon="sparkles"></span> AI Settings (Optional)</strong>
+        <strong><span data-icon="settings"></span> Settings</strong>
         <button type="button" class="icon-pill-dark" id="btn-close-settings" aria-label="Close"><span data-icon="close"></span></button>
       </div>
-      <p class="sub-text">App works with zero keys. Add keys in browser memory only to enable Google AI Studio (Gemini) NLU, real Prescription OCR &amp; Health Chat, plus optional Sarvam AI.</p>
-      <label class="field-label" for="input-gemini-key">Google AI Studio Key (Gemini)</label>
-      <input type="password" id="input-gemini-key" class="text-input" placeholder="Paste Google AI Studio key..." autocomplete="off" />
-      <label class="field-label" for="input-sarvam-key">Sarvam AI Key (Health Advisor Voice)</label>
-      <input type="password" id="input-sarvam-key" class="text-input" placeholder="Paste Sarvam API key..." autocomplete="off" />
-      <label class="field-label" for="input-elevenlabs-key">ElevenLabs Key (Find Medicine Voice)</label>
-      <div class="inline-row">
-        <input type="password" id="input-elevenlabs-key" class="text-input" placeholder="Paste ElevenLabs API key..." autocomplete="off" />
-        <button type="button" class="btn btn-primary btn-sm" id="btn-save-key">Save</button>
+
+      <div class="settings-section">
+        <span class="field-label">Language · भाषा</span>
+        <div class="chip-row" id="settings-lang-row">
+          <button type="button" class="demo-chip settings-lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="demo-chip settings-lang-btn" data-lang="en">English</button>
+          <button type="button" class="demo-chip settings-lang-btn" data-lang="mr">मराठी</button>
+        </div>
       </div>
-      <div id="key-status-msg" class="sub-text"></div>
+
+      <div class="settings-section">
+        <span class="field-label">Theme · थीम</span>
+        <button type="button" class="btn btn-outline btn-sm settings-theme-btn" id="btn-theme">
+          <span id="theme-icon" data-icon="sun"></span>
+          <span id="txt-theme-label">Switch to Light Mode</span>
+        </button>
+      </div>
+
+      <div class="settings-section">
+        <span class="field-label">Voice &amp; AI Status</span>
+        <div id="key-status-msg" class="sub-text"></div>
+      </div>
     </div>
 
     <!-- Offline / Reminder Active Banners -->

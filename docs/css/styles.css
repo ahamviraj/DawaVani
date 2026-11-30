@@ -570,6 +570,22 @@ body {
   border-color: var(--primary-bright);
 }
 
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.settings-lang-btn.selected {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary-bright);
+}
+.settings-theme-btn {
+  width: 100%;
+  justify-content: center;
+}
+
 .voice-dock {
   margin-top: auto;
   display: flex;

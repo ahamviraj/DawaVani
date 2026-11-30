@@ -47,7 +47,12 @@
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    $("theme-icon").innerHTML = global.DawaIcons.svg(theme === "dark" ? "sun" : "moon");
+    if ($("theme-icon")) {
+      $("theme-icon").innerHTML = global.DawaIcons.svg(theme === "dark" ? "sun" : "moon");
+    }
+    if ($("txt-theme-label")) {
+      $("txt-theme-label").textContent = theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+    }
     const logoPath = theme === "dark" ? "assets/logo-dark.svg" : "assets/logo-light.svg";
     $("header-logo").src = logoPath;
     $("app-favicon").href = logoPath;
@@ -61,7 +66,7 @@
     state.lang = langKey;
     const dict = global.DAWAVANI_I18N[langKey];
 
-    $("current-lang-label").textContent = dict.label;
+    if ($("current-lang-label")) $("current-lang-label").textContent = dict.label;
     $("hdr-tagline").textContent = dict.tagline;
     $("txt-tab-med").textContent = dict.tabMed;
     $("txt-tab-adv").textContent = dict.tabAdv;
@@ -100,7 +105,7 @@
     $("txt-back-res").textContent = dict.backRes;
     $("txt-new-search").textContent = dict.newSearch;
 
-    document.querySelectorAll(".lang-btn").forEach((b) => {
+    document.querySelectorAll(".lang-btn, .settings-lang-btn").forEach((b) => {
       b.classList.toggle("selected", b.dataset.lang === langKey);
     });
 
@@ -517,16 +522,24 @@
     $("btn-theme").onclick = () => applyTheme(state.theme === "dark" ? "light" : "dark");
 
     // Header navigation
-    $("btn-open-lang").onclick = () => showScreen("screen-lang");
+    if ($("btn-open-lang")) $("btn-open-lang").onclick = () => showScreen("screen-lang");
     $("btn-home-logo").onclick = () => showScreen("screen-listen");
 
-    // Language picker
+    // Language picker (onboarding screen + Settings drawer)
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.onclick = () => {
         state.forceEnglishMic = false;
         $("btn-say-english").classList.remove("active");
         showScreen("screen-listen");
         applyLanguage(btn.dataset.lang, true);
+      };
+    });
+    document.querySelectorAll(".settings-lang-btn").forEach((btn) => {
+      btn.onclick = () => {
+        state.forceEnglishMic = false;
+        $("btn-say-english").classList.remove("active");
+        applyLanguage(btn.dataset.lang, true);
+        $("settings-drawer").classList.add("hidden");
       };
     });
 
@@ -760,24 +773,10 @@
     };
 
     $("btn-open-settings").onclick = () => {
-      $("input-gemini-key").value = global.DawaGemini ? global.DawaGemini.getApiKey() : "";
-      $("input-sarvam-key").value = global.DawaSarvam.getApiKey();
-      if ($("input-elevenlabs-key") && global.DawaElevenLabs) {
-        $("input-elevenlabs-key").value = global.DawaElevenLabs.getApiKey();
-      }
       updateChatBadge();
       $("settings-drawer").classList.toggle("hidden");
     };
     $("btn-close-settings").onclick = () => $("settings-drawer").classList.add("hidden");
-    $("btn-save-key").onclick = () => {
-      if (global.DawaGemini) global.DawaGemini.setApiKey($("input-gemini-key").value);
-      global.DawaSarvam.setApiKey($("input-sarvam-key").value);
-      if ($("input-elevenlabs-key") && global.DawaElevenLabs) {
-        global.DawaElevenLabs.setApiKey($("input-elevenlabs-key").value);
-      }
-      updateChatBadge();
-      $("settings-drawer").classList.add("hidden");
-    };
 
     // Health Advisor Chat Controls (Centered Voice Dock + Collapsible Keyboard)
     let chatMicCtrl = null;
