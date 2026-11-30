@@ -154,7 +154,7 @@
    * Optional Sarvam TTS (/text-to-speech) when key is present.
    * Returns an Audio object URL or null on error.
    */
-  async function synthesizeSpeech(text, langCode) {
+  async function synthesizeSpeech(text, langCode, pace = 0.95) {
     const apiKey = getApiKey();
     if (!apiKey || !text) return null;
     try {
@@ -169,7 +169,7 @@
           target_language_code: langCode === "pa-Guru-IN" ? "pa-IN" : langCode,
           speaker: "priya",
           model: "bulbul:v3",
-          pace: 0.95,
+          pace,
         }),
       });
       if (!resp.ok) return null;

@@ -636,13 +636,37 @@
     p.textContent = text;
     div.appendChild(p);
 
+    let speakBtnRef = null;
+    const setSpeakBtnState = (mode) => {
+      if (!speakBtnRef) return;
+      if (mode === "loading") {
+        speakBtnRef.innerHTML = `<span class="tts-loading">${global.DawaIcons.svg("speaker")} <span class="tts-dots"><span>.</span><span>.</span><span>.</span></span></span>`;
+      } else if (mode === "playing") {
+        speakBtnRef.innerHTML = `${global.DawaIcons.svg("speaker")} Speaking`;
+      } else {
+        speakBtnRef.innerHTML = `${global.DawaIcons.svg("speaker")} सुनें`;
+      }
+    };
+
     if (role !== "user") {
       const spk = document.createElement("button");
       spk.type = "button";
       spk.className = "chat-speak-btn";
-      spk.innerHTML = `${global.DawaIcons.svg("speaker")} सुनें`;
-      // Health Advisor always uses Sarvam TTS
-      spk.onclick = () => global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code, null, "advisor");
+      speakBtnRef = spk;
+      setSpeakBtnState("idle");
+      // Health Advisor always uses chunked fast Sarvam TTS
+      spk.onclick = () =>
+        global.DawaSpeech.speak(
+          text,
+          global.DAWAVANI_I18N[state.lang].code,
+          null,
+          "advisor",
+          () => setSpeakBtnState("idle"),
+          {
+            onLoadingStart: () => setSpeakBtnState("loading"),
+            onPlaybackStart: () => setSpeakBtnState("playing"),
+          }
+        );
       div.appendChild(spk);
 
       if (showSosCta) {
@@ -662,8 +686,18 @@
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
     if (speakNow && role !== "user") {
-      // Health Advisor tab → Sarvam live TTS
-      global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code, null, "advisor");
+      // Health Advisor tab → chunked fast Sarvam live TTS
+      global.DawaSpeech.speak(
+        text,
+        global.DAWAVANI_I18N[state.lang].code,
+        null,
+        "advisor",
+        () => setSpeakBtnState("idle"),
+        {
+          onLoadingStart: () => setSpeakBtnState("loading"),
+          onPlaybackStart: () => setSpeakBtnState("playing"),
+        }
+      );
     }
   }
 

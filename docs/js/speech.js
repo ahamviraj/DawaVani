@@ -101,10 +101,23 @@
   /* ─── Provider-aware speak ─── */
 
   /**
-   * speak(text, langCode, audioKey, tab, onEnded)
-   *   tab: "medicine" (default) | "advisor"
+   * Split text into sentence chunks on full stops (।, ., ?, !) for pipelined TTS.
    */
-  async function speak(text, langCode, audioKey, tab, onEnded) {
+  function splitSentences(text) {
+    const parts = (text || "")
+      .replace(/([।.!?]+)\s+/g, "$1\n")
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return parts.length ? parts : [(text || "").trim()].filter(Boolean);
+  }
+
+  /**
+   * speak(text, langCode, audioKey, tab, onEnded, hooks)
+   *   tab: "medicine" (default) | "advisor"
+   *   hooks: { onLoadingStart?: fn, onPlaybackStart?: fn }
+   */
+  async function speak(text, langCode, audioKey, tab, onEnded, hooks = {}) {
     stopSpeaking();
     const mySeq = speakSeq;
     const cleanText = (text || "").trim();
@@ -119,16 +132,17 @@
     const shortLang = (langCode || "hi-IN").split("-")[0];
     const isAdvisorTab = tab === "advisor";
 
-    const playSynth = () => {
+    const playSynth = (synthText = cleanText) => {
       if (mySeq !== speakSeq) return;
-      if (!cleanText || !("speechSynthesis" in window)) {
+      if (!synthText || !("speechSynthesis" in window)) {
         if (onEnded) onEnded();
         return;
       }
-      const utter = new SpeechSynthesisUtterance(cleanText);
+      hooks.onPlaybackStart?.();
+      const utter = new SpeechSynthesisUtterance(synthText);
       activeUtterance = utter;
       utter.lang = langCode;
-      utter.rate = 0.95;
+      utter.rate = isAdvisorTab ? 1.12 : 0.95;
       utter.onend = () => {
         if (activeUtterance === utter) activeUtterance = null;
         if (mySeq === speakSeq && onEnded) onEnded();
@@ -144,21 +158,43 @@
       window.speechSynthesis.speak(utter);
     };
 
-    // Health Advisor tab → strictly Sarvam AI female voice (bulbul:v3 / priya)
+    // Health Advisor tab → strictly Sarvam AI female voice (bulbul:v3 / priya), fast pace + chunked pipeline
     if (isAdvisorTab) {
-      const cacheKey = `sarvam::${shortLang}::${cleanText.toLowerCase()}`;
-      if (sessionTtsCache.has(cacheKey)) {
-        playUrl(sessionTtsCache.get(cacheKey), playSynth, onEnded, mySeq);
-        return;
-      }
       if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
-        const uri = await global.DawaSarvam.synthesizeSpeech(cleanText, langCode);
-        if (mySeq !== speakSeq) return;
-        if (uri) {
-          sessionTtsCache.set(cacheKey, uri);
-          playUrl(uri, playSynth, onEnded, mySeq);
-          return;
+        const chunks = splitSentences(cleanText);
+        const fetchChunk = async (chunk) => {
+          const ck = `sarvam::fast::${shortLang}::${chunk.toLowerCase()}`;
+          if (sessionTtsCache.has(ck)) return sessionTtsCache.get(ck);
+          const uri = await global.DawaSarvam.synthesizeSpeech(chunk, langCode, 1.15);
+          if (uri) sessionTtsCache.set(ck, uri);
+          return uri;
+        };
+
+        hooks.onLoadingStart?.();
+        let currentPromise = fetchChunk(chunks[0]);
+
+        for (let i = 0; i < chunks.length; i++) {
+          const uri = await currentPromise;
+          if (mySeq !== speakSeq) return;
+
+          // Immediately prefetch the next sentence while playing this one
+          const nextPromise = i + 1 < chunks.length ? fetchChunk(chunks[i + 1]) : null;
+
+          if (!uri) {
+            // Fall back to synth for remaining text if Sarvam fails
+            playSynth(chunks.slice(i).join(" "));
+            return;
+          }
+
+          if (i === 0) hooks.onPlaybackStart?.();
+          await new Promise((resolve) => {
+            playUrl(uri, resolve, resolve, mySeq);
+          });
+          if (mySeq !== speakSeq) return;
+          currentPromise = nextPromise;
         }
+        if (mySeq === speakSeq && onEnded) onEnded();
+        return;
       }
       playSynth();
       return;
@@ -327,6 +363,7 @@
   global.DawaSpeech = {
     speak,
     playClip,
+    splitSentences,
     stopSpeaking,
     stopListening,
     listen,
