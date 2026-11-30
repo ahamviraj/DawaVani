@@ -1,12 +1,18 @@
-/* DawaVani — ElevenLabs TTS Integration (Find Medicine Tab: Pooja EN, Zara HI/MR) */
+/* DawaVani — ElevenLabs TTS Integration (Find Medicine Tab)
+   Pre-recorded clips in docs/audio/ use Pooja (EN) & Zara (HI/MR).
+   Live API fallback uses ElevenLabs premade female voices (Sarah / Alice)
+   because ElevenLabs Free Tier API returns 402/400 for library voices.
+*/
 (function (global) {
   const KEY_STORAGE = "dawavani_elevenlabs_key";
 
   const VOICE_IDS = {
-    en: "KGuVuryRKbUSV69EZBkB", // Pooja - Calm & Friendly
-    hi: "2RdKCZERvGDXJxxfTJ8B", // Zara - Fast Paced Customer Care Agent
-    mr: "2RdKCZERvGDXJxxfTJ8B", // Zara - Fast Paced Customer Care Agent
+    en: "Xb7hH8MSUJpSbSDYk0k2", // Alice - Clear, Engaging Educator (premade female, free-tier API compatible)
+    hi: "EXAVITQu4vr4xnSDxMaL", // Sarah - Mature, Reassuring, Confident (premade female, free-tier API compatible)
+    mr: "EXAVITQu4vr4xnSDxMaL", // Sarah - Mature, Reassuring, Confident (premade female, free-tier API compatible)
   };
+
+  let apiBlocked = false;
 
   function getApiKey() {
     try {
@@ -17,6 +23,7 @@
   }
 
   function setApiKey(key) {
+    apiBlocked = false;
     try {
       const k = (key || "").trim();
       if (k) localStorage.setItem(KEY_STORAGE, k);
@@ -35,7 +42,7 @@
    */
   async function synthesizeSpeech(text, langCode) {
     const apiKey = getApiKey();
-    if (!apiKey || !text) return null;
+    if (!apiKey || !text || apiBlocked) return null;
 
     const voiceId = getVoiceId(langCode);
     const shortLang = (langCode || "hi-IN").split("-")[0].toLowerCase();
@@ -61,6 +68,11 @@
             }),
           }
         );
+        if (resp.status === 401 || resp.status === 402 || resp.status === 429) {
+          // Quota/plan limit reached — disable live ElevenLabs for this session to avoid repeated console errors
+          apiBlocked = true;
+          return null;
+        }
         if (!resp.ok) continue;
         const blob = await resp.blob();
         if (blob && blob.size > 0) {

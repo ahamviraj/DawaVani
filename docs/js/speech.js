@@ -179,7 +179,7 @@
       return;
     }
 
-    // 3. Live ElevenLabs TTS (Pooja for EN, Zara for HI/MR)
+    // 3. Live ElevenLabs TTS (premade female voices on free-tier API)
     if (global.DawaElevenLabs && global.DawaElevenLabs.getApiKey()) {
       const uri = await global.DawaElevenLabs.synthesizeSpeech(cleanText, langCode);
       if (mySeq !== speakSeq) return;
@@ -190,7 +190,18 @@
       }
     }
 
-    // 4. Browser speechSynthesis fallback
+    // 4. Sarvam AI female voice backup if ElevenLabs quota/plan is unavailable
+    if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
+      const uri = await global.DawaSarvam.synthesizeSpeech(cleanText, langCode);
+      if (mySeq !== speakSeq) return;
+      if (uri) {
+        sessionTtsCache.set(cacheKey, uri);
+        playUrl(uri, playSynth, onEnded, mySeq);
+        return;
+      }
+    }
+
+    // 5. Browser speechSynthesis fallback
     playSynth();
   }
 
