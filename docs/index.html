@@ -21,9 +21,11 @@
         </div>
       </div>
       <div class="header-controls">
-        <button type="button" class="icon-pill" id="btn-open-settings" aria-label="Sarvam API Key Settings" title="Sarvam AI Settings">⚙️</button>
+        <button type="button" class="icon-pill" id="btn-open-settings" aria-label="AI Key Settings" title="AI Settings">
+          <span data-icon="settings"></span>
+        </button>
         <button type="button" class="icon-pill" id="btn-theme" aria-label="Toggle Dark or Light Mode" title="Toggle Theme">
-          <span id="theme-icon">🌙</span>
+          <span id="theme-icon" data-icon="moon"></span>
         </button>
         <button type="button" class="lang-pill" id="btn-open-lang" aria-label="Change Language">
           <span id="current-lang-label">हिन्दी</span> ▾
@@ -33,19 +35,23 @@
 
     <!-- Mode Switcher Bar (Medicine Finder <-> Live Health Advisor) -->
     <nav class="mode-tabs" aria-label="Primary Modes">
-      <button type="button" class="mode-tab active" id="tab-medicine">💊 Find Medicine</button>
-      <button type="button" class="mode-tab" id="tab-advisor">💬 Health Advisor</button>
+      <button type="button" class="mode-tab active" id="tab-medicine">
+        <span data-icon="pill"></span> Find Medicine
+      </button>
+      <button type="button" class="mode-tab" id="tab-advisor">
+        <span data-icon="chat"></span> Health Advisor
+      </button>
     </nav>
 
     <!-- Optional AI Keys Drawer (Zero-key compatible) -->
     <div id="settings-drawer" class="settings-drawer hidden" role="dialog" aria-label="AI Settings">
       <div class="settings-head">
-        <strong>✨ AI Settings (Optional)</strong>
-        <button type="button" class="icon-pill-dark" id="btn-close-settings">✕</button>
+        <strong><span data-icon="sparkles"></span> AI Settings (Optional)</strong>
+        <button type="button" class="icon-pill-dark" id="btn-close-settings" aria-label="Close"><span data-icon="close"></span></button>
       </div>
       <p class="sub-text">App works with zero keys. Add keys in browser memory only to enable Google AI Studio (Gemini) NLU, real Prescription OCR &amp; Health Chat, plus optional Sarvam AI.</p>
       <label class="field-label" for="input-gemini-key">Google AI Studio Key (Gemini)</label>
-      <input type="password" id="input-gemini-key" class="text-input" placeholder="Paste Google AI Studio key (AIza...)" autocomplete="off" />
+      <input type="password" id="input-gemini-key" class="text-input" placeholder="Paste Google AI Studio key..." autocomplete="off" />
       <label class="field-label" for="input-sarvam-key">Sarvam AI Key (Optional Indic TTS/Fallback)</label>
       <div class="inline-row">
         <input type="password" id="input-sarvam-key" class="text-input" placeholder="Paste Sarvam API key..." autocomplete="off" />
@@ -56,13 +62,15 @@
 
     <!-- Offline / Reminder Active Banner -->
     <div id="offline-banner" class="banner-warn hidden" role="status">
-      <span>📡 <span id="txt-offline">Offline mode — using local dataset. Prices may be old.</span></span>
+      <span><span data-icon="wifi-off"></span> <span id="txt-offline">Offline mode — using local dataset. Prices may be old.</span></span>
     </div>
     <div id="active-alarm-banner" class="banner-alarm hidden" role="alert">
       <div class="alarm-body">
-        <span class="alarm-title" id="alarm-text">⏰ Time for your medicine!</span>
+        <span class="alarm-title" id="alarm-text">Time for your medicine!</span>
         <div class="alarm-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-alarm-done">✓ हो गया / Done</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-alarm-done">
+            <span data-icon="check"></span> हो गया / Done
+          </button>
         </div>
       </div>
     </div>
@@ -77,19 +85,19 @@
         <div class="lang-grid" id="lang-buttons">
           <button type="button" class="lang-btn" data-lang="hi">
             <span class="lang-native">हिन्दी</span>
-            <span class="lang-meta">Hindi · <span class="badge-polished">Tuned</span> 🔊</span>
+            <span class="lang-meta">Hindi · <span class="badge-polished">Tuned</span> <span data-icon="speaker"></span></span>
           </button>
           <button type="button" class="lang-btn" data-lang="en">
             <span class="lang-native">English (India)</span>
-            <span class="lang-meta">Indian English · <span class="badge-polished">Tuned</span> 🔊</span>
+            <span class="lang-meta">Indian English · <span class="badge-polished">Tuned</span> <span data-icon="speaker"></span></span>
           </button>
           <button type="button" class="lang-btn" data-lang="mr">
             <span class="lang-native">मराठी</span>
-            <span class="lang-meta">Marathi · <span class="badge-polished">Tuned</span> 🔊</span>
+            <span class="lang-meta">Marathi · <span class="badge-polished">Tuned</span> <span data-icon="speaker"></span></span>
           </button>
         </div>
         <div class="banner-coming-soon" role="note">
-          🌏 <strong>More Indian Local Languages</strong> (Bengali, Punjabi, Telugu, Tamil, Bhojpuri &amp; more) are coming soon!
+          <span data-icon="globe"></span> <strong>More Indian Local Languages</strong> (Bengali, Punjabi, Telugu, Tamil, Bhojpuri &amp; more) are coming soon!
         </div>
       </section>
 
@@ -97,10 +105,10 @@
       <section id="screen-listen" class="screen" aria-labelledby="listen-prompt">
         <div class="listen-top-row">
           <button type="button" class="pill-toggle" id="btn-say-english">
-            🌐 <span id="txt-say-english">Say medicine in English</span>
+            <span data-icon="globe"></span> <span id="txt-say-english">Say medicine in English</span>
           </button>
           <button type="button" class="pill-toggle" id="btn-allergy-toggle">
-            🩺 <span id="txt-allergy-btn">Allergies</span>
+            <span data-icon="stethoscope"></span> <span id="txt-allergy-btn">Allergies</span>
           </button>
         </div>
 
@@ -120,16 +128,16 @@
 
           <button type="button" id="btn-mic" class="mic-orb" aria-label="Start Voice Input">
             <span class="mic-ring"></span>
-            <span class="mic-icon">🎙️</span>
+            <span class="mic-icon" data-icon="mic"></span>
             <span class="mic-label" id="txt-mic-label">Speak</span>
           </button>
 
-          <!-- Live Waveform & Noise Meter -->
+          <!-- Live Waveform -->
           <div id="waveform-wrap" class="waveform-wrap hidden" aria-hidden="true">
             <div class="wave-bars" id="wave-bars">
               <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
-            <div id="noise-warning" class="noise-warn hidden">🔊 High background noise — move closer to mic</div>
+            <div id="noise-warning" class="noise-warn hidden"><span data-icon="speaker"></span> High background noise — move closer to mic</div>
           </div>
 
           <!-- Recognized Transcript Bubble -->
@@ -149,8 +157,8 @@
             <button type="button" class="btn btn-primary" id="btn-manual-search">Search</button>
           </div>
           <div class="secondary-actions">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-open-spell">🔤 <span id="txt-spell-btn">Spell It</span></button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-photo-mock">📷 <span id="txt-photo-btn">Prescription</span></button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-open-spell"><span data-icon="spell"></span> <span id="txt-spell-btn">Spell It</span></button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-photo-mock"><span data-icon="camera"></span> <span id="txt-photo-btn">Prescription</span></button>
             <input type="file" id="input-photo-file" accept="image/*" capture="environment" class="hidden" />
           </div>
           <div id="quick-demo-wrap" class="demo-chips-wrap">
@@ -163,13 +171,13 @@
           </div>
         </div>
 
-        <!-- Spell-it Modal/Drawer -->
+        <!-- Spell-it Drawer -->
         <div id="spell-drawer" class="card-tan hidden">
           <p class="field-label" id="lbl-spell-help">Speak letters one by one or tap below:</p>
           <div id="spell-chips" class="chip-row"></div>
           <div class="inline-row" style="margin-top:8px;">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-spell-mic">🎙️ Speak Letter</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-spell-back">⌫ Back</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-spell-mic"><span data-icon="mic"></span> Speak Letter</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-spell-back">Back</button>
             <button type="button" class="btn btn-primary btn-sm" id="btn-spell-go">Go →</button>
           </div>
         </div>
@@ -179,13 +187,13 @@
       <section id="screen-confirm" class="screen" aria-labelledby="confirm-question">
         <div id="confirm-single-card" class="card-surface">
           <div class="confirm-header">
-            <h1 id="confirm-question" class="h1-title">Did you say Glycomet 500?</h1>
-            <button type="button" class="icon-btn-round" id="btn-replay-confirm" aria-label="Replay question">🔊</button>
+            <h1 id="confirm-question" class="h1-title">Did you say Metformin 500?</h1>
+            <button type="button" class="icon-btn-round" id="btn-replay-confirm" aria-label="Replay question"><span data-icon="speaker"></span></button>
           </div>
           <p class="salt-preview" id="confirm-salt-sub">Metformin 500mg · Tablet (Sustained Release)</p>
           <div class="yes-no-grid">
-            <button type="button" class="btn btn-primary btn-xl" id="btn-confirm-yes">✓ <span id="txt-yes">Yes / हाँ</span></button>
-            <button type="button" class="btn btn-accent-outline btn-xl" id="btn-confirm-no">✕ <span id="txt-no">No / नहीं</span></button>
+            <button type="button" class="btn btn-primary btn-xl" id="btn-confirm-yes"><span data-icon="check"></span> <span id="txt-yes">Yes / हाँ</span></button>
+            <button type="button" class="btn btn-accent-outline btn-xl" id="btn-confirm-no"><span data-icon="close"></span> <span id="txt-no">No / नहीं</span></button>
           </div>
           <p class="hint-voice" id="lbl-voice-yesno">You can also say "Haan" or "Nahi"</p>
         </div>
@@ -193,7 +201,7 @@
         <div id="disambiguate-wrap" class="disambiguate-wrap hidden">
           <h2 class="h2-title" id="lbl-pick-match">Choose the closest medicine:</h2>
           <div id="top3-list" class="candidate-list"></div>
-          <button type="button" class="btn btn-outline btn-full" id="btn-retry-mic">🎙️ <span id="txt-try-again">Speak Again</span></button>
+          <button type="button" class="btn btn-outline btn-full" id="btn-retry-mic"><span data-icon="mic"></span> <span id="txt-try-again">Speak Again</span></button>
         </div>
       </section>
 
@@ -205,16 +213,16 @@
         <div class="card-tan">
           <div class="res-top-meta">
             <span class="cat-badge" id="res-category">diabetes</span>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-replay-result">🔊 <span id="txt-replay">Replay</span></button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-replay-result"><span data-icon="speaker"></span> <span id="txt-replay">Replay</span></button>
           </div>
           <h1 id="res-salt-title" class="h1-title">Metformin 500mg</h1>
           <p class="salt-sub" id="res-form-sub">Tablet · Immediate Release</p>
           <div class="price-row">
             <div>
               <div class="price-label" id="lbl-ref-brand">Reference Brand</div>
-              <strong id="res-ref-name">Glycomet 500 (10 tabs)</strong>
+              <strong id="res-ref-name">Exermet 500 SR (15 tabs)</strong>
             </div>
-            <div class="price-val" id="res-ref-price">₹45</div>
+            <div class="price-val" id="res-ref-price">₹32.8</div>
           </div>
           <div class="source-note" id="res-brand-source">Source: Indian Medicine Dataset (MIT)</div>
         </div>
@@ -226,10 +234,10 @@
               <div class="ja-badge">Jan Aushadhi Generic</div>
               <strong class="ja-name" id="res-ja-name">Metformin Tablets IP 500 mg</strong>
             </div>
-            <div class="price-val-green" id="res-ja-price">₹8</div>
+            <div class="price-val-green" id="res-ja-price">₹10.79</div>
           </div>
-          <div class="savings-pill" id="res-savings-pill">Save 82% · ₹220/month</div>
-          <div class="source-note" id="res-ja-source">Code #142 · Jan Aushadhi Mirror (Aug 2026)</div>
+          <div class="savings-pill" id="res-savings-pill">Save 50.7% · ~₹66/month</div>
+          <div class="source-note" id="res-ja-source">Code #372 · Jan Aushadhi Mirror (Aug 2026)</div>
         </div>
 
         <!-- Cheaper Large-Mfr Brand (if available) -->
@@ -239,24 +247,24 @@
               <div class="price-label" id="lbl-cheaper-brand">Cheaper Trusted Brand</div>
               <strong id="res-cb-name">Brand X</strong>
             </div>
-            <div class="price-val" id="res-cb-price">₹18</div>
+            <div class="price-val" id="res-cb-price">₹14</div>
           </div>
         </div>
 
         <!-- Mandatory Medical Safety & Narrow-Range Banner -->
         <div id="extra-care-box" class="banner-danger hidden" role="alert">
-          ⚠️ <span id="txt-extra-care">Narrow-range medicine: Ask your doctor or pharmacist before changing the brand.</span>
+          <span data-icon="alert"></span> <span id="txt-extra-care">Narrow-range medicine: Ask your doctor or pharmacist before changing the brand.</span>
         </div>
         <div class="banner-safety" id="mandatory-safety-box">
-          🩺 <span id="txt-confirm-doctor">Please confirm with your doctor or pharmacist before switching.</span>
+          <span data-icon="stethoscope"></span> <span id="txt-confirm-doctor">Please confirm with your doctor or pharmacist before switching.</span>
         </div>
 
         <!-- Primary Actions -->
         <div class="action-grid">
-          <button type="button" class="btn btn-primary" id="btn-go-remind">⏰ <span id="txt-remind-btn">Remind Me</span></button>
-          <button type="button" class="btn btn-accent" id="btn-go-order">🛒 <span id="txt-order-btn">Order (Demo)</span></button>
+          <button type="button" class="btn btn-primary" id="btn-go-remind"><span data-icon="clock"></span> <span id="txt-remind-btn">Remind Me</span></button>
+          <button type="button" class="btn btn-accent" id="btn-go-order"><span data-icon="cart"></span> <span id="txt-order-btn">Order (Demo)</span></button>
         </div>
-        <button type="button" class="btn btn-outline btn-full" id="btn-ask-advisor-med">💬 Ask Health Advisor about this medicine</button>
+        <button type="button" class="btn btn-outline btn-full" id="btn-ask-advisor-med"><span data-icon="chat"></span> Ask Health Advisor about this medicine</button>
 
         <!-- Kendra & Pharmacy Deep Links -->
         <div class="card-surface links-card">
@@ -264,35 +272,35 @@
           <div class="chip-row" id="pharmacy-links"></div>
         </div>
 
-        <button type="button" class="btn btn-outline btn-full" id="btn-check-another">🔄 <span id="txt-check-another">Check Another Medicine</span></button>
+        <button type="button" class="btn btn-outline btn-full" id="btn-check-another"><span data-icon="refresh"></span> <span id="txt-check-another">Check Another Medicine</span></button>
       </section>
 
       <!-- SCREEN 5: Reminder & Demo Order -->
       <section id="screen-action" class="screen" aria-labelledby="action-title">
         <div id="panel-reminder" class="card-surface hidden">
-          <h1 id="action-title" class="h1-title">⏰ Set Daily Reminder</h1>
+          <h1 id="action-title" class="h1-title"><span data-icon="clock"></span> Set Daily Reminder</h1>
           <p class="sub-text" id="lbl-remind-sub">Say a time like "subah 8 baje" or tap a preset:</p>
           <div class="inline-row">
             <input type="text" id="input-remind-time" class="text-input" placeholder="e.g. subah 8 baje / 21:00" />
-            <button type="button" class="btn btn-primary btn-sm" id="btn-remind-mic">🎙️</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-remind-mic" aria-label="Speak reminder time"><span data-icon="mic"></span></button>
           </div>
           <div class="chip-row" style="margin:10px 0;">
-            <button type="button" class="demo-chip remind-preset" data-time="08:00">🌅 8:00 AM</button>
-            <button type="button" class="demo-chip remind-preset" data-time="13:00">☀️ 1:00 PM</button>
-            <button type="button" class="demo-chip remind-preset" data-time="21:00">🌙 9:00 PM</button>
-            <button type="button" class="demo-chip remind-preset" data-time="demo10s">⚡ Test in 5s</button>
+            <button type="button" class="demo-chip remind-preset" data-time="08:00">8:00 AM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="13:00">1:00 PM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="21:00">9:00 PM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="demo10s">Test in 5s</button>
           </div>
 
           <!-- Optional Family Voice Reminder (MediaRecorder) -->
           <div class="family-voice-box">
-            <span class="field-label">👨‍👩‍👧 Optional: Record a family member's voice</span>
+            <span class="field-label"><span data-icon="family"></span> Optional: Record a family member's voice</span>
             <div class="inline-row">
-              <button type="button" class="btn btn-outline btn-sm" id="btn-rec-family">● Record Note</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-rec-family">Record Note</button>
               <span id="family-rec-status" class="sub-text"></span>
             </div>
           </div>
 
-          <button type="button" class="btn btn-primary btn-full" id="btn-save-reminder">✓ <span id="txt-save-rem">Save Reminder</span></button>
+          <button type="button" class="btn btn-primary btn-full" id="btn-save-reminder"><span data-icon="check"></span> <span id="txt-save-rem">Save Reminder</span></button>
           <div id="saved-reminders-list" class="reminders-list"></div>
         </div>
 
@@ -301,30 +309,30 @@
           <h1 class="h1-title" id="order-title">Order Request Placed (Demo)</h1>
           <p id="order-summary" class="sub-text"></p>
           <div class="order-meta">
-            <div>🚚 <strong id="lbl-eta">Estimated Delivery:</strong> Tomorrow, 10 AM – 2 PM</div>
-            <div>💵 <strong id="lbl-cod">Payment:</strong> Cash on Delivery available</div>
-            <div>📋 <strong id="lbl-rx">Note:</strong> Licensed pharmacy verifies prescription before dispatch.</div>
+            <div><span data-icon="truck"></span> <strong id="lbl-eta">Estimated Delivery:</strong> Tomorrow, 10 AM – 2 PM</div>
+            <div><span data-icon="check"></span> <strong id="lbl-cod">Payment:</strong> Cash on Delivery available</div>
+            <div><span data-icon="stethoscope"></span> <strong id="lbl-rx">Note:</strong> Licensed pharmacy verifies prescription before dispatch.</div>
           </div>
         </div>
 
         <div class="action-grid" style="margin-top:12px;">
-          <button type="button" class="btn btn-outline" id="btn-back-results">← <span id="txt-back-res">Back</span></button>
-          <button type="button" class="btn btn-primary" id="btn-new-search">🔄 <span id="txt-new-search">New Medicine</span></button>
+          <button type="button" class="btn btn-outline" id="btn-back-results"><span data-icon="back"></span> <span id="txt-back-res">Back</span></button>
+          <button type="button" class="btn btn-primary" id="btn-new-search"><span data-icon="refresh"></span> <span id="txt-new-search">New Medicine</span></button>
         </div>
       </section>
 
-      <!-- SCREEN 6: Live Health & Medicine Advisor Chat (Sarvam AI + Offline Safe Mode) -->
+      <!-- SCREEN 6: Live Health & Medicine Advisor Chat -->
       <section id="screen-chat" class="screen" aria-labelledby="chat-heading">
         <div class="chat-header-bar">
           <div>
-            <h1 id="chat-heading" class="h2-title">💬 Health &amp; Medicine Advisor</h1>
-            <span id="chat-mode-badge" class="sub-text">Offline Safe Mode (set Sarvam key in ⚙️ for live AI)</span>
+            <h1 id="chat-heading" class="h2-title"><span data-icon="chat"></span> Health &amp; Medicine Advisor</h1>
+            <span id="chat-mode-badge" class="sub-text">Offline Safe Mode (add AI key in Settings for live AI)</span>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="btn-chat-clear">Clear</button>
         </div>
 
         <div class="banner-safety" style="padding:8px 12px;font-size:0.84rem;">
-          🩺 General health &amp; medicine guide only. Never diagnoses or changes doctor doses.
+          <span data-icon="stethoscope"></span> General health &amp; medicine guide only. Never diagnoses or changes doctor doses.
         </div>
 
         <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
@@ -336,7 +344,7 @@
         </div>
 
         <div class="chat-composer">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-chat-mic" aria-label="Speak health question">🎙️</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-chat-mic" aria-label="Speak health question"><span data-icon="mic"></span></button>
           <input type="text" id="input-chat" class="text-input" placeholder="Ask about health or a medicine..." />
           <button type="button" class="btn btn-primary btn-sm" id="btn-chat-send">Send</button>
         </div>
@@ -346,6 +354,7 @@
 
   <!-- Scripts -->
   <script src="js/env-config.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/gemini.js"></script>
   <script src="js/sarvam.js"></script>

@@ -48,8 +48,8 @@
     // Emergency red-flag check
     if (/(chest pain|breathing|breathless|unconscious|bleeding|seizure|सांस|सीने में दर्द|बेहोश)/.test(q)) {
       return isHi
-        ? "⚠️ यह गंभीर लक्षण हो सकते हैं। कृपया तुरंत नज़दीकी अस्पताल जाएं या 108/112 पर कॉल करें। मैं डॉक्टर की जगह नहीं ले सकता।"
-        : "⚠️ These could be urgent warning symptoms. Please visit the nearest emergency clinic or call 108/112 immediately.";
+        ? "चेतावनी: यह गंभीर लक्षण हो सकते हैं। कृपया तुरंत नज़दीकी अस्पताल जाएं या 108/112 पर कॉल करें। मैं डॉक्टर की जगह नहीं ले सकता।"
+        : "Warning: These could be urgent warning symptoms. Please visit the nearest emergency clinic or call 108/112 immediately.";
     }
 
     // Active medicine context question (check before generic fuzzy match on long sentences)
@@ -88,8 +88,8 @@
     }
 
     return isHi
-      ? "मैं आपका DawaVani स्वास्थ्य सहायक हूँ। (लाइव Sarvam AI चैट के लिए ⚙️ में API Key डालें — अभी ऑफ़लाइन सुरक्षित मोड चालू है।) आप दवाई के सॉल्ट, जन औषधि बचत या सामान्य स्वास्थ्य के बारे में पूछ सकते हैं।"
-      : "I'm your DawaVani Health Advisor (Offline Safe Mode — add a Sarvam API Key in ⚙️ for full live AI replies). Ask me about any medicine salt, generic equivalence, or general wellness.";
+      ? "मैं आपका DawaVani स्वास्थ्य सहायक हूँ। (लाइव AI चैट के लिए Settings में API Key डालें — अभी ऑफ़लाइन सुरक्षित मोड चालू है।) आप दवाई के सॉल्ट, जन औषधि बचत या सामान्य स्वास्थ्य के बारे में पूछ सकते हैं।"
+      : "I'm your DawaVani Health Advisor (Offline Safe Mode — add an AI Key in Settings for live AI replies). Ask me about any medicine salt, generic equivalence, or general wellness.";
   }
 
   /**

@@ -47,7 +47,7 @@
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute("data-theme", theme);
-    $("theme-icon").textContent = theme === "dark" ? "☀️" : "🌙";
+    $("theme-icon").innerHTML = global.DawaIcons.svg(theme === "dark" ? "sun" : "moon");
     const logoPath = theme === "dark" ? "assets/logo-dark.svg" : "assets/logo-light.svg";
     $("header-logo").src = logoPath;
     $("app-favicon").href = logoPath;
@@ -127,7 +127,7 @@
     const looksConversational = /(\?|allergy|remind|baje|kaise|kyu|kya|what|why|how|when|fever|pain|bukhar|dard|ऐलर्जी|याद|क्यों|क्या|कैसे)/i.test(query);
 
     if ((res.confidence < 0.88 || looksConversational) && global.DawaGemini && global.DawaGemini.getApiKey()) {
-      $("voice-status").textContent = "✨ Google AI Studio understanding speech...";
+      $("voice-status").textContent = "Google AI Studio understanding speech...";
       $("voice-status").classList.remove("hidden");
       const nlu = await global.DawaGemini.extractMedicineIntent(query, state.lang);
       $("voice-status").classList.add("hidden");
@@ -366,15 +366,15 @@
     const hasGemini = Boolean(global.DawaGemini && global.DawaGemini.getApiKey());
     const hasSarvam = Boolean(global.DawaSarvam && global.DawaSarvam.getApiKey());
     if (hasGemini) {
-      $("chat-mode-badge").textContent = "✨ Google AI Studio (Gemini) Connected";
+      $("chat-mode-badge").innerHTML = `${global.DawaIcons.svg("sparkles")} Google AI Studio (Gemini) Connected`;
     } else if (hasSarvam) {
-      $("chat-mode-badge").textContent = "🟢 Sarvam AI Live Connected";
+      $("chat-mode-badge").innerHTML = `${global.DawaIcons.svg("check")} Sarvam AI Live Connected`;
     } else {
-      $("chat-mode-badge").textContent = "Offline Safe Mode (add AI key in ⚙️ for live AI)";
+      $("chat-mode-badge").textContent = "Offline Safe Mode (add AI key in Settings for live AI)";
     }
     const parts = [];
-    if (hasGemini) parts.push("✓ Gemini key saved");
-    if (hasSarvam) parts.push("✓ Sarvam key saved");
+    if (hasGemini) parts.push("Gemini key saved");
+    if (hasSarvam) parts.push("Sarvam key saved");
     $("key-status-msg").textContent = parts.length ? parts.join(" · ") : "No keys set (offline safe mode active).";
   }
 
@@ -390,7 +390,7 @@
       const spk = document.createElement("button");
       spk.type = "button";
       spk.className = "chat-speak-btn";
-      spk.textContent = "🔊 Listen";
+      spk.innerHTML = `${global.DawaIcons.svg("speaker")} Listen`;
       spk.onclick = () => global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code);
       div.appendChild(spk);
     }
@@ -445,7 +445,7 @@
       const chip = document.createElement("button");
       chip.type = "button";
       chip.className = "demo-chip";
-      chip.textContent = `${a} ✕`;
+      chip.innerHTML = `${a} ${global.DawaIcons.svg("close")}`;
       chip.onclick = () => {
         state.allergies.splice(idx, 1);
         renderAllergies();
@@ -461,7 +461,7 @@
     list.slice(-4).forEach((r) => {
       const div = document.createElement("div");
       div.className = "reminder-item";
-      div.innerHTML = `<span>💊 ${r.medicineName}</span><span>⏰ ${r.timeDisplay}</span>`;
+      div.innerHTML = `<span>${global.DawaIcons.svg("pill")} ${r.medicineName}</span><span>${global.DawaIcons.svg("clock")} ${r.timeDisplay}</span>`;
       wrap.appendChild(div);
     });
   }
@@ -542,7 +542,7 @@
         $("input-photo-file").click();
       } else {
         $("transcript-box").classList.remove("hidden");
-        $("transcript-text").textContent = "📷 Demo Prescription OCR (add Gemini key in ⚙️ for live photo scan): Metformin 500";
+        $("transcript-text").textContent = "Demo Prescription OCR (add Gemini key in Settings for live photo scan): Metformin 500";
         handleMedicineQuery("Metformin 500");
       }
     };
@@ -553,13 +553,13 @@
       reader.onload = async () => {
         const dataUrl = String(reader.result || "");
         const b64 = dataUrl.split(",")[1] || "";
-        $("voice-status").textContent = "📷 Reading prescription with Google AI Studio...";
+        $("voice-status").textContent = "Reading prescription with Google AI Studio...";
         $("voice-status").classList.remove("hidden");
         try {
           const ocr = await global.DawaGemini.ocrPrescriptionImage(b64, file.type || "image/jpeg");
           $("voice-status").classList.add("hidden");
           $("transcript-box").classList.remove("hidden");
-          $("transcript-text").textContent = `📷 Gemini OCR: ${ocr.primary_query}`;
+          $("transcript-text").textContent = `Gemini OCR: ${ocr.primary_query}`;
           handleMedicineQuery(ocr.primary_query);
         } catch (err) {
           $("voice-status").textContent = `Could not read photo (${err.message}). Try typing or speaking.`;
@@ -628,7 +628,7 @@
         timeRaw,
         global.DAWAVANI_I18N[state.lang].code,
         (item) => {
-          $("alarm-text").textContent = `⏰ Time for ${item.medicineName} (${item.timeDisplay})!`;
+          $("alarm-text").textContent = `Time for ${item.medicineName} (${item.timeDisplay})!`;
           $("active-alarm-banner").classList.remove("hidden");
         }
       );
@@ -695,10 +695,10 @@
     });
     $("btn-chat-mic").onclick = () => {
       const code = state.forceEnglishMic ? "en-IN" : global.DAWAVANI_I18N[state.lang].code;
-      $("btn-chat-mic").textContent = "⏹";
+      $("btn-chat-mic").textContent = "Stop";
       global.DawaSpeech.listen(code, {
         onResult: (txt) => sendHealthMessage(txt),
-        onEnd: () => { $("btn-chat-mic").textContent = "🎙️"; },
+        onEnd: () => { $("btn-chat-mic").innerHTML = global.DawaIcons.svg("mic"); },
       });
     };
   }

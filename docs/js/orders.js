@@ -20,7 +20,7 @@
     );
     return [
       {
-        label: "🏥 Jan Aushadhi Kendra",
+        label: "Jan Aushadhi Kendra",
         url: "https://janaushadhi.gov.in/KendraDetails.aspx",
       },
       {

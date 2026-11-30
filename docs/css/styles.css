@@ -248,7 +248,11 @@ body {
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(27, 107, 58, 0.35);
 }
-.mic-icon { font-size: 2.6rem; line-height: 1; }
+.mic-icon { display: flex; align-items: center; justify-content: center; line-height: 1; }
+.mic-icon .ico { width: 42px; height: 42px; stroke-width: 2.2; }
+.ico { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.18em; flex-shrink: 0; }
+.ico-lg { width: 1.4em; height: 1.4em; }
+.icon-wrap { display: inline-flex; align-items: center; justify-content: center; }
 .mic-label { font-weight: 800; font-size: 1.05rem; }
 
 .mic-orb.listening .mic-ring {

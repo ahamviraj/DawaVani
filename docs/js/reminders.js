@@ -137,7 +137,7 @@
           const blob = new Blob(chunks, { type: "audio/webm" });
           familyAudioUrl = URL.createObjectURL(blob);
           stream.getTracks().forEach((t) => t.stop());
-          onStatus("✓ Saved family voice note");
+          onStatus("Saved family voice note");
         };
         mediaRecorder.start();
         onStatus("● Recording... tap again to stop");
