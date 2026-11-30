@@ -846,6 +846,56 @@ body {
   line-height: 1.45;
   white-space: pre-line;
 }
+.dev-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sage);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+.dev-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.dev-hack-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--primary-bright);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.dev-team-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+}
+.app-footer {
+  padding: 6px 12px 10px;
+  text-align: center;
+}
+.app-footer-badge {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.76rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.app-footer-badge:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
 @media (min-width: 640px) {
   .sheet-backdrop {
     align-items: center;

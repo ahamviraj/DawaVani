@@ -1126,6 +1126,13 @@
     if ($("btn-close-reminder")) {
       $("btn-close-reminder").onclick = () => $("reminder-modal").classList.add("hidden");
     }
+    if ($("btn-footer-about")) {
+      $("btn-footer-about").onclick = () => {
+        updateChatBadge();
+        renderProfileSummary();
+        $("settings-drawer")?.classList.remove("hidden");
+      };
+    }
     // Tap outside blurred backdrop to dismiss popups (Settings, Reminder List, SOS)
     ["settings-drawer", "reminder-modal"].forEach((id) => {
       if ($(id)) {
