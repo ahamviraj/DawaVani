@@ -13,6 +13,9 @@
 | Item | Decision |
 |---|---|
 | **Frontend Stack** | Vanilla HTML/CSS/JS (zero build step, fast debug, 300+ lines of own code) |
+| **Responsive & PWA** | Mobile-first (`360px–430px` primary, `100dvh`, `52px+` tap targets, fluid `clamp()` type) + centered `460px` mobile shell on `#EFE7DA` desktop backdrop (`>=768px`) + `manifest.json` PWA |
+| **Color System (60-30-10)** | **60%** `#FAF8F2` (warm cream bg) · **30%** `#1F2421` (charcoal text), `#EFE7DA` (warm tan: Original Brand card), `#E6ECE6` (soft sage: Jan Aushadhi Savings card) · **10%** `#1B6B3A` (Forest Green: Mic/Yes/Savings), `#C85A17` (Burnt Orange: `>=18px` bold secondary/demo actions only), `#B91C1C` (Crimson: strict medical/allergy warnings) |
+| **Logo, Banner & Fallback** | SVG capsule + soundwave icon in `#1B6B3A` squircle (favicon + PWA); compact `64px–72px` header banner so Mic/languages stay above the fold on `360px` phones; 3 quick-demo chips when mic is unavailable (Firefox/judge VM); GitHub Pages (`main/docs`) enabled for HTTPS mobile testing |
 | **Container** | `nginx:alpine` via `docker-compose.yml` (`ports: - "3000:80"`), starts with **zero secret keys** |
 | **Web Root** | `docs/` (serves both Docker `http://localhost:3000` and GitHub Pages HTTPS for mobile mic testing) |
 | **Env Config** | `.env.example` with placeholder keys only; app runs without `.env` |

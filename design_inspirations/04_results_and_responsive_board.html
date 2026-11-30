@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DawaVani — Screen 4 & Mobile Responsive UI Inspiration Board</title>
+  <style>
+    :root {
+      --bg: #FAFDF9;
+      --surface: #FFFFFF;
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --accent: #16A34A;
+      --accent-soft: #DCFCE7;
+      --warn-bg: #FEF2F2;
+      --warn-border: #DC2626;
+      --warn-text: #991B1B;
+      --amber-bg: #FFFBEB;
+      --amber-border: #D97706;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #F1F5F9;
+      color: var(--text);
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; color: var(--primary-dark); }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .board {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    /* Mobile Frame (375px) */
+    .phone {
+      width: 375px;
+      background: var(--bg);
+      border: 8px solid #1E293B;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    }
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar strong { font-size: 1.15rem; }
+    .pill {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .ja-card {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .ja-card .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #14532D;
+    }
+    .save-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .source-tag { font-size: 0.78rem; color: #166534; margin-top: 8px; }
+    .safety-banner {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      min-height: 52px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-wide { grid-column: span 2; background: #0F172A; color: #fff; }
+
+    /* Specs Panel */
+    .specs {
+      flex: 1;
+      min-width: 300px;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .specs h2 { font-size: 1.15rem; color: var(--primary-dark); }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+    .swatch {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      min-width: 110px;
+    }
+    ul { padding-left: 18px; line-height: 1.65; font-size: 0.92rem; color: #334155; }
+  </style>
+</head>
+<body>
+  <h1>DawaVani — Screen 4 (Results &amp; Safety) + Responsive Design Tokens</h1>
+  <p class="sub">Mobile-first 375px view with 48px+ tap targets, high-contrast savings badges, and mandatory safety banner.</p>
+
+  <div class="board">
+    <!-- Screen 4 Mockup -->
+    <div class="phone">
+      <div class="topbar">
+        <strong>DawaVani</strong>
+        <span class="pill">हिन्दी ▾</span>
+      </div>
+      <div class="content">
+        <div class="card">
+          <div style="font-size:0.8rem;color:#64748B;font-weight:600;">SALT: METFORMIN 500 MG · TABLET (SR)</div>
+          <div class="brand-row" style="margin-top:6px;">
+            <span>Reference Brand (Glycomet 500 SR)</span>
+            <strong>₹65 / 10</strong>
+          </div>
+        </div>
+
+        <div class="ja-card">
+          <div class="title">
+            <span>Jan Aushadhi Generic</span>
+            <span>₹12 / 10</span>
+          </div>
+          <span class="save-badge">Save ₹318 / month (81% less)</span>
+          <div class="source-tag">Source: Jan Aushadhi Mirror (Aug 2026) · Code 145</div>
+        </div>
+
+        <div class="card">
+          <div class="brand-row">
+            <span>Cheaper Brand (Large Mfr)</span>
+            <strong>₹22 / 10</strong>
+          </div>
+          <div style="font-size:0.8rem;color:#64748B;margin-top:4px;">Indian Medicine Dataset (MIT)</div>
+        </div>
+
+        <div class="safety-banner">
+          ⚠️ डॉक्टर या फार्मासिस्ट से पूछकर ही दवाई बदलें।<br/>
+          Ask your doctor or pharmacist before switching.
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary">🔊 Replay Voice</button>
+          <button class="btn btn-outline">⏰ Remind Me</button>
+          <button class="btn btn-wide">🛒 Order This (Demo)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive & Accessibility Tokens -->
+    <div class="specs">
+      <h2>Mobile-First Responsive Rules</h2>
+      <ul>
+        <li><strong>360px–430px Phones:</strong> Full-bleed single-column layout, <code>100dvh</code> height so mobile Chrome bars never clip the mic button.</li>
+        <li><strong>Tap Targets:</strong> Minimum <code>52px</code> height on all primary &amp; language buttons for senior citizens.</li>
+        <li><strong>Desktop Judges (≥768px):</strong> Centered <code>460px</code> mobile-app shell over soft slate backdrop so <code>localhost:3000</code> looks crisp and intentional.</li>
+        <li><strong>Typography:</strong> Fluid <code>clamp(1rem, 2.5vw, 1.15rem)</code> body, bold ₹ savings numbers.</li>
+        <li><strong>PWA Ready:</strong> <code>manifest.json</code> allows full-screen Android install for demo recording.</li>
+      </ul>
+
+      <h2>Color Palette</h2>
+      <div class="swatches">
+        <div class="swatch" style="background:#0F766E;">Primary #0F766E</div>
+        <div class="swatch" style="background:#16A34A;">Savings #16A34A</div>
+        <div class="swatch" style="background:#DC2626;">Safety #DC2626</div>
+        <div class="swatch" style="background:#0F172A;">Text #0F172A</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
