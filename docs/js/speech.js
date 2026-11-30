@@ -1,10 +1,8 @@
-/* DawaVani — SpeechRecognition + speechSynthesis + Audio Hook + Noise Meter */
+/* DawaVani — Fluent SpeechRecognition (Zero Mic Contention) + Sarvam/Browser TTS */
 (function (global) {
   let activeAudio = null;
-  let audioCtx = null;
-  let mediaStream = null;
-  let rafId = null;
   let audioManifest = {};
+  let activeRecognition = null;
 
   fetch("audio/index.json")
     .then((r) => (r.ok ? r.json() : {}))
@@ -21,12 +19,20 @@
     }
   }
 
+  function stopListening() {
+    if (activeRecognition) {
+      try { activeRecognition.stop(); } catch {}
+      activeRecognition = null;
+    }
+  }
+
   /**
-   * Speak text in the target language.
-   * Checks optional pre-recorded MP3 in docs/audio/<shortLang>/<audioKey>.mp3 first;
-   * falls back cleanly to browser speechSynthesis.
+   * Speak text:
+   * 1. Pre-recorded clip in docs/audio/ if listed in audio/index.json
+   * 2. Sarvam AI TTS if SARVAM_API_KEY is set in Settings
+   * 3. Browser speechSynthesis fallback
    */
-  function speak(text, langCode = "hi-IN", audioKey = null) {
+  async function speak(text, langCode = "hi-IN", audioKey = null) {
     stopSpeaking();
     const shortLang = langCode.split("-")[0];
 
@@ -34,7 +40,7 @@
       if (!("speechSynthesis" in window)) return;
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = langCode;
-      utter.rate = 0.94;
+      utter.rate = 0.95;
       const voices = window.speechSynthesis.getVoices();
       const exact = voices.find((v) => v.lang.toLowerCase() === langCode.toLowerCase());
       const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(shortLang));
@@ -44,8 +50,7 @@
 
     const manifestKey = `${shortLang}/${audioKey}`;
     if (audioKey && audioManifest[manifestKey]) {
-      const clipPath = `audio/${audioManifest[manifestKey]}`;
-      const audio = new Audio(clipPath);
+      const audio = new Audio(`audio/${audioManifest[manifestKey]}`);
       activeAudio = audio;
       audio.onerror = () => {
         if (activeAudio === audio) activeAudio = null;
@@ -57,54 +62,29 @@
       });
       return;
     }
+
+    if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
+      const sarvamUri = await global.DawaSarvam.synthesizeSpeech(text, langCode);
+      if (sarvamUri) {
+        const audio = new Audio(sarvamUri);
+        activeAudio = audio;
+        audio.onerror = () => {
+          if (activeAudio === audio) activeAudio = null;
+          playSynth();
+        };
+        audio.play().catch(() => playSynth());
+        return;
+      }
+    }
+
     playSynth();
   }
 
-  function startNoiseMonitor(onNoiseLevel) {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-    navigator.mediaDevices.getUserMedia({ audio: true })
-      .then((stream) => {
-        mediaStream = stream;
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        audioCtx = new Ctx();
-        const src = audioCtx.createMediaStreamSource(stream);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        const tick = () => {
-          analyser.getByteFrequencyData(data);
-          let sum = 0;
-          for (let i = 0; i < data.length; i++) sum += data[i];
-          const avg = sum / data.length;
-          onNoiseLevel(avg);
-          rafId = requestAnimationFrame(tick);
-        };
-        tick();
-      })
-      .catch(() => { /* Handled gracefully by SpeechRecognition error */ });
-  }
-
-  function stopNoiseMonitor() {
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    if (mediaStream) {
-      mediaStream.getTracks().forEach((t) => t.stop());
-      mediaStream = null;
-    }
-    if (audioCtx) {
-      audioCtx.close().catch(() => {});
-      audioCtx = null;
-    }
-  }
-
   /**
-   * Listen once using Web Speech API.
-   * Callbacks: onStart, onResult(transcript, confidence), onLowConfidence(transcript),
-   *            onNoise(level), onError(type), onEnd
+   * Fluent voice listener:
+   * - Does NOT open a competing getUserMedia stream (eliminates audio lock/dropouts)
+   * - Uses continuous=true + interimResults=true with a 1.7s post-speech auto-finalize timer
+   * - Supports manual stop via returned controller or clicking Mic again
    */
   function listen(langCode, callbacks = {}) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -114,71 +94,126 @@
     }
 
     stopSpeaking();
+    stopListening();
+
     const rec = new SpeechRec();
+    activeRecognition = rec;
     rec.lang = langCode;
     rec.interimResults = true;
     rec.maxAlternatives = 3;
-    rec.continuous = false;
+    rec.continuous = true;
 
-    let gotFinal = false;
+    let finalTranscript = "";
+    let latestInterim = "";
+    let bestConfidence = 0.85;
+    let silenceTimer = null;
+    let maxWaitTimer = null;
+    let settled = false;
+
+    const finalize = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(silenceTimer);
+      clearTimeout(maxWaitTimer);
+      try { rec.stop(); } catch {}
+      activeRecognition = null;
+
+      const combined = (finalTranscript || latestInterim).trim();
+      if (!combined) {
+        callbacks.onError?.("silence");
+        callbacks.onEnd?.(false);
+        return;
+      }
+      if (bestConfidence < 0.55 && combined.length < 3) {
+        callbacks.onLowConfidence?.(combined, bestConfidence);
+      } else {
+        callbacks.onResult?.(combined, bestConfidence);
+      }
+      callbacks.onEnd?.(true);
+    };
+
+    const resetSilenceTimer = (ms) => {
+      clearTimeout(silenceTimer);
+      silenceTimer = setTimeout(finalize, ms);
+    };
 
     rec.onstart = () => {
       callbacks.onStart?.();
-      if (callbacks.onNoise) startNoiseMonitor(callbacks.onNoise);
+      // Give user up to 7 seconds to start speaking if they pause first
+      maxWaitTimer = setTimeout(() => {
+        if (!finalTranscript && !latestInterim) finalize();
+      }, 7000);
     };
 
     rec.onresult = (event) => {
-      const res = event.results[event.results.length - 1];
-      const alt = res[0];
-      const transcript = (alt.transcript || "").trim();
-      const conf = typeof alt.confidence === "number" && alt.confidence > 0 ? alt.confidence : 0.85;
-
-      if (!res.isFinal) {
-        callbacks.onInterim?.(transcript);
-        return;
+      clearTimeout(maxWaitTimer);
+      let interimChunk = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        const alt = res[0];
+        const txt = (alt.transcript || "").trim();
+        if (typeof alt.confidence === "number" && alt.confidence > 0) {
+          bestConfidence = alt.confidence;
+        }
+        if (res.isFinal) {
+          finalTranscript = `${finalTranscript} ${txt}`.trim();
+        } else {
+          interimChunk = `${interimChunk} ${txt}`.trim();
+        }
       }
 
-      gotFinal = true;
-      if (conf < 0.60) {
-        callbacks.onLowConfidence?.(transcript, conf);
-      } else {
-        callbacks.onResult?.(transcript, conf);
-      }
+      latestInterim = interimChunk;
+      const preview = `${finalTranscript} ${latestInterim}`.trim();
+      if (preview) callbacks.onInterim?.(preview);
+
+      // Once user stops talking for 1.6s after a phrase, finalize fluently
+      resetSilenceTimer(finalTranscript ? 1200 : 1800);
     };
 
     rec.onerror = (event) => {
-      stopNoiseMonitor();
+      if (settled) return;
       const err = event.error || "unknown";
+      // If we already captured words, deliver them instead of throwing an error
+      if ((finalTranscript || latestInterim).trim()) {
+        finalize();
+        return;
+      }
+      settled = true;
+      clearTimeout(silenceTimer);
+      clearTimeout(maxWaitTimer);
+      activeRecognition = null;
       if (err === "not-allowed" || err === "service-not-allowed") {
         callbacks.onError?.("denied");
-      } else if (err === "no-speech") {
+      } else if (err === "no-speech" || err === "aborted") {
         callbacks.onError?.("silence");
       } else {
         callbacks.onError?.(err);
       }
+      callbacks.onEnd?.(false);
     };
 
     rec.onend = () => {
-      stopNoiseMonitor();
-      if (!gotFinal) {
-        callbacks.onEnd?.(false);
-      } else {
-        callbacks.onEnd?.(true);
-      }
+      if (!settled) finalize();
     };
 
     try {
       rec.start();
     } catch (e) {
-      stopNoiseMonitor();
+      activeRecognition = null;
       callbacks.onError?.("start_failed");
+      callbacks.onEnd?.(false);
     }
-    return rec;
+
+    return {
+      stop: finalize,
+    };
   }
 
   global.DawaSpeech = {
     speak,
     stopSpeaking,
+    stopListening,
     listen,
+    isListening: () => Boolean(activeRecognition),
   };
 })(window);

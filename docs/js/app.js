@@ -11,6 +11,8 @@
     currentMatch: null,
     currentCandidates: [],
     selectedMedicine: null,
+    micController: null,
+    chatHistory: [],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -37,6 +39,8 @@
   function showScreen(screenId) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
     $(screenId).classList.add("active");
+    $("tab-medicine").classList.toggle("active", screenId !== "screen-chat");
+    $("tab-advisor").classList.toggle("active", screenId === "screen-chat");
     global.DawaSpeech?.stopSpeaking();
   }
 
@@ -257,15 +261,21 @@
   }
 
   function startMicFlow() {
+    // If already listening, tapping Mic acts as fluent "Done speaking" trigger
+    if (state.micController && global.DawaSpeech.isListening()) {
+      state.micController.stop();
+      return;
+    }
+
     const langCode = state.forceEnglishMic ? "en-IN" : global.DAWAVANI_I18N[state.lang].code;
     const micBtn = $("btn-mic");
     const waveWrap = $("waveform-wrap");
     const noiseWarn = $("noise-warning");
 
-    global.DawaSpeech.listen(langCode, {
+    state.micController = global.DawaSpeech.listen(langCode, {
       onStart: () => {
         micBtn.classList.add("listening");
-        $("txt-mic-label").textContent = t("micListening");
+        $("txt-mic-label").textContent = "Tap to Stop";
         waveWrap.classList.remove("hidden");
         noiseWarn.classList.add("hidden");
         $("voice-status").classList.add("hidden");
@@ -273,9 +283,6 @@
       onInterim: (txt) => {
         $("transcript-box").classList.remove("hidden");
         $("transcript-text").textContent = txt;
-      },
-      onNoise: (avg) => {
-        noiseWarn.classList.toggle("hidden", avg < 75);
       },
       onLowConfidence: () => {
         state.retryCount += 1;
@@ -304,11 +311,69 @@
         }
       },
       onEnd: () => {
+        state.micController = null;
         micBtn.classList.remove("listening");
         $("txt-mic-label").textContent = t("micSpeak");
         waveWrap.classList.add("hidden");
       },
     });
+  }
+
+  function updateChatBadge() {
+    const hasKey = Boolean(global.DawaSarvam && global.DawaSarvam.getApiKey());
+    $("chat-mode-badge").textContent = hasKey
+      ? "🟢 Sarvam AI Live Connected"
+      : "Offline Safe Mode (set Sarvam key in ⚙️ for live AI)";
+    $("key-status-msg").textContent = hasKey ? "✓ Sarvam API key saved in browser." : "No key set (offline safe mode active).";
+  }
+
+  function appendChatBubble(role, text, speakNow = false) {
+    const box = $("chat-messages");
+    const div = document.createElement("div");
+    div.className = `chat-bubble ${role === "user" ? "user" : "bot"}`;
+    const p = document.createElement("span");
+    p.textContent = text;
+    div.appendChild(p);
+
+    if (role !== "user") {
+      const spk = document.createElement("button");
+      spk.type = "button";
+      spk.className = "chat-speak-btn";
+      spk.textContent = "🔊 Listen";
+      spk.onclick = () => global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code);
+      div.appendChild(spk);
+    }
+
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    if (speakNow && role !== "user") {
+      global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code);
+    }
+  }
+
+  async function sendHealthMessage(rawText) {
+    const text = (rawText || "").trim();
+    if (!text) return;
+    $("input-chat").value = "";
+    appendChatBubble("user", text, false);
+
+    const typingDiv = document.createElement("div");
+    typingDiv.className = "chat-bubble bot";
+    typingDiv.textContent = "Thinking...";
+    $("chat-messages").appendChild(typingDiv);
+    $("chat-messages").scrollTop = $("chat-messages").scrollHeight;
+
+    const res = await global.DawaSarvam.chat(
+      state.chatHistory,
+      text,
+      state.lang,
+      state.selectedMedicine,
+      state.medicines
+    );
+    typingDiv.remove();
+
+    state.chatHistory.push({ role: "user", content: text }, { role: "assistant", content: res.reply });
+    appendChatBubble("assistant", res.reply, true);
   }
 
   function renderAllergies() {
@@ -491,10 +556,64 @@
 
     $("btn-back-results").onclick = () => showScreen("screen-results");
     $("btn-new-search").onclick = () => showScreen("screen-listen");
+
+    // Mode tabs & Settings drawer
+    $("tab-medicine").onclick = () => showScreen("screen-listen");
+    $("tab-advisor").onclick = () => {
+      updateChatBadge();
+      showScreen("screen-chat");
+      if ($("chat-messages").children.length === 0) {
+        const greet = state.lang === "hi"
+          ? "नमस्ते! मैं आपका DawaVani स्वास्थ्य और दवाई सलाहकार हूँ। किसी भी दवाई, जन औषधि बचत या सामान्य स्वास्थ्य के बारे में पूछें।"
+          : "Namaste! I am your DawaVani Health & Medicine Advisor. Ask me about any medicine, generic savings, or general health.";
+        appendChatBubble("assistant", greet, false);
+      }
+    };
+
+    $("btn-ask-advisor-med").onclick = () => {
+      $("tab-advisor").click();
+      if (state.selectedMedicine) {
+        sendHealthMessage(`Tell me about ${state.selectedMedicine.salt_display} and if the Jan Aushadhi generic is safe.`);
+      }
+    };
+
+    $("btn-open-settings").onclick = () => {
+      $("input-sarvam-key").value = global.DawaSarvam.getApiKey();
+      updateChatBadge();
+      $("settings-drawer").classList.toggle("hidden");
+    };
+    $("btn-close-settings").onclick = () => $("settings-drawer").classList.add("hidden");
+    $("btn-save-key").onclick = () => {
+      global.DawaSarvam.setApiKey($("input-sarvam-key").value);
+      updateChatBadge();
+      $("settings-drawer").classList.add("hidden");
+    };
+
+    // Health Advisor Chat Controls
+    $("btn-chat-send").onclick = () => sendHealthMessage($("input-chat").value);
+    $("input-chat").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendHealthMessage($("input-chat").value);
+    });
+    $("btn-chat-clear").onclick = () => {
+      state.chatHistory = [];
+      $("chat-messages").innerHTML = "";
+    };
+    document.querySelectorAll(".chat-starter").forEach((btn) => {
+      btn.onclick = () => sendHealthMessage(btn.dataset.msg);
+    });
+    $("btn-chat-mic").onclick = () => {
+      const code = state.forceEnglishMic ? "en-IN" : global.DAWAVANI_I18N[state.lang].code;
+      $("btn-chat-mic").textContent = "⏹";
+      global.DawaSpeech.listen(code, {
+        onResult: (txt) => sendHealthMessage(txt),
+        onEnd: () => { $("btn-chat-mic").textContent = "🎙️"; },
+      });
+    };
   }
 
   async function init() {
     wireEvents();
+    updateChatBadge();
     applyLanguage("hi", false);
     try {
       const resp = await fetch("data/medicines.json");

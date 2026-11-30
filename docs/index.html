@@ -21,6 +21,7 @@
         </div>
       </div>
       <div class="header-controls">
+        <button type="button" class="icon-pill" id="btn-open-settings" aria-label="Sarvam API Key Settings" title="Sarvam AI Settings">⚙️</button>
         <button type="button" class="icon-pill" id="btn-theme" aria-label="Toggle Dark or Light Mode" title="Toggle Theme">
           <span id="theme-icon">🌙</span>
         </button>
@@ -29,6 +30,26 @@
         </button>
       </div>
     </header>
+
+    <!-- Mode Switcher Bar (Medicine Finder <-> Live Health Advisor) -->
+    <nav class="mode-tabs" aria-label="Primary Modes">
+      <button type="button" class="mode-tab active" id="tab-medicine">💊 Find Medicine</button>
+      <button type="button" class="mode-tab" id="tab-advisor">💬 Health Advisor</button>
+    </nav>
+
+    <!-- Optional Sarvam API Key Drawer (Zero-key compatible) -->
+    <div id="settings-drawer" class="settings-drawer hidden" role="dialog" aria-label="Sarvam AI Settings">
+      <div class="settings-head">
+        <strong>🔑 Sarvam AI Key (Optional)</strong>
+        <button type="button" class="icon-pill-dark" id="btn-close-settings">✕</button>
+      </div>
+      <p class="sub-text">App works with zero keys. Add a Sarvam key to enable live Sarvam AI chat &amp; natural Indic TTS (stored in browser memory only).</p>
+      <div class="inline-row">
+        <input type="password" id="input-sarvam-key" class="text-input" placeholder="Paste Sarvam API key..." autocomplete="off" />
+        <button type="button" class="btn btn-primary btn-sm" id="btn-save-key">Save</button>
+      </div>
+      <div id="key-status-msg" class="sub-text"></div>
+    </div>
 
     <!-- Offline / Reminder Active Banner -->
     <div id="offline-banner" class="banner-warn hidden" role="status">
@@ -236,6 +257,7 @@
           <button type="button" class="btn btn-primary" id="btn-go-remind">⏰ <span id="txt-remind-btn">Remind Me</span></button>
           <button type="button" class="btn btn-accent" id="btn-go-order">🛒 <span id="txt-order-btn">Order (Demo)</span></button>
         </div>
+        <button type="button" class="btn btn-outline btn-full" id="btn-ask-advisor-med">💬 Ask Health Advisor about this medicine</button>
 
         <!-- Kendra & Pharmacy Deep Links -->
         <div class="card-surface links-card">
@@ -291,11 +313,41 @@
           <button type="button" class="btn btn-primary" id="btn-new-search">🔄 <span id="txt-new-search">New Medicine</span></button>
         </div>
       </section>
+
+      <!-- SCREEN 6: Live Health & Medicine Advisor Chat (Sarvam AI + Offline Safe Mode) -->
+      <section id="screen-chat" class="screen" aria-labelledby="chat-heading">
+        <div class="chat-header-bar">
+          <div>
+            <h1 id="chat-heading" class="h2-title">💬 Health &amp; Medicine Advisor</h1>
+            <span id="chat-mode-badge" class="sub-text">Offline Safe Mode (set Sarvam key in ⚙️ for live AI)</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-chat-clear">Clear</button>
+        </div>
+
+        <div class="banner-safety" style="padding:8px 12px;font-size:0.84rem;">
+          🩺 General health &amp; medicine guide only. Never diagnoses or changes doctor doses.
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+        <div class="chip-row" id="chat-starters">
+          <button type="button" class="demo-chip chat-starter" data-msg="Is Jan Aushadhi same quality as branded medicine?">Same quality?</button>
+          <button type="button" class="demo-chip chat-starter" data-msg="When should I see a doctor for fever?">Fever tips</button>
+          <button type="button" class="demo-chip chat-starter" data-msg="Tips for taking BP and sugar medicines daily">Daily BP/Sugar</button>
+        </div>
+
+        <div class="chat-composer">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-chat-mic" aria-label="Speak health question">🎙️</button>
+          <input type="text" id="input-chat" class="text-input" placeholder="Ask about health or a medicine..." />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-chat-send">Send</button>
+        </div>
+      </section>
     </main>
   </div>
 
   <!-- Scripts -->
   <script src="js/i18n.js"></script>
+  <script src="js/sarvam.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/matcher.js"></script>
   <script src="js/reminders.js"></script>
