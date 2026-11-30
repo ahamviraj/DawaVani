@@ -4,6 +4,7 @@
     lang: "hi",
     forceEnglishMic: false,
     theme: "dark",
+    userProfile: null,
     medicines: [],
     allergies: [],
     retryCount: 0,
@@ -494,6 +495,47 @@
       linksWrap.appendChild(a);
     });
 
+    // Google Search Availability & Nearby Jan Aushadhi Kendras (using onboarded City + State)
+    const city = state.userProfile?.city || "";
+    const stateName = state.userProfile?.state || "";
+    const locLabel = [city, stateName].filter(Boolean).join(", ") || "India (set city in Settings)";
+    if ($("kendra-location-badge")) $("kendra-location-badge").textContent = locLabel;
+
+    const gLinksWrap = $("kendra-google-links");
+    if (gLinksWrap && global.DawaOrders.buildGoogleSearchLinks) {
+      gLinksWrap.innerHTML = "";
+      global.DawaOrders.buildGoogleSearchLinks(med, city, stateName).forEach((lnk) => {
+        const a = document.createElement("a");
+        a.className = "pharm-link";
+        a.href = lnk.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = lnk.label;
+        gLinksWrap.appendChild(a);
+      });
+    }
+
+    if ($("kendra-live-results")) {
+      $("kendra-live-results").classList.add("hidden");
+      $("kendra-live-results").textContent = "";
+    }
+    if ($("btn-search-kendra-live")) {
+      $("btn-search-kendra-live").onclick = async () => {
+        const box = $("kendra-live-results");
+        if (!box) return;
+        box.classList.remove("hidden");
+        box.textContent = "Searching Google for online availability & nearby Jan Aushadhi Kendras...";
+        const summary = global.DawaGemini?.searchAvailabilityAndKendras
+          ? await global.DawaGemini.searchAvailabilityAndKendras(med, city, stateName, state.lang)
+          : null;
+        if (summary) {
+          box.textContent = summary;
+        } else {
+          box.textContent = `Use the Google Search & Google Maps buttons above to view live availability and Jan Aushadhi Kendras near ${locLabel}.`;
+        }
+      };
+    }
+
     speakResult(med, samePackJaPrice, allergyHit);
   }
 
@@ -716,7 +758,7 @@
     let replyText = "";
     if (global.DawaGemini && global.DawaGemini.getApiKey()) {
       try {
-        replyText = await global.DawaGemini.chatHealthAdvisor(state.chatHistory, text, state.lang, state.selectedMedicine);
+        replyText = await global.DawaGemini.chatHealthAdvisor(state.chatHistory, text, state.lang, state.selectedMedicine, state.userProfile);
       } catch (err) {
         replyText = "";
         global.DawaSpeech.playClip(state.lang, "error");
@@ -1141,10 +1183,132 @@
     };
   }
 
+  function renderProfileSummary() {
+    const el = $("settings-profile-summary");
+    if (!el) return;
+    const p = state.userProfile;
+    if (!p || (!p.name && !p.city)) {
+      el.textContent = "Not set yet";
+      return;
+    }
+    const parts = [
+      p.name ? p.name : "",
+      p.age ? `${p.age} yrs` : "",
+      [p.city, p.state].filter(Boolean).join(", "),
+      p.note ? `Note: ${p.note}` : "",
+    ].filter(Boolean);
+    el.textContent = parts.join(" · ");
+  }
+
+  function openOnboarding(existingProfile = null) {
+    const modal = $("onboarding-modal");
+    if (!modal) return;
+    let currentStep = 1;
+    let draftLang = existingProfile?.lang || state.lang || "hi";
+    let draftTheme = existingProfile?.theme || state.theme || "dark";
+
+    if ($("onb-name")) $("onb-name").value = existingProfile?.name || "";
+    if ($("onb-age")) $("onb-age").value = existingProfile?.age || "";
+    if ($("onb-city")) $("onb-city").value = existingProfile?.city || "";
+    if ($("onb-state")) $("onb-state").value = existingProfile?.state || "";
+    if ($("onb-note")) $("onb-note").value = existingProfile?.note || "";
+
+    const syncStepUi = () => {
+      [1, 2, 3].forEach((n) => {
+        $("onb-step-" + n)?.classList.toggle("hidden", n !== currentStep);
+        const dot = document.querySelector(`.onb-dot[data-step="${n}"]`);
+        if (dot) dot.classList.toggle("active", n === currentStep);
+      });
+      if ($("onb-step-label")) $("onb-step-label").textContent = `Step ${currentStep} of 3`;
+      $("btn-onb-back")?.classList.toggle("hidden", currentStep === 1);
+      if ($("btn-onb-next")) $("btn-onb-next").textContent = currentStep === 3 ? "Finish" : "Next";
+    };
+
+    document.querySelectorAll(".onb-lang-btn").forEach((b) => {
+      b.classList.toggle("selected", b.dataset.lang === draftLang);
+      b.onclick = () => {
+        draftLang = b.dataset.lang;
+        document.querySelectorAll(".onb-lang-btn").forEach((x) => x.classList.toggle("selected", x.dataset.lang === draftLang));
+        applyLanguage(draftLang, false);
+      };
+    });
+
+    document.querySelectorAll(".onb-theme-btn").forEach((b) => {
+      b.classList.toggle("selected", b.dataset.theme === draftTheme);
+      b.onclick = () => {
+        draftTheme = b.dataset.theme;
+        document.querySelectorAll(".onb-theme-btn").forEach((x) => x.classList.toggle("selected", x.dataset.theme === draftTheme));
+        applyTheme(draftTheme);
+      };
+    });
+
+    const finishOnboarding = async () => {
+      const saved = global.DawaDB
+        ? await global.DawaDB.saveProfile({
+            name: $("onb-name")?.value || "",
+            age: $("onb-age")?.value || "",
+            city: $("onb-city")?.value || "",
+            state: $("onb-state")?.value || "",
+            note: $("onb-note")?.value || "",
+            lang: draftLang,
+            theme: draftTheme,
+            onboardedAt: existingProfile?.onboardedAt,
+          })
+        : null;
+      state.userProfile = saved;
+      renderProfileSummary();
+      modal.classList.add("hidden");
+      showScreen("screen-listen");
+      applyLanguage(draftLang, true);
+      if (saved?.name && $("listen-prompt")) {
+        $("listen-prompt").textContent = `${saved.name}, ${t("listenPrompt")}`;
+      }
+    };
+
+    if ($("btn-onb-back")) {
+      $("btn-onb-back").onclick = () => {
+        if (currentStep > 1) { currentStep -= 1; syncStepUi(); }
+      };
+    }
+    if ($("btn-onb-skip")) {
+      $("btn-onb-skip").onclick = finishOnboarding;
+    }
+    if ($("btn-onb-next")) {
+      $("btn-onb-next").onclick = () => {
+        if (currentStep < 3) { currentStep += 1; syncStepUi(); }
+        else finishOnboarding();
+      };
+    }
+
+    syncStepUi();
+    modal.classList.remove("hidden");
+  }
+
   async function init() {
     wireEvents();
     updateChatBadge();
-    applyLanguage("hi", false);
+    if ($("btn-edit-profile")) {
+      $("btn-edit-profile").onclick = () => {
+        $("settings-drawer")?.classList.add("hidden");
+        openOnboarding(state.userProfile);
+      };
+    }
+
+    const profile = global.DawaDB ? await global.DawaDB.getProfile() : null;
+    if (profile) {
+      state.userProfile = profile;
+      if (profile.theme === "dark" || profile.theme === "light") applyTheme(profile.theme);
+      applyLanguage(profile.lang || "hi", false);
+      renderProfileSummary();
+      showScreen("screen-listen");
+      if (profile.name && $("listen-prompt")) {
+        $("listen-prompt").textContent = `${profile.name}, ${t("listenPrompt")}`;
+      }
+    } else {
+      applyLanguage("hi", false);
+      openOnboarding(null);
+    }
+
     try {
       const resp = await fetch("data/medicines.json");
       state.medicines = await resp.json();
@@ -1154,7 +1318,7 @@
       global.DawaSpeech.playClip(state.lang, "error");
     }
     // Expose clean API for debugging & automated verification
-    global.DawaApp = { searchOptions, state };
+    global.DawaApp = { searchOptions, state, openOnboarding };
   }
 
   document.addEventListener("DOMContentLoaded", init);

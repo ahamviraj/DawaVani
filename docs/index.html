@@ -83,8 +83,72 @@
         </div>
 
         <div class="settings-section">
+          <span class="field-label">Your Profile · आपकी जानकारी</span>
+          <div id="settings-profile-summary" class="sub-text">Not set yet</div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-edit-profile">Edit Profile / Re-run Onboarding</button>
+        </div>
+
+        <div class="settings-section">
           <span class="field-label">Voice &amp; AI Status</span>
           <div id="key-status-msg" class="sub-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- First-Time Onboarding Wizard (3-Step Material 3 Sheet/Dialog -> IndexedDB) -->
+    <div id="onboarding-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Welcome Onboarding">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="settings-head">
+          <strong><span data-icon="sparkles"></span> Welcome to DawaVani · स्वागत है</strong>
+          <span class="sub-text" id="onb-step-label">Step 1 of 3</span>
+        </div>
+        <div class="onb-dots" aria-hidden="true">
+          <span class="onb-dot active" data-step="1"></span>
+          <span class="onb-dot" data-step="2"></span>
+          <span class="onb-dot" data-step="3"></span>
+        </div>
+
+        <!-- Step 1: Language & Theme -->
+        <div class="onb-step" id="onb-step-1">
+          <span class="field-label">Choose Language · अपनी भाषा चुनें</span>
+          <div class="chip-row">
+            <button type="button" class="demo-chip onb-lang-btn selected" data-lang="hi">हिन्दी</button>
+            <button type="button" class="demo-chip onb-lang-btn" data-lang="en">English</button>
+            <button type="button" class="demo-chip onb-lang-btn" data-lang="mr">मराठी</button>
+          </div>
+          <span class="field-label" style="margin-top:6px;">Color Theme · थीम</span>
+          <div class="chip-row">
+            <button type="button" class="demo-chip onb-theme-btn selected" data-theme="dark"><span data-icon="moon"></span> Dark</button>
+            <button type="button" class="demo-chip onb-theme-btn" data-theme="light"><span data-icon="sun"></span> Light</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Name, Age, City + State -->
+        <div class="onb-step hidden" id="onb-step-2">
+          <span class="field-label">Your Name &amp; Age · नाम और उम्र</span>
+          <div class="inline-row">
+            <input type="text" id="onb-name" class="text-input" placeholder="Your Name (e.g. Ramesh)" />
+            <input type="number" id="onb-age" class="text-input" placeholder="Age" min="1" max="120" style="max-width:92px;" />
+          </div>
+          <span class="field-label" style="margin-top:6px;">City &amp; State (for nearby Jan Aushadhi Kendras)</span>
+          <div class="inline-row">
+            <input type="text" id="onb-city" class="text-input" placeholder="City (e.g. Pune / Lucknow)" />
+            <input type="text" id="onb-state" class="text-input" placeholder="State (e.g. Maharashtra)" />
+          </div>
+        </div>
+
+        <!-- Step 3: Health Note / Description -->
+        <div class="onb-step hidden" id="onb-step-3">
+          <span class="field-label">Any Description or Health Note (Optional)</span>
+          <textarea id="onb-note" class="text-input" rows="3" placeholder="e.g. Sugar / BP patient, allergic to sulfa, buying for parents..."></textarea>
+          <p class="sub-text">Saved locally in your browser's IndexedDB. Used to personalize Health Advisor &amp; nearby Jan Aushadhi searches.</p>
+        </div>
+
+        <div class="inline-row" style="justify-content:space-between;margin-top:6px;">
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btn-onb-back">Back</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-onb-skip">Skip</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-onb-next">Next</button>
         </div>
       </div>
     </div>
@@ -423,6 +487,19 @@
           <div class="chip-row" id="pharmacy-links"></div>
         </div>
 
+        <!-- Online Availability & Nearby Jan Aushadhi Kendras (Google Search Grounded + Maps) -->
+        <div class="card-surface kendra-search-card" id="kendra-search-card">
+          <div class="kendra-head">
+            <span class="field-label"><span data-icon="sparkles"></span> Online Availability &amp; Nearby Jan Aushadhi Kendras</span>
+            <span class="sub-text" id="kendra-location-badge">India</span>
+          </div>
+          <div class="chip-row" id="kendra-google-links"></div>
+          <button type="button" class="btn btn-outline btn-sm btn-full" id="btn-search-kendra-live" style="margin-top:8px;">
+            <span data-icon="search"></span> Search Google for Availability &amp; Kendras
+          </button>
+          <div id="kendra-live-results" class="kendra-live-results hidden"></div>
+        </div>
+
         <button type="button" class="btn btn-outline btn-full" id="btn-check-another"><span data-icon="refresh"></span> <span id="txt-check-another">Check Another Medicine</span></button>
       </section>
 
@@ -489,6 +566,7 @@
 
   <!-- Scripts -->
   <script src="js/env-config.js"></script>
+  <script src="js/db.js"></script>
   <script src="js/icons.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/gemini.js"></script>

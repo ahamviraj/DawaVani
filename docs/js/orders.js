@@ -42,8 +42,25 @@
     ];
   }
 
+  function buildGoogleSearchLinks(medicine, city = "", stateName = "") {
+    const medQuery = `${medicine.salt_display} ${medicine.reference_brand.name} buy online India price`;
+    const loc = [city, stateName].filter(Boolean).join(", ") || "India";
+    const kendraQuery = `Jan Aushadhi Kendra near ${loc}`;
+    return [
+      {
+        label: "Google: Online Availability",
+        url: `https://www.google.com/search?q=${encodeURIComponent(medQuery)}`,
+      },
+      {
+        label: `Google Maps: Kendras in ${city || "India"}`,
+        url: `https://www.google.com/maps/search/${encodeURIComponent(kendraQuery)}`,
+      },
+    ];
+  }
+
   global.DawaOrders = {
     placeOrder,
     buildPharmacyLinks,
+    buildGoogleSearchLinks,
   };
 })(window);

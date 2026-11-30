@@ -44,7 +44,7 @@
     return "";
   }
 
-  async function createInteraction({ model = MODEL_FAST, systemInstruction, input, responseFormat }) {
+  async function createInteraction({ model = MODEL_FAST, systemInstruction, input, responseFormat, tools }) {
     const apiKey = getApiKey();
     if (!apiKey) throw new Error("NO_GEMINI_KEY");
 
@@ -59,6 +59,7 @@
       };
       if (systemInstruction) body.system_instruction = systemInstruction;
       if (responseFormat) body.response_format = responseFormat;
+      if (tools) body.tools = tools;
 
       const resp = await fetch(ENDPOINT, {
         method: "POST",
@@ -163,7 +164,7 @@
   /**
    * 3. Live Health & Medicine Advisor Chat (Gemini 4 Hydrogen).
    */
-  async function chatHealthAdvisor(history, userText, langKey, activeMedicine) {
+  async function chatHealthAdvisor(history, userText, langKey, activeMedicine, userProfile = null) {
     const langNames = {
       hi: "Hindi (simple everyday Hindi, warm tone)",
       en: "simple Indian English",
@@ -172,17 +173,26 @@
     const medCtx = activeMedicine
       ? `Active verified medicine: ${activeMedicine.salt_display} (${activeMedicine.ingredients.map((i) => `${i.name} ${i.strength}`).join(" + ")}), ${activeMedicine.form}, category: ${activeMedicine.category}, Jan Aushadhi MRP ₹${activeMedicine.jan_aushadhi.price_pack} vs Reference Brand ₹${activeMedicine.reference_brand.price_pack}.`
       : "No active medicine selected.";
+    const userCtx = userProfile && (userProfile.name || userProfile.age || userProfile.city || userProfile.note)
+      ? `User profile: ${[
+          userProfile.name ? `Name: ${userProfile.name}` : "",
+          userProfile.age ? `Age: ${userProfile.age}` : "",
+          userProfile.city || userProfile.state ? `Location: ${[userProfile.city, userProfile.state].filter(Boolean).join(", ")}` : "",
+          userProfile.note ? `Health Note: ${userProfile.note}` : "",
+        ].filter(Boolean).join(" | ")}.`
+      : "";
 
     const systemInstruction = [
       `You are DawaVani Health & Medicine Advisor, a voice-first health companion for Indian families.`,
       `Reply in ${langNames[langKey] || "simple Indian English"} in 2-4 short, clear sentences suitable for listening aloud.`,
       medCtx,
+      userCtx,
       `STRICT SAFETY RULES:`,
       `- Explain general wellness, hydration, generic salt equivalence, and common side-effect awareness.`,
       `- NEVER diagnose diseases, NEVER prescribe medicines, and NEVER recommend changing or stopping a prescribed dose.`,
       `- For urgent symptoms (chest pain, breathing difficulty, fainting, severe allergy), urge immediate emergency care (108/112).`,
       `- Always remind users to confirm medicine switches with their doctor or pharmacist.`,
-    ].join("\n");
+    ].filter(Boolean).join("\n");
 
     const historyText = history
       .slice(-6)
@@ -230,6 +240,35 @@
     }
   }
 
+  /**
+   * 5. Google Search Grounded lookup for online medicine availability & nearby Jan Aushadhi Kendras.
+   */
+  async function searchAvailabilityAndKendras(med, city, stateName, langKey) {
+    if (!getApiKey() || !med) return null;
+    const loc = [city, stateName].filter(Boolean).join(", ") || "India";
+    const cacheKey = `kendra::${med.id}::${loc.toLowerCase()}::${langKey}`;
+    if (sessionCache.has(cacheKey)) return sessionCache.get(cacheKey);
+
+    try {
+      const prompt = [
+        `Search Google for:`,
+        `1) Online availability and approximate price in India for "${med.salt_display}" (${med.reference_brand.name}) on major Indian pharmacies (1mg, PharmEasy, Apollo, Netmeds).`,
+        `2) Nearby Pradhan Mantri Bhartiya Janaushadhi Kendra (Jan Aushadhi Kendra) locations in ${loc}.`,
+        `Keep it concise in 3-5 short bullet points in ${langKey === "hi" ? "Hindi" : langKey === "mr" ? "Marathi" : "simple English"}.`,
+      ].join("\n");
+
+      const out = await createInteraction({
+        model: MODEL_FAST,
+        tools: [{ type: "google_search" }],
+        input: prompt,
+      });
+      if (out) sessionCache.set(cacheKey, out);
+      return out;
+    } catch {
+      return null;
+    }
+  }
+
   global.DawaGemini = {
     getApiKey,
     setApiKey,
@@ -237,5 +276,6 @@
     ocrPrescriptionImage,
     chatHealthAdvisor,
     explainResultNatural,
+    searchAvailabilityAndKendras,
   };
 })(window);
