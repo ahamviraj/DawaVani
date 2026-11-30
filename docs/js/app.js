@@ -71,7 +71,7 @@
     $("listen-prompt").textContent = dict.listenPrompt;
     $("listen-hint").textContent = dict.listenHint;
     $("txt-mic-label").textContent = dict.micSpeak;
-    $("txt-say-english").textContent = state.forceEnglishMic ? "English mic ON" : dict.sayInEnglish;
+    $("txt-say-english").textContent = state.forceEnglishMic ? dict.altMicActive : dict.sayInEnglish;
     $("txt-allergy-btn").textContent = dict.allergyBtn;
     $("lbl-allergy").textContent = dict.allergyLabel;
     $("input-manual").placeholder = dict.manualPlaceholder;
@@ -310,6 +310,13 @@
     global.DawaSpeech.speak(speech, code, med.id);
   }
 
+  function getActiveMicLangCode() {
+    if (state.forceEnglishMic) {
+      return state.lang === "en" ? "hi-IN" : "en-IN";
+    }
+    return global.DAWAVANI_I18N[state.lang].code;
+  }
+
   function startMicFlow() {
     // If already listening, tapping Mic acts as fluent "Done speaking" trigger
     if (state.micController && global.DawaSpeech.isListening()) {
@@ -317,7 +324,7 @@
       return;
     }
 
-    const langCode = state.forceEnglishMic ? "en-IN" : global.DAWAVANI_I18N[state.lang].code;
+    const langCode = getActiveMicLangCode();
     const micBtn = $("btn-mic");
     const waveWrap = $("waveform-wrap");
     const noiseWarn = $("noise-warning");
@@ -494,6 +501,8 @@
     // Language picker
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.onclick = () => {
+        state.forceEnglishMic = false;
+        $("btn-say-english").classList.remove("active");
         applyLanguage(btn.dataset.lang, true);
         showScreen("screen-listen");
       };
@@ -702,7 +711,20 @@
       $("settings-drawer").classList.add("hidden");
     };
 
-    // Health Advisor Chat Controls
+    // Health Advisor Chat Controls (Centered Voice Dock + Collapsible Keyboard)
+    let chatMicCtrl = null;
+    $("btn-chat-type-toggle").onclick = () => {
+      $("chat-type-row").classList.toggle("hidden");
+      if (!$("chat-type-row").classList.contains("hidden")) $("input-chat").focus();
+    };
+    $("btn-chat-cancel").onclick = () => {
+      if (chatMicCtrl && global.DawaSpeech.isListening()) {
+        chatMicCtrl.stop();
+      }
+      global.DawaSpeech.stopSpeaking();
+      $("input-chat").value = "";
+      $("chat-type-row").classList.add("hidden");
+    };
     $("btn-chat-send").onclick = () => sendHealthMessage($("input-chat").value);
     $("input-chat").addEventListener("keydown", (e) => {
       if (e.key === "Enter") sendHealthMessage($("input-chat").value);
@@ -715,11 +737,18 @@
       btn.onclick = () => sendHealthMessage(btn.dataset.msg);
     });
     $("btn-chat-mic").onclick = () => {
-      const code = state.forceEnglishMic ? "en-IN" : global.DAWAVANI_I18N[state.lang].code;
-      $("btn-chat-mic").textContent = "Stop";
-      global.DawaSpeech.listen(code, {
+      if (chatMicCtrl && global.DawaSpeech.isListening()) {
+        chatMicCtrl.stop();
+        return;
+      }
+      const code = getActiveMicLangCode();
+      $("btn-chat-mic").classList.add("listening");
+      chatMicCtrl = global.DawaSpeech.listen(code, {
         onResult: (txt) => sendHealthMessage(txt),
-        onEnd: () => { $("btn-chat-mic").innerHTML = global.DawaIcons.svg("mic"); },
+        onEnd: () => {
+          chatMicCtrl = null;
+          $("btn-chat-mic").classList.remove("listening");
+        },
       });
     };
   }

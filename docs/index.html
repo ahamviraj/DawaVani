@@ -393,10 +393,21 @@
           <button type="button" class="demo-chip chat-starter" data-msg="Tips for taking BP and sugar medicines daily">Daily BP/Sugar</button>
         </div>
 
-        <div class="chat-composer">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-chat-mic" aria-label="Speak health question"><span data-icon="mic"></span></button>
+        <div id="chat-type-row" class="chat-type-row hidden">
           <input type="text" id="input-chat" class="text-input" placeholder="Ask about health or a medicine..." />
           <button type="button" class="btn btn-primary btn-sm" id="btn-chat-send">Send</button>
+        </div>
+
+        <div class="voice-dock">
+          <button type="button" class="dock-side" id="btn-chat-type-toggle" aria-label="Type health question" title="Type question">
+            <span data-icon="keyboard"></span>
+          </button>
+          <button type="button" class="dock-mic-ring dock-mic-lg" id="btn-chat-mic" aria-label="Speak health question" title="Speak">
+            <span class="dock-mic" data-icon="mic"></span>
+          </button>
+          <button type="button" class="dock-side" id="btn-chat-cancel" aria-label="Stop or Cancel" title="Cancel">
+            <span data-icon="close"></span>
+          </button>
         </div>
       </section>
     </main>

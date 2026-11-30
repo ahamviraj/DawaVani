@@ -589,6 +589,24 @@ body {
   box-shadow: 0 8px 20px rgba(27, 138, 90, 0.35);
 }
 [data-theme="dark"] .dock-mic { color: #042214; }
+.dock-mic-ring.dock-mic-lg {
+  width: 86px;
+  height: 86px;
+  position: relative;
+}
+.dock-mic-lg .dock-mic {
+  width: 66px;
+  height: 66px;
+}
+.dock-mic-lg .dock-mic .ico {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.2;
+}
+.dock-mic-ring.listening {
+  animation: pulseRing 1.2s infinite ease-out;
+  border-color: var(--primary-bright);
+}
 
 /* Cards */
 .card-surface, .card-tan, .card-sage {
@@ -790,11 +808,10 @@ body {
   padding: 2px 0;
 }
 [data-theme="light"] .chat-speak-btn { color: var(--primary); }
-.chat-composer {
+.chat-type-row {
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-top: auto;
-  padding-top: 6px;
+  padding-top: 4px;
 }
-.chat-composer .text-input { min-width: 0; }
+.chat-type-row .text-input { min-width: 0; }
