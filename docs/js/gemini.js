@@ -3,14 +3,15 @@
   const KEY_STORAGE = "dawavani_gemini_key";
   const ENDPOINT = "https://generativelanguage.googleapis.com/v1/interactions";
   const MODEL_FAST = "gemini-3.5-flash-lite";
-  const MODEL_MAIN = "gemini-4-hydrogen";
+  const MODEL_MAIN = "gemini-3.5-flash-lite";
+  const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-4-argon", "gemini-4-hydrogen"];
 
   function getApiKey() {
     try {
-      return (localStorage.getItem(KEY_STORAGE) || "").trim();
-    } catch {
-      return "";
-    }
+      const local = (localStorage.getItem(KEY_STORAGE) || "").trim();
+      if (local) return local;
+    } catch {}
+    return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.GEMINI_API_KEY) || "").trim();
   }
 
   function setApiKey(key) {
@@ -27,6 +28,7 @@
     if (Array.isArray(data.steps)) {
       for (let i = data.steps.length - 1; i >= 0; i--) {
         const step = data.steps[i];
+        if (step.type && step.type !== "model_output") continue;
         if (Array.isArray(step.content)) {
           const txt = step.content
             .filter((c) => typeof c.text === "string")
@@ -45,30 +47,39 @@
     const apiKey = getApiKey();
     if (!apiKey) throw new Error("NO_GEMINI_KEY");
 
-    const body = {
-      model,
-      input,
-      store: false, // Privacy: do not retain patient health/prescription inputs
-    };
-    if (systemInstruction) body.system_instruction = systemInstruction;
-    if (responseFormat) body.response_format = responseFormat;
+    const candidates = [model, ...FALLBACK_MODELS.filter((m) => m !== model)];
+    let lastErr = null;
 
-    const resp = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify(body),
-    });
+    for (const candidateModel of candidates) {
+      const body = {
+        model: candidateModel,
+        input,
+        store: false, // Privacy: do not retain patient health/prescription inputs
+      };
+      if (systemInstruction) body.system_instruction = systemInstruction;
+      if (responseFormat) body.response_format = responseFormat;
 
-    if (!resp.ok) {
+      const resp = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (resp.ok) {
+        const json = await resp.json();
+        return extractTextFromInteraction(json);
+      }
+
       const errTxt = await resp.text().catch(() => "");
-      throw new Error(`Gemini HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+      lastErr = new Error(`Gemini HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+      // Retry on transient capacity / rate-limit errors
+      if (resp.status !== 503 && resp.status !== 429) break;
     }
 
-    const json = await resp.json();
-    return extractTextFromInteraction(json);
+    throw lastErr || new Error("Gemini request failed");
   }
 
   /**

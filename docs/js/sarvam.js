@@ -4,10 +4,10 @@
 
   function getApiKey() {
     try {
-      return (localStorage.getItem(KEY_STORAGE) || "").trim();
-    } catch {
-      return "";
-    }
+      const local = (localStorage.getItem(KEY_STORAGE) || "").trim();
+      if (local) return local;
+    } catch {}
+    return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.SARVAM_API_KEY) || "").trim();
   }
 
   function setApiKey(key) {
