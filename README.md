@@ -10,6 +10,7 @@
 
 [![Scaler × Wispr Flow Hackathon](https://img.shields.io/badge/Hackathon-Scaler%20%C3%97%20Wispr%20Flow-10B981?style=for-the-badge)](https://github.com/ahamviraj/DawaVani)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=for-the-badge&logo=github)](https://ahamviraj.github.io/DawaVani/)
+[![Video Demo](https://img.shields.io/badge/Video%20Demo-YouTube-EF4444?style=for-the-badge&logo=youtube)](https://youtu.be/ZKkYkhK6Sys)
 [![Team ZYRON ASTRA](https://img.shields.io/badge/Team-ZYRON%20ASTRA-0F172A?style=for-the-badge&logo=github)](https://github.com/zyron-astra)
 
 ![Languages](https://img.shields.io/badge/Languages-Hindi%20%7C%20English%20%7C%20Marathi-22C55E?style=flat-square)
@@ -18,7 +19,7 @@
 ![Sarvam AI](https://img.shields.io/badge/Sarvam%20AI-bulbul%3Av3%20Streaming%20TTS-F59E0B?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-Ready%20(nginx%3Aalpine)-2496ED?style=flat-square&logo=docker)
 
-[Live Demo](https://ahamviraj.github.io/DawaVani/) • [Architecture](#-architecture--dual-voice-pipeline) • [Judge Cheat-Sheet](#-try-these-voice-commands-judge-demo-cheat-sheet) • [UI Showcase](#-ui-showcase) • [Quick Start](#-quick-start-docker--local) • [Team](#-team--zyron-astra)
+[Live Demo](https://ahamviraj.github.io/DawaVani/) • [Video Demo](https://youtu.be/ZKkYkhK6Sys) • [Architecture](#-architecture--dual-voice-pipeline) • [Judge Cheat-Sheet](#-try-these-voice-commands-judge-demo-cheat-sheet) • [UI Showcase](#-ui-showcase) • [Quick Start](#-quick-start-docker--local) • [Team](#-team--zyron-astra)
 
 </div>
 
