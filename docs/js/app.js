@@ -104,11 +104,9 @@
 
   function detectVoiceLangSwitch(transcript) {
     const tl = transcript.toLowerCase();
-    if (/(hindi|हिन्दी|हिंदी)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "hi";
-    if (/(english|अंग्रेजी|अंग्रेज़ी)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "en";
-    if (/(bengali|bangla|বাংলা)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "bn";
-    if (/(punjabi|ਪੰਜਾਬੀ)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "pa";
-    if (/(telugu|తెలుగు)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "te";
+    if (/(hindi|हिन्दी|हिंदी)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein|बोला|बोलें)/.test(tl)) return "hi";
+    if (/(english|अंग्रेजी|अंग्रेज़ी|इंग्रजी)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein|बोला|बोलें)/.test(tl)) return "en";
+    if (/(marathi|मराठी|मराठीत)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein|बोला|बोलें|bol)/.test(tl)) return "mr";
     return null;
   }
 
@@ -124,8 +122,11 @@
     $("transcript-text").textContent = query;
     $("voice-status").classList.add("hidden");
 
-    let searchQuery = query;
-    if (global.DawaGemini && global.DawaGemini.getApiKey()) {
+    // Quota guardrail: run deterministic matcher.js FIRST (0ms, 0 API calls)
+    let res = global.DawaMatcher.matchMedicine(query, state.medicines);
+    const looksConversational = /(\?|allergy|remind|baje|kaise|kyu|kya|what|why|how|when|fever|pain|bukhar|dard|ऐलर्जी|याद|क्यों|क्या|कैसे)/i.test(query);
+
+    if ((res.confidence < 0.88 || looksConversational) && global.DawaGemini && global.DawaGemini.getApiKey()) {
       $("voice-status").textContent = "✨ Google AI Studio understanding speech...";
       $("voice-status").classList.remove("hidden");
       const nlu = await global.DawaGemini.extractMedicineIntent(query, state.lang);
@@ -152,15 +153,16 @@
           $("input-remind-time").value = nlu.reminder_time;
           return;
         }
-        if (nlu.medicine_query) searchQuery = nlu.medicine_query;
+        if (nlu.medicine_query) {
+          res = global.DawaMatcher.matchMedicine(nlu.medicine_query, state.medicines);
+        }
       }
     }
 
-    const res = global.DawaMatcher.matchMedicine(searchQuery, state.medicines);
     if (res.status === "not_found") {
       $("voice-status").textContent = t("notFoundMsg");
       $("voice-status").classList.remove("hidden");
-      global.DawaSpeech.speak(t("notFoundMsg"), global.DAWAVANI_I18N[state.lang].code);
+      global.DawaSpeech.speak(t("notFoundMsg"), global.DAWAVANI_I18N[state.lang].code, "not_found");
       return;
     }
 
@@ -273,7 +275,8 @@
     const monthSave = med.saving.per_month_estimate ? Math.round(med.saving.per_month_estimate) : null;
     let speech = null;
 
-    if (global.DawaGemini && global.DawaGemini.getApiKey()) {
+    const hasClip = global.DawaSpeech.hasPreRecordedClip && global.DawaSpeech.hasPreRecordedClip(code, med.id);
+    if (!hasClip && !allergyHit && global.DawaGemini && global.DawaGemini.getApiKey()) {
       speech = await global.DawaGemini.explainResultNatural(med, samePackJaPrice, state.lang);
     }
 
@@ -333,7 +336,7 @@
           $("voice-status").textContent = t("retryAudio");
         }
         $("voice-status").classList.remove("hidden");
-        global.DawaSpeech.speak(t("retryAudio"), global.DAWAVANI_I18N[state.lang].code);
+        global.DawaSpeech.speak(t("retryAudio"), global.DAWAVANI_I18N[state.lang].code, "retry");
       },
       onResult: (transcript) => {
         state.retryCount = 0;
@@ -650,6 +653,8 @@
       if ($("chat-messages").children.length === 0) {
         const greet = state.lang === "hi"
           ? "नमस्ते! मैं आपका DawaVani स्वास्थ्य और दवाई सलाहकार हूँ। किसी भी दवाई, जन औषधि बचत या सामान्य स्वास्थ्य के बारे में पूछें।"
+          : state.lang === "mr"
+          ? "नमस्कार! मी तुमचा DawaVani आरोग्य आणि औषध सल्लागार आहे. कोणतेही औषध, जन औषधी बचत किंवा आरोग्याबद्दल विचारा."
           : "Namaste! I am your DawaVani Health & Medicine Advisor. Ask me about any medicine, generic savings, or general health.";
         appendChatBubble("assistant", greet, false);
       }

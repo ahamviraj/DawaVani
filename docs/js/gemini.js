@@ -5,6 +5,7 @@
   const MODEL_FAST = "gemini-3.5-flash-lite";
   const MODEL_MAIN = "gemini-3.5-flash-lite";
   const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-4-argon", "gemini-4-hydrogen"];
+  const sessionCache = new Map();
 
   function getApiKey() {
     try {
@@ -88,12 +89,14 @@
    */
   async function extractMedicineIntent(transcript, langKey) {
     if (!getApiKey() || !transcript || transcript.trim().length < 2) return null;
+    const cacheKey = `nlu::${langKey}::${transcript.trim().toLowerCase()}`;
+    if (sessionCache.has(cacheKey)) return sessionCache.get(cacheKey);
     try {
       const txt = await createInteraction({
         model: MODEL_FAST,
         systemInstruction:
           "You are a fast NLU parser for DawaVani, an Indian voice medicine & health app. " +
-          "Given a speech transcript (Hindi, Hinglish, English, Bengali, Punjabi, or Telugu), " +
+          "Given a speech transcript (Hindi, Hinglish, Marathi, or English), " +
           "classify intent as: 'find_medicine', 'health_question', 'set_reminder', or 'add_allergy'. " +
           "If 'find_medicine', normalize the medicine/salt name into clean Latin/English spelling + numeric strength (e.g. 'metformin 500').",
         input: `User language: ${langKey}. Transcript: "${transcript}"`,
@@ -112,7 +115,9 @@
           },
         },
       });
-      return JSON.parse(txt);
+      const parsed = JSON.parse(txt);
+      sessionCache.set(cacheKey, parsed);
+      return parsed;
     } catch {
       return null;
     }
@@ -162,9 +167,7 @@
     const langNames = {
       hi: "Hindi (simple everyday Hindi, warm tone)",
       en: "simple Indian English",
-      bn: "Bengali",
-      pa: "Punjabi",
-      te: "Telugu",
+      mr: "Marathi (simple everyday Marathi, warm tone)",
     };
     const medCtx = activeMedicine
       ? `Active verified medicine: ${activeMedicine.salt_display} (${activeMedicine.ingredients.map((i) => `${i.name} ${i.strength}`).join(" + ")}), ${activeMedicine.form}, category: ${activeMedicine.category}, Jan Aushadhi MRP ₹${activeMedicine.jan_aushadhi.price_pack} vs Reference Brand ₹${activeMedicine.reference_brand.price_pack}.`
@@ -199,6 +202,8 @@
    */
   async function explainResultNatural(med, samePackJaPrice, langKey) {
     if (!getApiKey()) return null;
+    const cacheKey = `exp::${langKey}::${med.id}`;
+    if (sessionCache.has(cacheKey)) return sessionCache.get(cacheKey);
     try {
       const monthSave = med.saving.per_month_estimate ? Math.round(med.saving.per_month_estimate) : null;
       const facts = {
@@ -211,13 +216,15 @@
         monthly_saving_inr: monthSave,
         needs_extra_care: med.needs_extra_care,
       };
-      return await createInteraction({
+      const out = await createInteraction({
         model: MODEL_FAST,
         systemInstruction:
           `Summarize these verified medicine price facts in 2 warm, simple spoken sentences in ${langKey}. ` +
           `Use ONLY the numbers provided. End by advising to ask a doctor or pharmacist before switching.`,
         input: JSON.stringify(facts),
       });
+      if (out) sessionCache.set(cacheKey, out);
+      return out;
     } catch {
       return null;
     }

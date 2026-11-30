@@ -20,10 +20,10 @@
 | **Web Root** | `docs/` (serves both Docker `http://localhost:3000` and GitHub Pages HTTPS for mobile mic testing) |
 | **Env Config** | `.env.example` with placeholder keys only; app runs without `.env` |
 | **Dataset** | 110 real medicines (`docs/data/medicines.json`) derived from MIT `indian_medicine_data.csv` + Jan Aushadhi mirror |
-| **Languages (5)** | **Hindi (`hi-IN`)** & **Indian English (`en-IN`)** polished; **Bengali (`bn-IN`)**, **Punjabi (`pa-Guru-IN`)**, **Telugu (`te-IN`)** secondary UI + voice |
-| **Voice Input (STT)** | Browser `SpeechRecognition` (`webkitSpeechRecognition`) + `"Say in English"` toggle + typing/spell fallback |
-| **Voice Output (TTS)** | Browser `speechSynthesis` primary (₹0, zero-key) + `docs/audio/` hook + optional Sarvam AI TTS (`bulbul:v3`) |
-| **AI Processing (Google AI Studio)** | Optional `GEMINI_API_KEY` (`gemini-4-hydrogen` / `gemini-3.5-flash-lite` via `v1/interactions`, `store: false`): (1) Multilingual NLU intent & allergy/time extraction, (2) Real Prescription/Strip Photo OCR, (3) Live Health & Medicine Advisor Chat (with Sarvam AI fallback), (4) Voice-friendly result summary. **Deterministic `matcher.js` + `medicines.json` always verifies salt, strength, form & price—AI never invents matches.** |
+| **Languages (3 + Coming Soon)** | **Hindi (`hi-IN`)**, **Indian English (`en-IN`)**, and **Marathi (`mr-IN`)** tuned end-to-end, plus `"More Indian Local Languages coming soon"` banner |
+| **Voice Input (STT)** | Browser `SpeechRecognition` (`hi-IN`, `en-IN`, `mr-IN`) + `"Say in English"` toggle + typing/spell fallback |
+| **Voice Output (TTS)** | Pre-recorded clips in `docs/audio/` (0 quota) -> In-memory session TTS cache (replays repeats free) -> optional Sarvam AI TTS (`bulbul:v3`) -> browser `speechSynthesis` |
+| **AI Processing (Google AI Studio)** | Optional `GEMINI_API_KEY` (`gemini-3.5-flash-lite` via `v1/interactions`, `store: false`): Quota-guarded (deterministic `matcher.js` >= 0.88 skips Gemini NLU; session response cache): (1) Multilingual NLU, (2) Real Prescription/Strip Photo OCR, (3) Live Health Advisor Chat, (4) Result summary. |
 | **Indic Matching** | Pre-generated Indic script `aliases` (`devanagari`, `bengali`, `gurmukhi`, `telugu`) + JS Devanagari-to-Latin phonetic/transliteration fallback + edit distance |
 
 ---

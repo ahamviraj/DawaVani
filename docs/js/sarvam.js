@@ -22,9 +22,7 @@
     const langNames = {
       hi: "Hindi (simple everyday Hindi, Devanagari or gentle Hinglish)",
       en: "simple Indian English",
-      bn: "Bengali",
-      pa: "Punjabi",
-      te: "Telugu",
+      mr: "Marathi (simple everyday Marathi)",
     };
     const targetLang = langNames[langKey] || "simple Indian English";
     const medCtx = activeMedicine

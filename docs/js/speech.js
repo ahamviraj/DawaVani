@@ -1,8 +1,10 @@
-/* DawaVani — Fluent SpeechRecognition (Zero Mic Contention) + Sarvam/Browser TTS */
+/* DawaVani — Fluent SpeechRecognition + Pre-Recorded Audio + Session TTS Cache */
 (function (global) {
   let activeAudio = null;
   let audioManifest = {};
   let activeRecognition = null;
+  // In-memory session cache: avoids re-calling Sarvam/ElevenLabs for repeated words/phrases
+  const sessionTtsCache = new Map();
 
   fetch("audio/index.json")
     .then((r) => (r.ok ? r.json() : {}))
@@ -26,19 +28,35 @@
     }
   }
 
+  function playUrlWithFallback(url, fallbackFn) {
+    const audio = new Audio(url);
+    activeAudio = audio;
+    audio.onerror = () => {
+      if (activeAudio === audio) activeAudio = null;
+      fallbackFn();
+    };
+    audio.play().catch(() => {
+      if (activeAudio === audio) activeAudio = null;
+      fallbackFn();
+    });
+  }
+
   /**
-   * Speak text:
-   * 1. Pre-recorded clip in docs/audio/ if listed in audio/index.json
-   * 2. Sarvam AI TTS if SARVAM_API_KEY is set in Settings
-   * 3. Browser speechSynthesis fallback
+   * Speak text with strict quota efficiency:
+   * 1. Pre-recorded static clip in docs/audio/ (0 API calls, 0ms latency)
+   * 2. In-memory session TTS cache (0 extra API calls on repeat within session)
+   * 3. Live Sarvam AI TTS (saved into sessionTtsCache for instant replay)
+   * 4. Browser speechSynthesis fallback (0 API calls)
    */
   async function speak(text, langCode = "hi-IN", audioKey = null) {
     stopSpeaking();
+    const cleanText = (text || "").trim();
+    if (!cleanText) return;
     const shortLang = langCode.split("-")[0];
 
     const playSynth = () => {
       if (!("speechSynthesis" in window)) return;
-      const utter = new SpeechSynthesisUtterance(text);
+      const utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = langCode;
       utter.rate = 0.95;
       const voices = window.speechSynthesis.getVoices();
@@ -48,43 +66,38 @@
       window.speechSynthesis.speak(utter);
     };
 
-    const manifestKey = `${shortLang}/${audioKey}`;
-    if (audioKey && audioManifest[manifestKey]) {
-      const audio = new Audio(`audio/${audioManifest[manifestKey]}`);
-      activeAudio = audio;
-      audio.onerror = () => {
-        if (activeAudio === audio) activeAudio = null;
-        playSynth();
-      };
-      audio.play().catch(() => {
-        if (activeAudio === audio) activeAudio = null;
-        playSynth();
-      });
+    // 1. Pre-recorded clip in docs/audio/
+    const manifestKey = audioKey ? `${shortLang}/${audioKey}` : null;
+    if (manifestKey && audioManifest[manifestKey]) {
+      playUrlWithFallback(`audio/${audioManifest[manifestKey]}`, playSynth);
       return;
     }
 
+    // 2. Session cache hit (Sarvam / ElevenLabs audio already generated in this session)
+    const cacheKey = `${shortLang}::${cleanText.toLowerCase()}`;
+    if (sessionTtsCache.has(cacheKey)) {
+      playUrlWithFallback(sessionTtsCache.get(cacheKey), playSynth);
+      return;
+    }
+
+    // 3. Live Sarvam TTS (cached in sessionTtsCache on success)
     if (global.DawaSarvam && global.DawaSarvam.getApiKey()) {
-      const sarvamUri = await global.DawaSarvam.synthesizeSpeech(text, langCode);
+      const sarvamUri = await global.DawaSarvam.synthesizeSpeech(cleanText, langCode);
       if (sarvamUri) {
-        const audio = new Audio(sarvamUri);
-        activeAudio = audio;
-        audio.onerror = () => {
-          if (activeAudio === audio) activeAudio = null;
-          playSynth();
-        };
-        audio.play().catch(() => playSynth());
+        sessionTtsCache.set(cacheKey, sarvamUri);
+        playUrlWithFallback(sarvamUri, playSynth);
         return;
       }
     }
 
+    // 4. Browser speechSynthesis fallback
     playSynth();
   }
 
   /**
    * Fluent voice listener:
-   * - Does NOT open a competing getUserMedia stream (eliminates audio lock/dropouts)
-   * - Uses continuous=true + interimResults=true with a 1.7s post-speech auto-finalize timer
-   * - Supports manual stop via returned controller or clicking Mic again
+   * - Zero competing getUserMedia stream (eliminates audio lockouts)
+   * - continuous=true + interimResults=true with 1.2s-1.8s post-speech auto-finalize timer
    */
   function listen(langCode, callbacks = {}) {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -139,7 +152,6 @@
 
     rec.onstart = () => {
       callbacks.onStart?.();
-      // Give user up to 7 seconds to start speaking if they pause first
       maxWaitTimer = setTimeout(() => {
         if (!finalTranscript && !latestInterim) finalize();
       }, 7000);
@@ -165,15 +177,12 @@
       latestInterim = interimChunk;
       const preview = `${finalTranscript} ${latestInterim}`.trim();
       if (preview) callbacks.onInterim?.(preview);
-
-      // Once user stops talking for 1.6s after a phrase, finalize fluently
       resetSilenceTimer(finalTranscript ? 1200 : 1800);
     };
 
     rec.onerror = (event) => {
       if (settled) return;
       const err = event.error || "unknown";
-      // If we already captured words, deliver them instead of throwing an error
       if ((finalTranscript || latestInterim).trim()) {
         finalize();
         return;
@@ -198,15 +207,13 @@
 
     try {
       rec.start();
-    } catch (e) {
+    } catch {
       activeRecognition = null;
       callbacks.onError?.("start_failed");
       callbacks.onEnd?.(false);
     }
 
-    return {
-      stop: finalize,
-    };
+    return { stop: finalize };
   }
 
   global.DawaSpeech = {
@@ -215,5 +222,11 @@
     stopListening,
     listen,
     isListening: () => Boolean(activeRecognition),
+    getCacheSize: () => sessionTtsCache.size,
+    hasPreRecordedClip: (langCode, audioKey) => {
+      if (!audioKey) return false;
+      const shortLang = (langCode || "hi-IN").split("-")[0];
+      return Boolean(audioManifest[`${shortLang}/${audioKey}`]);
+    },
   };
 })(window);

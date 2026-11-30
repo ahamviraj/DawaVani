@@ -20,7 +20,8 @@ See `.env.example`. **Zero keys are required** for the core prototype (voice mat
 
 ## Features (v1 Prototype)
 
-- **5 Languages:** Hindi (`hi-IN`) & Indian English (`en-IN`) polished; Bengali (`bn-IN`), Punjabi (`pa-Guru-IN`), and Telugu (`te-IN`) UI & voice support.
+- **3 Tuned Languages (+ Coming Soon):** Hindi (`hi-IN`), Indian English (`en-IN`), and Marathi (`mr-IN`) tuned end-to-end, with more Indian languages coming soon.
+- **Quota-Smart Voice & AI:** Pre-recorded clips (`docs/audio/`) + in-memory session audio/AI caching + deterministic matching before invoking Google AI Studio (`gemini-3.5-flash-lite`), so free-tier quota is never wasted.
 - **Voice-First Medicine Lookup:** Speak a brand or salt name (or switch to `"Say in English"` / typing fallback). Matches against **110 real Indian medicines** using Indic script aliases, Devanagari-to-Latin phonetic transliteration, and fuzzy edit distance.
 - **Exact Salt, Strength & Form Matching:** Compares reference brand pack prices against **Jan Aushadhi** generics and cheaper large-manufacturer brands, showing monthly savings in ₹.
 - **Safety-First Guardrails:** AI never invents matches or doses. Displays price sources, warns on narrow-therapeutic-index drugs (e.g., Levothyroxine, Warfarin), and always reminds users to consult a doctor or pharmacist before switching.
