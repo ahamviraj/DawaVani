@@ -23,6 +23,9 @@
         </div>
       </div>
       <div class="header-controls">
+        <button type="button" class="sos-pill" id="btn-open-sos" aria-label="Emergency SOS" title="Emergency SOS">
+          SOS
+        </button>
         <button type="button" class="icon-pill" id="btn-open-reminders" aria-label="Reminder List" title="Reminders">
           <span data-icon="clock"></span>
         </button>
@@ -67,8 +70,48 @@
       </div>
 
       <div class="settings-section">
+        <span class="field-label">Emergency SOS Profile · आपातकालीन संपर्क</span>
+        <input type="text" id="input-sos-name" class="text-input" placeholder="Family contact name (e.g. Son / Beta)" />
+        <input type="tel" id="input-sos-phone" class="text-input" placeholder="Family phone (e.g. +919876543210)" />
+        <div class="inline-row">
+          <input type="text" id="input-sos-blood" class="text-input" placeholder="Blood group (e.g. O+)" />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-sos-profile">Save</button>
+        </div>
+        <div id="sos-profile-status" class="sub-text"></div>
+      </div>
+
+      <div class="settings-section">
         <span class="field-label">Voice &amp; AI Status</span>
         <div id="key-status-msg" class="sub-text"></div>
+      </div>
+    </div>
+
+    <!-- SOS Emergency Modal (3s Cancelable Countdown + 108/112 + Family Alert) -->
+    <div id="sos-modal" class="sos-modal hidden" role="dialog" aria-modal="true" aria-label="Emergency SOS">
+      <div class="sos-card">
+        <div class="sos-head">
+          <span class="sos-badge"><span data-icon="alert"></span> EMERGENCY SOS</span>
+          <button type="button" class="icon-pill-dark" id="btn-close-sos" aria-label="Close SOS"><span data-icon="close"></span></button>
+        </div>
+
+        <div id="sos-countdown-wrap" class="sos-countdown-wrap">
+          <div class="sos-countdown-ring" id="sos-countdown-num">3</div>
+          <p class="sub-text" id="sos-countdown-msg">Activating emergency help in 3 seconds...</p>
+          <button type="button" class="btn btn-outline btn-full" id="btn-cancel-sos">Cancel SOS</button>
+        </div>
+
+        <div id="sos-active-wrap" class="sos-active-wrap hidden">
+          <p class="sos-alert-text" id="sos-active-msg">Tap below to call Ambulance or notify your family immediately:</p>
+          <div class="sos-call-grid">
+            <a href="tel:108" class="btn sos-call-btn" id="btn-call-108">Call 108 (Ambulance)</a>
+            <a href="tel:112" class="btn sos-call-btn" id="btn-call-112">Call 112 (Emergency)</a>
+          </div>
+          <div id="sos-family-actions" class="sos-family-actions hidden">
+            <a href="#" class="btn btn-primary btn-full" id="btn-call-family">Call Family Contact</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full" id="btn-wa-family">Send WhatsApp SOS + Location</a>
+          </div>
+          <div class="card-surface sos-med-card" id="sos-medical-summary"></div>
+        </div>
       </div>
     </div>
 

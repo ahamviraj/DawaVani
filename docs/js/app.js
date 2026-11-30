@@ -208,8 +208,130 @@
     $("input-remind-time").focus();
   }
 
+  const SOS_STORAGE = "dawavani_sos_profile_v1";
+  let sosTimerId = null;
+
+  function loadSosProfile() {
+    try {
+      return JSON.parse(localStorage.getItem(SOS_STORAGE) || "{}") || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveSosProfile(profile) {
+    try {
+      localStorage.setItem(SOS_STORAGE, JSON.stringify(profile));
+    } catch {}
+  }
+
+  function isSosTrigger(query) {
+    return /\b(sos|bachao|emergency|call ambulance)\b|बचाओ|आपातकाल|एम्बुलेंस|मदद करो/i.test((query || "").trim());
+  }
+
+  function isRedFlagSymptom(text) {
+    return /(chest pain|breathing|breathless|unconscious|bleeding|seizure|heart attack|stroke|fainting|सांस|सीने में दर्द|बेहोश|खून)/i.test(text || "");
+  }
+
+  function closeSosModal() {
+    if (sosTimerId) {
+      clearInterval(sosTimerId);
+      sosTimerId = null;
+    }
+    $("sos-modal").classList.add("hidden");
+    global.DawaSpeech?.stopSpeaking();
+  }
+
+  function activateSos() {
+    if (sosTimerId) {
+      clearInterval(sosTimerId);
+      sosTimerId = null;
+    }
+    $("sos-countdown-wrap").classList.add("hidden");
+    $("sos-active-wrap").classList.remove("hidden");
+
+    const profile = loadSosProfile();
+    const allergiesText = state.allergies.length ? state.allergies.join(", ") : "None recorded";
+    const recentMed = state.selectedMedicine ? state.selectedMedicine.salt_display : "None selected";
+    const blood = profile.blood || "Not set";
+    $("sos-medical-summary").innerHTML =
+      `<strong>Emergency Medical Card</strong><br>` +
+      `Blood Group: <strong>${blood}</strong> · Allergies: <strong>${allergiesText}</strong><br>` +
+      `Current/Recent Medicine: <strong>${recentMed}</strong>`;
+
+    const famWrap = $("sos-family-actions");
+    if (profile.phone) {
+      famWrap.classList.remove("hidden");
+      const cleanPhone = profile.phone.replace(/[^\d+]/g, "");
+      $("btn-call-family").href = `tel:${cleanPhone}`;
+      $("btn-call-family").textContent = `Call ${profile.name || "Family"} (${profile.phone})`;
+
+      const waDigits = cleanPhone.replace(/^\+/, "");
+      const buildWaText = (locUrl) => {
+        const parts = [
+          `EMERGENCY SOS from DawaVani!`,
+          profile.blood ? `Blood Group: ${profile.blood}` : "",
+          state.allergies.length ? `Allergies: ${state.allergies.join(", ")}` : "",
+          state.selectedMedicine ? `Medicine: ${state.selectedMedicine.salt_display}` : "",
+          locUrl ? `Location: ${locUrl}` : "",
+        ].filter(Boolean);
+        return `https://wa.me/${waDigits}?text=${encodeURIComponent(parts.join("\n"))}`;
+      };
+      $("btn-wa-family").href = buildWaText("");
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const loc = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+            $("btn-wa-family").href = buildWaText(loc);
+          },
+          () => {},
+          { timeout: 4000 }
+        );
+      }
+    } else {
+      famWrap.classList.add("hidden");
+    }
+
+    const sosVoice = state.lang === "hi"
+      ? "आपातकालीन एस ओ एस चालू है। एम्बुलेंस के लिए 108 या 112 दबाएं।"
+      : state.lang === "mr"
+      ? "आणीबाणी एस ओ एस सुरू आहे. रुग्णवाहिकेसाठी 108 किंवा 112 दाबा."
+      : "Emergency SOS active. Tap 108 or 112 to call an ambulance.";
+    global.DawaSpeech.speak(sosVoice, global.DAWAVANI_I18N[state.lang].code, null, "medicine");
+  }
+
+  function openSosModal(skipCountdown = false) {
+    if (sosTimerId) {
+      clearInterval(sosTimerId);
+      sosTimerId = null;
+    }
+    $("sos-modal").classList.remove("hidden");
+    if (skipCountdown) {
+      activateSos();
+      return;
+    }
+    $("sos-countdown-wrap").classList.remove("hidden");
+    $("sos-active-wrap").classList.add("hidden");
+    let left = 3;
+    $("sos-countdown-num").textContent = String(left);
+    $("sos-countdown-msg").textContent = `Activating emergency help in ${left} seconds...`;
+    sosTimerId = setInterval(() => {
+      left -= 1;
+      if (left <= 0) {
+        activateSos();
+      } else {
+        $("sos-countdown-num").textContent = String(left);
+        $("sos-countdown-msg").textContent = `Activating emergency help in ${left} seconds...`;
+      }
+    }, 1000);
+  }
+
   async function handleMedicineQuery(query) {
     if (!query || !query.trim()) return;
+    if (isSosTrigger(query)) {
+      openSosModal(false);
+      return;
+    }
     const switchLang = detectVoiceLangSwitch(query);
     if (switchLang) {
       applyLanguage(switchLang, true);
@@ -506,7 +628,7 @@
     $("key-status-msg").textContent = parts.length ? parts.join(" · ") : "No keys set (offline safe mode active).";
   }
 
-  function appendChatBubble(role, text, speakNow = false) {
+  function appendChatBubble(role, text, speakNow = false, showSosCta = false) {
     const box = $("chat-messages");
     const div = document.createElement("div");
     div.className = `chat-bubble ${role === "user" ? "user" : "bot"}`;
@@ -522,6 +644,19 @@
       // Health Advisor always uses Sarvam TTS
       spk.onclick = () => global.DawaSpeech.speak(text, global.DAWAVANI_I18N[state.lang].code, null, "advisor");
       div.appendChild(spk);
+
+      if (showSosCta) {
+        const sosBox = document.createElement("div");
+        sosBox.className = "sos-inline-card";
+        sosBox.innerHTML = `<span><strong>Emergency?</strong> Call 108 / 112</span>`;
+        const sosBtn = document.createElement("button");
+        sosBtn.type = "button";
+        sosBtn.className = "sos-pill";
+        sosBtn.textContent = "OPEN SOS";
+        sosBtn.onclick = () => openSosModal(true);
+        sosBox.appendChild(sosBtn);
+        div.appendChild(sosBox);
+      }
     }
 
     box.appendChild(div);
@@ -566,7 +701,8 @@
     typingDiv.remove();
 
     state.chatHistory.push({ role: "user", content: text }, { role: "assistant", content: replyText });
-    appendChatBubble("assistant", replyText, true);
+    const redFlag = isRedFlagSymptom(text) || /108|112|emergency|तुरंत.*अस्पताल/i.test(replyText);
+    appendChatBubble("assistant", replyText, true, redFlag);
   }
 
   function renderAllergies() {
@@ -640,6 +776,9 @@
     // Header navigation
     if ($("btn-open-lang")) $("btn-open-lang").onclick = () => showScreen("screen-lang");
     if ($("btn-open-reminders")) $("btn-open-reminders").onclick = () => openReminderScreen();
+    if ($("btn-open-sos")) $("btn-open-sos").onclick = () => openSosModal(false);
+    if ($("btn-close-sos")) $("btn-close-sos").onclick = closeSosModal;
+    if ($("btn-cancel-sos")) $("btn-cancel-sos").onclick = closeSosModal;
     $("btn-home-logo").onclick = () => showScreen("screen-listen");
 
     // Language picker (onboarding screen + Settings drawer)
@@ -891,8 +1030,24 @@
 
     $("btn-open-settings").onclick = () => {
       updateChatBadge();
+      const prof = loadSosProfile();
+      if ($("input-sos-name")) $("input-sos-name").value = prof.name || "";
+      if ($("input-sos-phone")) $("input-sos-phone").value = prof.phone || "";
+      if ($("input-sos-blood")) $("input-sos-blood").value = prof.blood || "";
       $("settings-drawer").classList.toggle("hidden");
     };
+    if ($("btn-save-sos-profile")) {
+      $("btn-save-sos-profile").onclick = () => {
+        saveSosProfile({
+          name: ($("input-sos-name")?.value || "").trim(),
+          phone: ($("input-sos-phone")?.value || "").trim(),
+          blood: ($("input-sos-blood")?.value || "").trim(),
+        });
+        if ($("sos-profile-status")) {
+          $("sos-profile-status").textContent = "SOS emergency profile saved.";
+        }
+      };
+    }
     $("btn-close-settings").onclick = () => $("settings-drawer").classList.add("hidden");
 
     // Health Advisor Chat Controls (Centered Voice Dock + Collapsible Keyboard)

@@ -607,6 +607,125 @@ body {
   color: var(--danger, #ef4444);
 }
 
+/* ─── SOS Emergency ─── */
+.sos-pill {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(239, 68, 68, 0.7);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+[data-theme="light"] .sos-pill {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #ef4444;
+}
+.sos-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sos-modal.hidden { display: none; }
+.sos-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface);
+  border: 2px solid #ef4444;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 50px rgba(239, 68, 68, 0.25);
+}
+.sos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ef4444;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.sos-countdown-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.sos-countdown-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.25);
+}
+.sos-active-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sos-alert-text {
+  font-weight: 700;
+  margin: 0;
+}
+.sos-call-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sos-call-btn {
+  background: #dc2626;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 700;
+  padding: 12px 10px;
+  border-radius: 12px;
+}
+.sos-family-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sos-med-card {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+}
+.sos-inline-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1.5px solid #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .voice-dock {
   margin-top: auto;
   display: flex;
