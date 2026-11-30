@@ -3,7 +3,11 @@
   const STORAGE_KEY = "dawavani_reminders_v1";
   let reminders = [];
   let activeAlertId = null;
+  let activeAlertItem = null;
+  let activeOnTrigger = null;
   let repeatTimerId = null;
+  let snoozeTimerId = null;
+  let bgAudio = null;
   let familyAudioUrl = null;
   let mediaRecorder = null;
 
@@ -97,9 +101,30 @@
     return item;
   }
 
+  function startAlarmBgm() {
+    stopAlarmBgm();
+    try {
+      bgAudio = new Audio("audio/alarm_bg.ogg");
+      bgAudio.loop = true;
+      bgAudio.volume = 0.22; // slight background music under the pre-recorded alarm voice
+      bgAudio.play().catch(() => {});
+    } catch { /* ignore */ }
+  }
+
+  function stopAlarmBgm() {
+    if (bgAudio) {
+      bgAudio.pause();
+      bgAudio.currentTime = 0;
+      bgAudio = null;
+    }
+  }
+
   function triggerAlarm(item, onTrigger) {
     activeAlertId = item.id;
+    activeAlertItem = item;
+    activeOnTrigger = onTrigger;
     onTrigger?.(item);
+    startAlarmBgm();
 
     const speakReminder = () => {
       if (activeAlertId !== item.id) return;
@@ -127,12 +152,32 @@
     return reminders;
   }
 
+  function snoozeAlarm(minutes = 10) {
+    const item = activeAlertItem;
+    const onTrigger = activeOnTrigger;
+    acknowledgeAlarm();
+    if (!item) return false;
+    if (snoozeTimerId) clearTimeout(snoozeTimerId);
+    snoozeTimerId = setTimeout(() => {
+      snoozeTimerId = null;
+      triggerAlarm(item, onTrigger);
+    }, Math.max(1, minutes) * 60 * 1000);
+    return true;
+  }
+
   function acknowledgeAlarm() {
     activeAlertId = null;
+    activeAlertItem = null;
+    activeOnTrigger = null;
     if (repeatTimerId) {
       clearInterval(repeatTimerId);
       repeatTimerId = null;
     }
+    if (snoozeTimerId) {
+      clearTimeout(snoozeTimerId);
+      snoozeTimerId = null;
+    }
+    stopAlarmBgm();
     global.DawaSpeech?.stopSpeaking();
   }
 
@@ -169,6 +214,7 @@
     parseReminderTime,
     addReminder,
     deleteReminder,
+    snoozeAlarm,
     acknowledgeAlarm,
     toggleFamilyRecording,
   };

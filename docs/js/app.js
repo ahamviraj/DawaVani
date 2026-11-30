@@ -855,6 +855,10 @@
         global.DawaSpeech.speak(`Reminder set for ${medName} at ${rem.timeDisplay}`, global.DAWAVANI_I18N[state.lang].code);
       }
     };
+    $("btn-alarm-snooze").onclick = () => {
+      global.DawaReminders.snoozeAlarm(10);
+      $("active-alarm-banner").classList.add("hidden");
+    };
     $("btn-alarm-done").onclick = () => {
       global.DawaReminders.acknowledgeAlarm();
       $("active-alarm-banner").classList.add("hidden");
