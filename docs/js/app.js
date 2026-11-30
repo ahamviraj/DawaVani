@@ -1,0 +1,510 @@
+/* DawaVani — Main State Machine & UI Controller */
+(function (global) {
+  const state = {
+    lang: "hi",
+    forceEnglishMic: false,
+    theme: "light",
+    medicines: [],
+    allergies: [],
+    retryCount: 0,
+    spellLetters: [],
+    currentMatch: null,
+    currentCandidates: [],
+    selectedMedicine: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  // Clean searchOptions boundary (swappable for live backend later)
+  function searchOptions(salt, strength, form) {
+    return state.medicines.filter((m) => {
+      const sOk = m.salt_display.toLowerCase() === salt.toLowerCase();
+      const fOk = !form || m.form.toLowerCase() === form.toLowerCase();
+      const strOk = !strength || m.ingredients.some((i) => i.strength.toLowerCase() === strength.toLowerCase());
+      return sOk && fOk && strOk;
+    });
+  }
+
+  function t(key, vars = {}) {
+    const dict = global.DAWAVANI_I18N[state.lang] || global.DAWAVANI_I18N.en;
+    let str = dict[key] || global.DAWAVANI_I18N.en[key] || key;
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, v);
+    }
+    return str;
+  }
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+    $(screenId).classList.add("active");
+    global.DawaSpeech?.stopSpeaking();
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    $("theme-icon").textContent = theme === "dark" ? "☀️" : "🌙";
+    const logoPath = theme === "dark" ? "assets/logo-dark.svg" : "assets/logo-light.svg";
+    $("header-logo").src = logoPath;
+    $("app-favicon").href = logoPath;
+    try { localStorage.setItem("dawavani_theme", theme); } catch {}
+  }
+
+  function applyLanguage(langKey, shouldSpeak = false) {
+    if (!global.DAWAVANI_I18N[langKey]) return;
+    state.lang = langKey;
+    const dict = global.DAWAVANI_I18N[langKey];
+
+    $("current-lang-label").textContent = dict.label;
+    $("hdr-tagline").textContent = dict.tagline;
+    $("listen-prompt").textContent = dict.listenPrompt;
+    $("listen-hint").textContent = dict.listenHint;
+    $("txt-mic-label").textContent = dict.micSpeak;
+    $("txt-say-english").textContent = state.forceEnglishMic ? "English mic ON" : dict.sayInEnglish;
+    $("txt-allergy-btn").textContent = dict.allergyBtn;
+    $("lbl-allergy").textContent = dict.allergyLabel;
+    $("input-manual").placeholder = dict.manualPlaceholder;
+    $("btn-manual-search").textContent = dict.searchBtn;
+    $("txt-spell-btn").textContent = dict.spellBtn;
+    $("txt-photo-btn").textContent = dict.photoBtn;
+    $("lbl-try-examples").textContent = dict.tryExamples;
+    $("txt-yes").textContent = dict.yesText;
+    $("txt-no").textContent = dict.noText;
+    $("lbl-voice-yesno").textContent = dict.voiceYesNo;
+    $("lbl-pick-match").textContent = dict.pickMatch;
+    $("txt-try-again").textContent = dict.tryAgain;
+    $("lbl-ref-brand").textContent = dict.refBrand;
+    $("lbl-cheaper-brand").textContent = dict.cheaperBrand;
+    $("txt-replay").textContent = dict.replay;
+    $("txt-remind-btn").textContent = dict.remindBtn;
+    $("txt-order-btn").textContent = dict.orderBtn;
+    $("lbl-where-buy").textContent = dict.whereBuy;
+    $("txt-check-another").textContent = dict.checkAnother;
+    $("txt-confirm-doctor").textContent = dict.confirmDoctor;
+    $("txt-extra-care").textContent = dict.extraCare;
+    $("action-title").textContent = dict.remindTitle;
+    $("lbl-remind-sub").textContent = dict.remindSub;
+    $("txt-save-rem").textContent = dict.saveRem;
+    $("order-title").textContent = dict.orderTitle;
+    $("txt-back-res").textContent = dict.backRes;
+    $("txt-new-search").textContent = dict.newSearch;
+
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("selected", b.dataset.lang === langKey);
+    });
+
+    if (shouldSpeak) {
+      global.DawaSpeech.speak(`${dict.speakLangName}. ${dict.listenPrompt}`, dict.code, `welcome_${langKey}`);
+    }
+  }
+
+  function detectVoiceLangSwitch(transcript) {
+    const tl = transcript.toLowerCase();
+    if (/(hindi|हिन्दी|हिंदी)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "hi";
+    if (/(english|अंग्रेजी|अंग्रेज़ी)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "en";
+    if (/(bengali|bangla|বাংলা)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "bn";
+    if (/(punjabi|ਪੰਜਾਬੀ)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "pa";
+    if (/(telugu|తెలుగు)\s*(mein|me|bolo|please)?/.test(tl) && /(bolo|switch|change|mein)/.test(tl)) return "te";
+    return null;
+  }
+
+  function handleMedicineQuery(query) {
+    if (!query || !query.trim()) return;
+    const switchLang = detectVoiceLangSwitch(query);
+    if (switchLang) {
+      applyLanguage(switchLang, true);
+      return;
+    }
+
+    $("transcript-box").classList.remove("hidden");
+    $("transcript-text").textContent = query;
+    $("voice-status").classList.add("hidden");
+
+    const res = global.DawaMatcher.matchMedicine(query, state.medicines);
+    if (res.status === "not_found") {
+      $("voice-status").textContent = t("notFoundMsg");
+      $("voice-status").classList.remove("hidden");
+      global.DawaSpeech.speak(t("notFoundMsg"), global.DAWAVANI_I18N[state.lang].code);
+      return;
+    }
+
+    state.currentMatch = res.best;
+    state.currentCandidates = res.candidates;
+    openConfirmScreen(res);
+  }
+
+  function openConfirmScreen(res) {
+    showScreen("screen-confirm");
+    const rec = res.best.record;
+    const label = res.best.matchedLabel || rec.salt_display;
+    const strText = rec.ingredients.map((i) => `${i.name} ${i.strength}`).join(" + ");
+
+    if (res.status === "disambiguate") {
+      $("confirm-single-card").classList.add("hidden");
+      $("disambiguate-wrap").classList.remove("hidden");
+      renderTop3(res.candidates);
+      global.DawaSpeech.speak(t("pickMatch"), global.DAWAVANI_I18N[state.lang].code);
+    } else {
+      $("confirm-single-card").classList.remove("hidden");
+      $("disambiguate-wrap").classList.add("hidden");
+      const q = t("confirmQuestion", { name: label });
+      $("confirm-question").textContent = q;
+      $("confirm-salt-sub").textContent = `${strText} · ${rec.form} (${rec.release_type.replace("_", " ")})`;
+      global.DawaSpeech.speak(q, global.DAWAVANI_I18N[state.lang].code);
+    }
+  }
+
+  function renderTop3(candidates) {
+    const list = $("top3-list");
+    list.innerHTML = "";
+    candidates.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "candidate-btn";
+      const strText = c.record.ingredients.map((i) => `${i.name} ${i.strength}`).join(" + ");
+      btn.innerHTML = `<strong>${c.matchedLabel}</strong><span class="sub-text">${strText} · ${c.record.form}</span>`;
+      btn.onclick = () => showResults(c.record);
+      list.appendChild(btn);
+    });
+  }
+
+  function showResults(med) {
+    state.selectedMedicine = med;
+    showScreen("screen-results");
+
+    const strText = med.ingredients.map((i) => `${i.name} ${i.strength}`).join(" + ");
+    $("res-category").textContent = med.category;
+    $("res-salt-title").textContent = strText;
+    $("res-form-sub").textContent = `${med.form} · ${med.release_type.replace("_", " ")}`;
+
+    const ref = med.reference_brand;
+    $("res-ref-name").textContent = `${ref.name} (${ref.pack_units} ${med.form}s)`;
+    $("res-ref-price").textContent = `₹${ref.price_pack} (₹${ref.price_per_unit.toFixed(2)}/u)`;
+    $("res-brand-source").textContent = `Source: ${med.sources.brand_prices}`;
+
+    const ja = med.jan_aushadhi;
+    const samePackJaPrice = (ja.price_per_unit * ref.pack_units).toFixed(0);
+    $("res-ja-name").textContent = `${ja.generic_name} (${ja.pack_units}'s)`;
+    $("res-ja-price").textContent = `₹${ja.price_pack} (₹${ja.price_per_unit.toFixed(2)}/u)`;
+
+    const pct = med.saving.percent_vs_jan_aushadhi;
+    const monthEst = med.saving.per_month_estimate;
+    $("res-savings-pill").textContent = monthEst
+      ? `Save ${pct}% · ~₹${Math.round(monthEst)}/month`
+      : `Save ${pct}% · ₹${med.saving.per_reference_pack}/pack`;
+    $("res-ja-source").textContent = `Code #${ja.drug_code} · ${med.sources.jan_aushadhi}`;
+
+    if (med.cheaper_brand) {
+      $("cheaper-brand-card").classList.remove("hidden");
+      $("res-cb-name").textContent = `${med.cheaper_brand.name} (${med.cheaper_brand.manufacturer})`;
+      $("res-cb-price").textContent = `₹${med.cheaper_brand.price_pack}`;
+    } else {
+      $("cheaper-brand-card").classList.add("hidden");
+    }
+
+    // Allergy check (always warn first if matched!)
+    const allergyHit = med.ingredients.find((ing) =>
+      state.allergies.some((a) => ing.name.toLowerCase().includes(a) || a.includes(ing.name.toLowerCase()))
+    );
+    if (allergyHit) {
+      $("allergy-alert-box").textContent = t("allergyAlert", { salt: allergyHit.name });
+      $("allergy-alert-box").classList.remove("hidden");
+    } else {
+      $("allergy-alert-box").classList.add("hidden");
+    }
+
+    // Narrow-therapeutic-index safety banner
+    $("extra-care-box").classList.toggle("hidden", !med.needs_extra_care);
+
+    // Pharmacy deep links
+    const linksWrap = $("pharmacy-links");
+    linksWrap.innerHTML = "";
+    global.DawaOrders.buildPharmacyLinks(med).forEach((lnk) => {
+      const a = document.createElement("a");
+      a.className = "pharm-link";
+      a.href = lnk.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = lnk.label;
+      linksWrap.appendChild(a);
+    });
+
+    speakResult(med, samePackJaPrice, allergyHit);
+  }
+
+  function speakResult(med, samePackJaPrice, allergyHit) {
+    const code = global.DAWAVANI_I18N[state.lang].code;
+    const monthSave = med.saving.per_month_estimate ? Math.round(med.saving.per_month_estimate) : null;
+    let speech = monthSave
+      ? t("resultSpeech", {
+          salt: med.salt_display,
+          refPrice: Math.round(med.reference_brand.price_pack),
+          jaPrice: samePackJaPrice,
+          monthSave,
+        })
+      : t("resultSpeechShort", {
+          salt: med.salt_display,
+          refPrice: Math.round(med.reference_brand.price_pack),
+          jaPrice: samePackJaPrice,
+        });
+
+    if (allergyHit) {
+      speech = `${t("allergyAlert", { salt: allergyHit.name })} ${speech}`;
+    } else if (med.needs_extra_care) {
+      speech = `${t("extraCare")} ${speech}`;
+    }
+    global.DawaSpeech.speak(speech, code, med.id);
+  }
+
+  function startMicFlow() {
+    const langCode = state.forceEnglishMic ? "en-IN" : global.DAWAVANI_I18N[state.lang].code;
+    const micBtn = $("btn-mic");
+    const waveWrap = $("waveform-wrap");
+    const noiseWarn = $("noise-warning");
+
+    global.DawaSpeech.listen(langCode, {
+      onStart: () => {
+        micBtn.classList.add("listening");
+        $("txt-mic-label").textContent = t("micListening");
+        waveWrap.classList.remove("hidden");
+        noiseWarn.classList.add("hidden");
+        $("voice-status").classList.add("hidden");
+      },
+      onInterim: (txt) => {
+        $("transcript-box").classList.remove("hidden");
+        $("transcript-text").textContent = txt;
+      },
+      onNoise: (avg) => {
+        noiseWarn.classList.toggle("hidden", avg < 75);
+      },
+      onLowConfidence: () => {
+        state.retryCount += 1;
+        if (state.retryCount >= 2) {
+          $("spell-drawer").classList.remove("hidden");
+          $("voice-status").textContent = t("notFoundMsg");
+        } else {
+          $("voice-status").textContent = t("retryAudio");
+        }
+        $("voice-status").classList.remove("hidden");
+        global.DawaSpeech.speak(t("retryAudio"), global.DAWAVANI_I18N[state.lang].code);
+      },
+      onResult: (transcript) => {
+        state.retryCount = 0;
+        handleMedicineQuery(transcript);
+      },
+      onError: (errType) => {
+        if (errType === "denied" || errType === "unsupported") {
+          $("voice-status").textContent = t("micDenied");
+          $("voice-status").classList.remove("hidden");
+          $("input-manual").focus();
+        } else if (errType === "silence") {
+          state.retryCount += 1;
+          $("voice-status").textContent = t("retryAudio");
+          $("voice-status").classList.remove("hidden");
+        }
+      },
+      onEnd: () => {
+        micBtn.classList.remove("listening");
+        $("txt-mic-label").textContent = t("micSpeak");
+        waveWrap.classList.add("hidden");
+      },
+    });
+  }
+
+  function renderAllergies() {
+    const wrap = $("allergy-chips");
+    wrap.innerHTML = "";
+    state.allergies.forEach((a, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "demo-chip";
+      chip.textContent = `${a} ✕`;
+      chip.onclick = () => {
+        state.allergies.splice(idx, 1);
+        renderAllergies();
+      };
+      wrap.appendChild(chip);
+    });
+  }
+
+  function renderRemindersList() {
+    const list = global.DawaReminders.loadReminders();
+    const wrap = $("saved-reminders-list");
+    wrap.innerHTML = "";
+    list.slice(-4).forEach((r) => {
+      const div = document.createElement("div");
+      div.className = "reminder-item";
+      div.innerHTML = `<span>💊 ${r.medicineName}</span><span>⏰ ${r.timeDisplay}</span>`;
+      wrap.appendChild(div);
+    });
+  }
+
+  function wireEvents() {
+    // Offline indicator
+    const syncOnline = () => $("offline-banner").classList.toggle("hidden", navigator.onLine);
+    window.addEventListener("online", syncOnline);
+    window.addEventListener("offline", syncOnline);
+    syncOnline();
+
+    // Theme toggle
+    try {
+      const savedTheme = localStorage.getItem("dawavani_theme");
+      if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+    } catch {}
+    $("btn-theme").onclick = () => applyTheme(state.theme === "dark" ? "light" : "dark");
+
+    // Header navigation
+    $("btn-open-lang").onclick = () => showScreen("screen-lang");
+    $("btn-home-logo").onclick = () => showScreen("screen-listen");
+
+    // Language picker
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.onclick = () => {
+        applyLanguage(btn.dataset.lang, true);
+        showScreen("screen-listen");
+      };
+    });
+
+    // Listen screen controls
+    $("btn-say-english").onclick = () => {
+      state.forceEnglishMic = !state.forceEnglishMic;
+      $("btn-say-english").classList.toggle("active", state.forceEnglishMic);
+      applyLanguage(state.lang, false);
+    };
+    $("btn-allergy-toggle").onclick = () => $("allergy-drawer").classList.toggle("hidden");
+    $("btn-save-allergy").onclick = () => {
+      const val = $("input-allergy").value.trim().toLowerCase();
+      if (val && !state.allergies.includes(val)) {
+        state.allergies.push(val);
+        $("input-allergy").value = "";
+        renderAllergies();
+      }
+    };
+
+    $("btn-mic").onclick = startMicFlow;
+    $("btn-manual-search").onclick = () => handleMedicineQuery($("input-manual").value);
+    $("input-manual").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleMedicineQuery($("input-manual").value);
+    });
+    document.querySelectorAll(".demo-chip[data-query]").forEach((btn) => {
+      btn.onclick = () => handleMedicineQuery(btn.dataset.query);
+    });
+
+    // Spell-it mode
+    $("btn-open-spell").onclick = () => $("spell-drawer").classList.toggle("hidden");
+    $("btn-spell-mic").onclick = () => {
+      global.DawaSpeech.listen("en-IN", {
+        onResult: (txt) => {
+          const letters = txt.replace(/[^a-zA-Z]/g, "").toUpperCase().split("");
+          state.spellLetters.push(...letters);
+          $("spell-chips").innerHTML = state.spellLetters.map((l) => `<span class="demo-chip">${l}</span>`).join("");
+        },
+      });
+    };
+    $("btn-spell-back").onclick = () => {
+      state.spellLetters.pop();
+      $("spell-chips").innerHTML = state.spellLetters.map((l) => `<span class="demo-chip">${l}</span>`).join("");
+    };
+    $("btn-spell-go").onclick = () => {
+      if (state.spellLetters.length) handleMedicineQuery(state.spellLetters.join(""));
+    };
+
+    // Mock prescription photo OCR
+    $("btn-photo-mock").onclick = () => {
+      $("transcript-box").classList.remove("hidden");
+      $("transcript-text").textContent = "📷 Prescription OCR (Mock): Glycomet 500";
+      handleMedicineQuery("Glycomet 500");
+    };
+
+    // Confirm screen
+    $("btn-confirm-yes").onclick = () => {
+      if (state.currentMatch) showResults(state.currentMatch.record);
+    };
+    $("btn-confirm-no").onclick = () => {
+      $("confirm-single-card").classList.add("hidden");
+      $("disambiguate-wrap").classList.remove("hidden");
+      renderTop3(state.currentCandidates);
+    };
+    $("btn-replay-confirm").onclick = () => {
+      if (state.currentMatch) {
+        const q = t("confirmQuestion", { name: state.currentMatch.matchedLabel });
+        global.DawaSpeech.speak(q, global.DAWAVANI_I18N[state.lang].code);
+      }
+    };
+    $("btn-retry-mic").onclick = () => showScreen("screen-listen");
+
+    // Results screen
+    $("btn-replay-result").onclick = () => {
+      if (state.selectedMedicine) showResults(state.selectedMedicine);
+    };
+    $("btn-check-another").onclick = () => showScreen("screen-listen");
+    $("btn-go-remind").onclick = () => {
+      showScreen("screen-action");
+      $("panel-reminder").classList.remove("hidden");
+      $("panel-order").classList.add("hidden");
+      renderRemindersList();
+    };
+    $("btn-go-order").onclick = () => {
+      if (!state.selectedMedicine) return;
+      const ord = global.DawaOrders.placeOrder(state.selectedMedicine);
+      showScreen("screen-action");
+      $("panel-reminder").classList.add("hidden");
+      $("panel-order").classList.remove("hidden");
+      $("order-summary").textContent = `${ord.orderId} · ${ord.medicineName} (${ord.packUnits}'s) — ₹${ord.pricePack}`;
+    };
+
+    // Reminder panel
+    document.querySelectorAll(".remind-preset").forEach((btn) => {
+      btn.onclick = () => { $("input-remind-time").value = btn.dataset.time; };
+    });
+    $("btn-remind-mic").onclick = () => {
+      global.DawaSpeech.listen(global.DAWAVANI_I18N[state.lang].code, {
+        onResult: (txt) => { $("input-remind-time").value = txt; },
+      });
+    };
+    $("btn-rec-family").onclick = () => {
+      global.DawaReminders.toggleFamilyRecording((msg) => {
+        $("family-rec-status").textContent = msg;
+      });
+    };
+    $("btn-save-reminder").onclick = () => {
+      const timeRaw = $("input-remind-time").value.trim() || "08:00";
+      const medName = state.selectedMedicine ? state.selectedMedicine.salt_display : "Medicine";
+      const rem = global.DawaReminders.addReminder(
+        medName,
+        timeRaw,
+        global.DAWAVANI_I18N[state.lang].code,
+        (item) => {
+          $("alarm-text").textContent = `⏰ Time for ${item.medicineName} (${item.timeDisplay})!`;
+          $("active-alarm-banner").classList.remove("hidden");
+        }
+      );
+      if (rem) {
+        renderRemindersList();
+        global.DawaSpeech.speak(`Reminder set for ${rem.timeDisplay}`, global.DAWAVANI_I18N[state.lang].code);
+      }
+    };
+    $("btn-alarm-done").onclick = () => {
+      global.DawaReminders.acknowledgeAlarm();
+      $("active-alarm-banner").classList.add("hidden");
+    };
+
+    $("btn-back-results").onclick = () => showScreen("screen-results");
+    $("btn-new-search").onclick = () => showScreen("screen-listen");
+  }
+
+  async function init() {
+    wireEvents();
+    applyLanguage("hi", false);
+    try {
+      const resp = await fetch("data/medicines.json");
+      state.medicines = await resp.json();
+    } catch (err) {
+      console.error("Failed to load medicines.json", err);
+    }
+    // Expose clean API for debugging & automated verification
+    global.DawaApp = { searchOptions, state };
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})(window);

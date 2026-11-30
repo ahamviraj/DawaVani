@@ -941,6 +941,22 @@
         "dataset_id": "233302"
       },
       {
+        "name": "Vozuca Activ 0.3 Tablet",
+        "manufacturer": "Dr Reddy's Laboratories Ltd",
+        "pack_units": 60,
+        "price_pack": 380.5,
+        "price_per_unit": 6.3417,
+        "dataset_id": "233478"
+      },
+      {
+        "name": "Vozuca 0.3 Tablet",
+        "manufacturer": "Dr Reddy's Laboratories Ltd",
+        "pack_units": 14,
+        "price_pack": 188.57,
+        "price_per_unit": 13.4693,
+        "dataset_id": "234556"
+      },
+      {
         "name": "Volvo 0.3mg Tablet",
         "manufacturer": "Zydus Cadila",
         "pack_units": 10,
@@ -963,31 +979,15 @@
         "price_pack": 330.18,
         "price_per_unit": 11.006,
         "dataset_id": "173931"
-      },
-      {
-        "name": "Voglinorm 0.3 Tablet",
-        "manufacturer": "Micro Labs Ltd",
-        "pack_units": 15,
-        "price_pack": 174.0,
-        "price_per_unit": 11.6,
-        "dataset_id": "234020"
-      },
-      {
-        "name": "Vozuca 0.3 Tablet",
-        "manufacturer": "Dr Reddy's Laboratories Ltd",
-        "pack_units": 14,
-        "price_pack": 188.57,
-        "price_per_unit": 13.4693,
-        "dataset_id": "234556"
       }
     ],
     "reference_brand": {
-      "name": "Voglinorm 0.3 Tablet",
-      "manufacturer": "Micro Labs Ltd",
-      "pack_units": 15,
-      "price_pack": 174.0,
-      "price_per_unit": 11.6,
-      "dataset_id": "234020"
+      "name": "Volix 0.3mg Combipack",
+      "manufacturer": "Sun Pharmaceutical Industries Ltd",
+      "pack_units": 30,
+      "price_pack": 263.5,
+      "price_per_unit": 8.7833,
+      "dataset_id": "234751"
     },
     "jan_aushadhi": {
       "drug_code": "367",
@@ -1007,9 +1007,9 @@
       "dataset_id": "141551"
     },
     "saving": {
-      "percent_vs_jan_aushadhi": 86.3,
-      "per_reference_pack": 150.18,
-      "per_month_estimate": 300.36
+      "percent_vs_jan_aushadhi": 81.9,
+      "per_reference_pack": 215.86,
+      "per_month_estimate": 215.86
     },
     "use_type": "long_term",
     "assumed_units_per_day": 1,
@@ -1021,8 +1021,6 @@
       "vogeab",
       "vogeab 0.3mg tablet",
       "voglibose",
-      "voglinorm",
-      "voglinorm 0.3 tablet",
       "volibo",
       "volibo 0.3 tablet",
       "volix",
@@ -1031,40 +1029,37 @@
       "volvo",
       "volvo 0.3mg tablet",
       "vozuca",
-      "vozuca 0.3 tablet"
+      "vozuca 0.3 tablet",
+      "vozuca activ 0.3 tablet"
     ],
     "aliases": {
       "devanagari": [
         "वोगलिबोसे",
         "वोलिक्स",
         "वोलिबो",
-        "वोलवो",
-        "वोगेअब",
-        "पपग"
+        "वोजुस",
+        "वोलवो"
       ],
       "bengali": [
         "঵োগলিবোসে",
         "঵োলিক্স",
         "঵োলিবো",
-        "঵োল঵ো",
-        "঵োগেঅব",
-        "পপগ"
+        "঵োজুস",
+        "঵োল঵ো"
       ],
       "gurmukhi": [
         "ਵੋਗਲਿਬੋਸੇ",
         "ਵੋਲਿਕ੍ਸ",
         "ਵੋਲਿਬੋ",
-        "ਵੋਲਵੋ",
-        "ਵੋਗੇਅਬ",
-        "ਪਪਗ"
+        "ਵੋਜੁਸ",
+        "ਵੋਲਵੋ"
       ],
       "telugu": [
         "వోగలిబోసే",
         "వోలిక్స",
         "వోలిబో",
-        "వోలవో",
-        "వోగేఅబ",
-        "పపగ"
+        "వోజుస",
+        "వోలవో"
       ]
     },
     "sources": {
@@ -2557,20 +2552,20 @@
         "dataset_id": "205756"
       },
       {
-        "name": "Telsar 40 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 15,
-        "price_pack": 122.7,
-        "price_per_unit": 8.18,
-        "dataset_id": "214939"
+        "name": "Tsart Activ 40mg Tablet",
+        "manufacturer": "Alkem Laboratories Ltd",
+        "pack_units": 30,
+        "price_pack": 168.8,
+        "price_per_unit": 5.6267,
+        "dataset_id": "226181"
       },
       {
-        "name": "Telday 40 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "name": "Tsart 40 Tablet",
+        "manufacturer": "Alkem Laboratories Ltd",
         "pack_units": 15,
-        "price_pack": 122.7,
-        "price_per_unit": 8.18,
-        "dataset_id": "215316"
+        "price_pack": 122.91,
+        "price_per_unit": 8.194,
+        "dataset_id": "215070"
       }
     ],
     "reference_brand": {
@@ -2613,16 +2608,15 @@
       "sartel 40mg tablet",
       "telast",
       "telast 40 tablet",
-      "telday",
-      "telday 40 tablet",
       "tellzy",
       "tellzy 40 tablet",
       "telmisartan",
-      "telsar",
-      "telsar 40 tablet",
       "tetan",
       "tetan 40 tablet",
-      "tetan 40mg tablet"
+      "tetan 40mg tablet",
+      "tsart",
+      "tsart 40 tablet",
+      "tsart activ 40mg tablet"
     ],
     "aliases": {
       "devanagari": [
@@ -2727,20 +2721,20 @@
         "dataset_id": "216681"
       },
       {
-        "name": "Telday Trio Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 108.0,
-        "price_per_unit": 10.8,
-        "dataset_id": "222448"
+        "name": "Telsartan-AM Activ 40mg Tablet",
+        "manufacturer": "Dr Reddy's Laboratories Ltd",
+        "pack_units": 30,
+        "price_pack": 169.5,
+        "price_per_unit": 5.65,
+        "dataset_id": "218745"
       },
       {
-        "name": "Tritelsar 40 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 124.2,
-        "price_per_unit": 12.42,
-        "dataset_id": "215250"
+        "name": "Stamlo Trio 40/6.25 Tablet",
+        "manufacturer": "Dr Reddy's Laboratories Ltd",
+        "pack_units": 15,
+        "price_pack": 135.0,
+        "price_per_unit": 9.0,
+        "dataset_id": "200689"
       }
     ],
     "reference_brand": {
@@ -2779,8 +2773,8 @@
     "care_note": null,
     "search_terms": [
       "amlodipine",
-      "telday",
-      "telday trio tablet",
+      "stamlo",
+      "stamlo trio 40/6.25 tablet",
       "tellzy",
       "tellzy ach 40/5/12.5 tablet",
       "tellzy ach 40/5/6.25 tablet",
@@ -2790,12 +2784,12 @@
       "tellzy-am tablet",
       "telmisartan",
       "telmisartan + amlodipine",
+      "telsartan-am",
+      "telsartan-am activ 40mg tablet",
       "tetan",
       "tetan trio tablet",
       "tetan-am",
-      "tetan-am tablet",
-      "tritelsar",
-      "tritelsar 40 tablet"
+      "tetan-am tablet"
     ],
     "aliases": {
       "devanagari": [
@@ -3065,12 +3059,28 @@
         "dataset_id": "433"
       },
       {
+        "name": "Amlip AT Tablet",
+        "manufacturer": "Cipla Ltd",
+        "pack_units": 10,
+        "price_pack": 72.6,
+        "price_per_unit": 7.26,
+        "dataset_id": "161"
+      },
+      {
         "name": "Atecard-AM Tablet",
         "manufacturer": "Alembic Pharmaceuticals Ltd",
         "pack_units": 14,
         "price_pack": 111.9,
         "price_per_unit": 7.9929,
         "dataset_id": "3766"
+      },
+      {
+        "name": "Amlopres-AT Tablet",
+        "manufacturer": "Cipla Ltd",
+        "pack_units": 30,
+        "price_pack": 275.24,
+        "price_per_unit": 9.1747,
+        "dataset_id": "736"
       },
       {
         "name": "Amtas-AT Tablet",
@@ -3087,31 +3097,15 @@
         "price_pack": 36.65,
         "price_per_unit": 2.4433,
         "dataset_id": "25949"
-      },
-      {
-        "name": "Amlogift AT 5mg/50mg Tablet",
-        "manufacturer": "Mankind Pharma Ltd",
-        "pack_units": 15,
-        "price_pack": 40.65,
-        "price_per_unit": 2.71,
-        "dataset_id": "19474"
-      },
-      {
-        "name": "Amlokind-AT Tablet",
-        "manufacturer": "Mankind Pharma Ltd",
-        "pack_units": 15,
-        "price_pack": 44.7,
-        "price_per_unit": 2.98,
-        "dataset_id": "33"
       }
     ],
     "reference_brand": {
-      "name": "Gericard 5 mg/50 mg Tablet",
+      "name": "Aginal-AT Tablet",
       "manufacturer": "Alembic Pharmaceuticals Ltd",
-      "pack_units": 10,
-      "price_pack": 30.77,
-      "price_per_unit": 3.077,
-      "dataset_id": "98867"
+      "pack_units": 15,
+      "price_pack": 102.3,
+      "price_per_unit": 6.82,
+      "dataset_id": "433"
     },
     "jan_aushadhi": {
       "drug_code": "263",
@@ -3131,9 +3125,9 @@
       "dataset_id": "13383"
     },
     "saving": {
-      "percent_vs_jan_aushadhi": 76.5,
-      "per_reference_pack": 23.55,
-      "per_month_estimate": 70.65
+      "percent_vs_jan_aushadhi": 89.4,
+      "per_reference_pack": 91.47,
+      "per_month_estimate": 182.94
     },
     "use_type": "long_term",
     "assumed_units_per_day": 1,
@@ -3142,12 +3136,12 @@
     "search_terms": [
       "aginal-at",
       "aginal-at tablet",
+      "amlip",
+      "amlip at tablet",
       "amlodipine",
       "amlodipine + atenolol",
-      "amlogift",
-      "amlogift at 5mg/50mg tablet",
-      "amlokind-at",
-      "amlokind-at tablet",
+      "amlopres-at",
+      "amlopres-at tablet",
       "amtas",
       "amtas at f 5 mg/50 mg tablet",
       "amtas-at",
@@ -3167,9 +3161,9 @@
         "गेरिसरड",
         "अमटस",
         "अगिनलट",
+        "अमलिप",
         "अटेसरडम",
-        "अमटसट",
-        "बेटसरडम"
+        "अमलोपरेसट"
       ],
       "bengali": [
         "এম্লোডিপাইন",
@@ -3177,9 +3171,9 @@
         "গেরিসরড",
         "অমটস",
         "অগিনলট",
+        "অমলিপ",
         "অটেসরডম",
-        "অমটসট",
-        "বেটসরডম"
+        "অমলোপরেসট"
       ],
       "gurmukhi": [
         "ਏਮ੍ਲੋਡਿਪਾਇਨ",
@@ -3187,9 +3181,9 @@
         "ਗੇਰਿਸਰਡ",
         "ਅਮਟਸ",
         "ਅਗਿਨਲਟ",
+        "ਅਮਲਿਪ",
         "ਅਟੇਸਰਡਮ",
-        "ਅਮਟਸਟ",
-        "ਬੇਟਸਰਡਮ"
+        "ਅਮਲੋਪਰੇਸਟ"
       ],
       "telugu": [
         "ఏమ్లోడిపాఇన",
@@ -3197,9 +3191,9 @@
         "గేరిసరడ",
         "అమటస",
         "అగినలట",
+        "అమలిప",
         "అటేసరడమ",
-        "అమటసట",
-        "బేటసరడమ"
+        "అమలోపరేసట"
       ]
     },
     "sources": {
@@ -3961,6 +3955,14 @@
         "dataset_id": "34180"
       },
       {
+        "name": "Ciledge 10 Tablet",
+        "manufacturer": "Cadila Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 27.33,
+        "price_per_unit": 2.733,
+        "dataset_id": "34430"
+      },
+      {
         "name": "Dilnip 10 Tablet",
         "manufacturer": "Lupin Ltd",
         "pack_units": 15,
@@ -3991,14 +3993,6 @@
         "price_pack": 60.5,
         "price_per_unit": 6.05,
         "dataset_id": "37172"
-      },
-      {
-        "name": "Cilogard 10 Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 10,
-        "price_pack": 82.28,
-        "price_per_unit": 8.228,
-        "dataset_id": "35087"
       }
     ],
     "reference_brand": {
@@ -4040,9 +4034,9 @@
       "cdpin 10 tablet",
       "cilaheart",
       "cilaheart 10 tablet",
+      "ciledge",
+      "ciledge 10 tablet",
       "cilnidipine",
-      "cilogard",
-      "cilogard 10 tablet",
       "cinaloc",
       "cinaloc 10mg tablet",
       "cinod",
@@ -4060,36 +4054,36 @@
         "नुलोंग",
         "सिनलोस",
         "सिनोड",
+        "सिलेडगे",
         "डिलनिप",
-        "सिलहेअरट",
-        "नेओडिपिने"
+        "सिलहेअरट"
       ],
       "bengali": [
         "সিলনিডিপিনে",
         "নুলোংগ",
         "সিনলোস",
         "সিনোড",
+        "সিলেডগে",
         "ডিলনিপ",
-        "সিলহেঅরট",
-        "নেওডিপিনে"
+        "সিলহেঅরট"
       ],
       "gurmukhi": [
         "ਸਿਲਨਿਡਿਪਿਨੇ",
         "ਨੁਲੋਂਗ",
         "ਸਿਨਲੋਸ",
         "ਸਿਨੋਡ",
+        "ਸਿਲੇਡਗੇ",
         "ਡਿਲਨਿਪ",
-        "ਸਿਲਹੇਅਰਟ",
-        "ਨੇਓਡਿਪਿਨੇ"
+        "ਸਿਲਹੇਅਰਟ"
       ],
       "telugu": [
         "సిలనిడిపినే",
         "నులోంగ",
         "సినలోస",
         "సినోడ",
+        "సిలేడగే",
         "డిలనిప",
-        "సిలహేఅరట",
-        "నేఓడిపినే"
+        "సిలహేఅరట"
       ]
     },
     "sources": {
@@ -6091,6 +6085,14 @@
     "category": "cholesterol",
     "brands": [
       {
+        "name": "Storvas 10 CP Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 30,
+        "price_pack": 167.23,
+        "price_per_unit": 5.5743,
+        "dataset_id": "205191"
+      },
+      {
         "name": "Cipvas 10mg Tablet",
         "manufacturer": "Cipla Ltd",
         "pack_units": 10,
@@ -6105,6 +6107,22 @@
         "price_pack": 65.93,
         "price_per_unit": 6.593,
         "dataset_id": "162678"
+      },
+      {
+        "name": "Aztor 10 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 15,
+        "price_pack": 102.25,
+        "price_per_unit": 6.8167,
+        "dataset_id": "77"
+      },
+      {
+        "name": "Storvas 10 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 15,
+        "price_pack": 102.25,
+        "price_per_unit": 6.8167,
+        "dataset_id": "199586"
       },
       {
         "name": "Lipvas 10 Tablet",
@@ -6129,39 +6147,15 @@
         "price_pack": 22.4,
         "price_per_unit": 2.24,
         "dataset_id": "121250"
-      },
-      {
-        "name": "Lipozac 10mg Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 39.0,
-        "price_per_unit": 3.9,
-        "dataset_id": "131041"
-      },
-      {
-        "name": "Ldtor 10mg Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 55.3,
-        "price_per_unit": 5.53,
-        "dataset_id": "130559"
-      },
-      {
-        "name": "TG-Tor 10 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 15,
-        "price_pack": 102.05,
-        "price_per_unit": 6.8033,
-        "dataset_id": "215995"
       }
     ],
     "reference_brand": {
-      "name": "Cipvas 10mg Tablet",
-      "manufacturer": "Cipla Ltd",
-      "pack_units": 10,
-      "price_pack": 65.87,
-      "price_per_unit": 6.587,
-      "dataset_id": "49554"
+      "name": "Aztor 10 Tablet",
+      "manufacturer": "Sun Pharmaceutical Industries Ltd",
+      "pack_units": 15,
+      "price_pack": 102.25,
+      "price_per_unit": 6.8167,
+      "dataset_id": "77"
     },
     "jan_aushadhi": {
       "drug_code": "266",
@@ -6181,9 +6175,9 @@
       "dataset_id": "9119"
     },
     "saving": {
-      "percent_vs_jan_aushadhi": 86.2,
-      "per_reference_pack": 56.79,
-      "per_month_estimate": 170.37
+      "percent_vs_jan_aushadhi": 86.7,
+      "per_reference_pack": 88.63,
+      "per_month_estimate": 177.26
     },
     "use_type": "long_term",
     "assumed_units_per_day": 1,
@@ -6193,57 +6187,52 @@
       "atorlip",
       "atorlip 10 tablet",
       "atorvastatin",
+      "aztor",
+      "aztor 10 tablet",
       "cipvas",
       "cipvas 10mg tablet",
-      "ldtor",
-      "ldtor 10mg tablet",
       "lipicure",
       "lipicure 10 tablet",
-      "lipozac",
-      "lipozac 10mg tablet",
       "lipvas",
       "lipvas 10 tablet",
       "omnitor",
       "omnitor 10 tablet",
-      "tg-tor",
-      "tg-tor 10 tablet"
+      "storvas",
+      "storvas 10 cp tablet",
+      "storvas 10 tablet"
     ],
     "aliases": {
       "devanagari": [
         "एटोरवास्टेटिन",
+        "सटोरवस",
         "सिपवस",
         "ओमनिटोर",
-        "लिपवस",
-        "अटोरलिप",
-        "लिपिसुरे",
-        "लिपोजस"
+        "अजटोर",
+        "लिपवस"
       ],
       "bengali": [
         "এটোর঵াস্টেটিন",
+        "সটোর঵স",
         "সিপ঵স",
         "ওমনিটোর",
-        "লিপ঵স",
-        "অটোরলিপ",
-        "লিপিসুরে",
-        "লিপোজস"
+        "অজটোর",
+        "লিপ঵স"
       ],
       "gurmukhi": [
         "ਏਟੋਰਵਾਸ੍ਟੇਟਿਨ",
+        "ਸਟੋਰਵਸ",
         "ਸਿਪਵਸ",
         "ਓਮਨਿਟੋਰ",
-        "ਲਿਪਵਸ",
-        "ਅਟੋਰਲਿਪ",
-        "ਲਿਪਿਸੁਰੇ",
-        "ਲਿਪੋਜਸ"
+        "ਅਜਟੋਰ",
+        "ਲਿਪਵਸ"
       ],
       "telugu": [
         "ఏటోరవాస్టేటిన",
+        "సటోరవస",
         "సిపవస",
         "ఓమనిటోర",
-        "లిపవస",
-        "అటోరలిప",
-        "లిపిసురే",
-        "లిపోజస"
+        "అజటోర",
+        "లిపవస"
       ]
     },
     "sources": {
@@ -6291,6 +6280,30 @@
         "dataset_id": "35316"
       },
       {
+        "name": "Rosuvas 10mg Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 30,
+        "price_pack": 480.0,
+        "price_per_unit": 16.0,
+        "dataset_id": "184686"
+      },
+      {
+        "name": "Rozavel 10 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 10,
+        "price_pack": 194.0,
+        "price_per_unit": 19.4,
+        "dataset_id": "184155"
+      },
+      {
+        "name": "Rosuvas 10 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 15,
+        "price_pack": 292.0,
+        "price_per_unit": 19.4667,
+        "dataset_id": "184135"
+      },
+      {
         "name": "Fortius 10 Tablet",
         "manufacturer": "Abbott",
         "pack_units": 10,
@@ -6305,39 +6318,15 @@
         "price_pack": 135.62,
         "price_per_unit": 13.562,
         "dataset_id": "3205"
-      },
-      {
-        "name": "R2 10 Tablet",
-        "manufacturer": "Abbott",
-        "pack_units": 10,
-        "price_pack": 204.12,
-        "price_per_unit": 20.412,
-        "dataset_id": "185422"
-      },
-      {
-        "name": "Rostar 10 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 159.45,
-        "price_per_unit": 15.945,
-        "dataset_id": "187788"
-      },
-      {
-        "name": "Rozucor 10 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 15,
-        "price_pack": 313.5,
-        "price_per_unit": 20.9,
-        "dataset_id": "184230"
       }
     ],
     "reference_brand": {
-      "name": "Rostar 10 Tablet",
-      "manufacturer": "Torrent Pharmaceuticals Ltd",
-      "pack_units": 10,
-      "price_pack": 159.45,
-      "price_per_unit": 15.945,
-      "dataset_id": "187788"
+      "name": "Arvast 10 Tablet",
+      "manufacturer": "Intas Pharmaceuticals Ltd",
+      "pack_units": 15,
+      "price_pack": 243.0,
+      "price_per_unit": 16.2,
+      "dataset_id": "506"
     },
     "jan_aushadhi": {
       "drug_code": "759",
@@ -6357,9 +6346,9 @@
       "dataset_id": "84137"
     },
     "saving": {
-      "percent_vs_jan_aushadhi": 91.9,
-      "per_reference_pack": 146.6,
-      "per_month_estimate": 439.79
+      "percent_vs_jan_aushadhi": 92.1,
+      "per_reference_pack": 223.72,
+      "per_month_estimate": 447.44
     },
     "use_type": "long_term",
     "assumed_units_per_day": 1,
@@ -6376,12 +6365,12 @@
       "fortius 10 tablet",
       "lipitas",
       "lipitas 10 tablet",
-      "r2 10 tablet",
-      "rostar",
-      "rostar 10 tablet",
+      "rosuvas",
+      "rosuvas 10 tablet",
+      "rosuvas 10mg tablet",
       "rosuvastatin",
-      "rozucor",
-      "rozucor 10 tablet"
+      "rozavel",
+      "rozavel 10 tablet"
     ],
     "aliases": {
       "devanagari": [
@@ -6389,36 +6378,32 @@
         "लिपिटस",
         "अरवसट",
         "सोलटरो",
-        "फोरटिउस",
-        "अबरोजु",
-        "र"
+        "रोसुवस",
+        "रोजवेल"
       ],
       "bengali": [
         "রোসু঵াস্টেটিন",
         "লিপিটস",
         "অর঵সট",
         "সোলটরো",
-        "ফোরটিউস",
-        "অবরোজু",
-        "র"
+        "রোসু঵স",
+        "রোজ঵েল"
       ],
       "gurmukhi": [
         "ਰੋਸੁਵਾਸ੍ਟੇਟਿਨ",
         "ਲਿਪਿਟਸ",
         "ਅਰਵਸਟ",
         "ਸੋਲਟਰੋ",
-        "ਫੋਰਟਿਉਸ",
-        "ਅਬਰੋਜੁ",
-        "ਰ"
+        "ਰੋਸੁਵਸ",
+        "ਰੋਜਵੇਲ"
       ],
       "telugu": [
         "రోసువాస్టేటిన",
         "లిపిటస",
         "అరవసట",
         "సోలటరో",
-        "ఫోరటిఉస",
-        "అబరోజు",
-        "ర"
+        "రోసువస",
+        "రోజవేల"
       ]
     },
     "sources": {
@@ -17555,6 +17540,1436 @@
   },
   {
     "id": "m101",
+    "salt_display": "Levetiracetam",
+    "ingredients": [
+      {
+        "name": "Levetiracetam",
+        "strength": "500mg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "immediate",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Levtam 500 Tablet",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 131.9,
+        "price_per_unit": 13.19,
+        "dataset_id": "123611"
+      },
+      {
+        "name": "Torleva 500 Tablet",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 146.85,
+        "price_per_unit": 14.685,
+        "dataset_id": "215102"
+      },
+      {
+        "name": "Levera 500 Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 15,
+        "price_pack": 199.08,
+        "price_per_unit": 13.272,
+        "dataset_id": "120810"
+      },
+      {
+        "name": "Confilev 500mg Tablet",
+        "manufacturer": "Strides shasun Ltd",
+        "pack_units": 10,
+        "price_pack": 100.0,
+        "price_per_unit": 10.0,
+        "dataset_id": "55162"
+      },
+      {
+        "name": "Seiz-Free 500 Tablet",
+        "manufacturer": "USV Ltd",
+        "pack_units": 10,
+        "price_pack": 120.18,
+        "price_per_unit": 12.018,
+        "dataset_id": "204781"
+      },
+      {
+        "name": "Levipil 500 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 15,
+        "price_pack": 193.08,
+        "price_per_unit": 12.872,
+        "dataset_id": "120817"
+      },
+      {
+        "name": "Levenue 500 Tablet",
+        "manufacturer": "Alkem Laboratories Ltd",
+        "pack_units": 15,
+        "price_pack": 216.01,
+        "price_per_unit": 14.4007,
+        "dataset_id": "121156"
+      },
+      {
+        "name": "Levesam 500 Eazy Glide Tablet",
+        "manufacturer": "Abbott",
+        "pack_units": 15,
+        "price_pack": 219.7,
+        "price_per_unit": 14.6467,
+        "dataset_id": "121562"
+      }
+    ],
+    "reference_brand": {
+      "name": "Levtam 500 Tablet",
+      "manufacturer": "Torrent Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 131.9,
+      "price_per_unit": 13.19,
+      "dataset_id": "123611"
+    },
+    "jan_aushadhi": {
+      "drug_code": "508",
+      "generic_name": "Levetiracetam Tablets IP 500 mg",
+      "pack_units": 10,
+      "price_pack": 69.83,
+      "price_per_unit": 6.983,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30"
+    },
+    "cheaper_brand": {
+      "name": "Levecros 500mg Tablet",
+      "manufacturer": "Cadila Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 78.12,
+      "price_per_unit": 7.812,
+      "dataset_id": "123918"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 47.1,
+      "per_reference_pack": 62.07,
+      "per_month_estimate": 186.21
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "confilev",
+      "confilev 500mg tablet",
+      "levenue",
+      "levenue 500 tablet",
+      "levera",
+      "levera 500 tablet",
+      "levesam",
+      "levesam 500 eazy glide tablet",
+      "levetiracetam",
+      "levipil",
+      "levipil 500 tablet",
+      "levtam",
+      "levtam 500 tablet",
+      "seiz-free",
+      "seiz-free 500 tablet",
+      "torleva",
+      "torleva 500 tablet"
+    ],
+    "aliases": {
+      "devanagari": [
+        "लेवेटिरसेटम",
+        "लेवटम",
+        "टोरलेव",
+        "लेवेर",
+        "सोनफिलेव",
+        "सेइजफरी",
+        "लेविपिल"
+      ],
+      "bengali": [
+        "লে঵েটিরসেটম",
+        "লে঵টম",
+        "টোরলে঵",
+        "লে঵ের",
+        "সোনফিলে঵",
+        "সেইজফরী",
+        "লে঵িপিল"
+      ],
+      "gurmukhi": [
+        "ਲੇਵੇਟਿਰਸੇਟਮ",
+        "ਲੇਵਟਮ",
+        "ਟੋਰਲੇਵ",
+        "ਲੇਵੇਰ",
+        "ਸੋਨਫਿਲੇਵ",
+        "ਸੇਇਜਫਰੀ",
+        "ਲੇਵਿਪਿਲ"
+      ],
+      "telugu": [
+        "లేవేటిరసేటమ",
+        "లేవటమ",
+        "టోరలేవ",
+        "లేవేర",
+        "సోనఫిలేవ",
+        "సేఇజఫరీ",
+        "లేవిపిల"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [],
+    "verified_by_human": false
+  },
+  {
+    "id": "m102",
+    "salt_display": "Divalproex",
+    "ingredients": [
+      {
+        "name": "Divalproex",
+        "strength": "500mg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "sustained_release",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Diporex 500mg Tablet ER",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 107.13,
+        "price_per_unit": 10.713,
+        "dataset_id": "63106"
+      },
+      {
+        "name": "Trend XR 500 Tablet",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 182.85,
+        "price_per_unit": 18.285,
+        "dataset_id": "215834"
+      },
+      {
+        "name": "Divaa -OD 500 Tablet ER",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 165.0,
+        "price_per_unit": 16.5,
+        "dataset_id": "58323"
+      },
+      {
+        "name": "Valance OD 500 Eazy Glide Tablet PR",
+        "manufacturer": "Abbott",
+        "pack_units": 15,
+        "price_pack": 306.39,
+        "price_per_unit": 20.426,
+        "dataset_id": "233571"
+      },
+      {
+        "name": "Divalpro XR 500 Tablet",
+        "manufacturer": "Zydus Cadila",
+        "pack_units": 10,
+        "price_pack": 204.45,
+        "price_per_unit": 20.445,
+        "dataset_id": "59682"
+      },
+      {
+        "name": "Depakote XR 500 Tablet",
+        "manufacturer": "Sanofi India  Ltd",
+        "pack_units": 15,
+        "price_pack": 324.12,
+        "price_per_unit": 21.608,
+        "dataset_id": "59191"
+      },
+      {
+        "name": "Divalcad ER 500 Tablet",
+        "manufacturer": "Cadila Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 101.0,
+        "price_per_unit": 10.1,
+        "dataset_id": "62480"
+      },
+      {
+        "name": "Diwok OD 500mg Tablet ER",
+        "manufacturer": "Wockhardt Ltd",
+        "pack_units": 10,
+        "price_pack": 109.4,
+        "price_per_unit": 10.94,
+        "dataset_id": "63480"
+      }
+    ],
+    "reference_brand": {
+      "name": "Divaa -OD 500 Tablet ER",
+      "manufacturer": "Intas Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 165.0,
+      "price_per_unit": 16.5,
+      "dataset_id": "58323"
+    },
+    "jan_aushadhi": {
+      "drug_code": "2049",
+      "generic_name": "Divalproex Prolonged release Tablets IP 500mg",
+      "pack_units": 10,
+      "price_pack": 60.94,
+      "price_per_unit": 6.094,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30",
+      "mrp_repo_json": 65.0
+    },
+    "cheaper_brand": {
+      "name": "Divalcad ER 500 Tablet",
+      "manufacturer": "Cadila Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 101.0,
+      "price_per_unit": 10.1,
+      "dataset_id": "62480"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 63.1,
+      "per_reference_pack": 104.06,
+      "per_month_estimate": 312.18
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "depakote",
+      "depakote xr 500 tablet",
+      "diporex",
+      "diporex 500mg tablet er",
+      "divaa",
+      "divaa -od 500 tablet er",
+      "divalcad",
+      "divalcad er 500 tablet",
+      "divalpro",
+      "divalpro xr 500 tablet",
+      "divalproex",
+      "diwok",
+      "diwok od 500mg tablet er",
+      "trend",
+      "trend xr 500 tablet",
+      "valance",
+      "valance od 500 eazy glide tablet pr"
+    ],
+    "aliases": {
+      "devanagari": [
+        "डिवलपरोएक्स",
+        "डिपोरेक्स",
+        "टरेनड",
+        "डिवा",
+        "वलनसे",
+        "डिवलपरो",
+        "डेपकोटे"
+      ],
+      "bengali": [
+        "ডি঵লপরোএক্স",
+        "ডিপোরেক্স",
+        "টরেনড",
+        "ডি঵া",
+        "঵লনসে",
+        "ডি঵লপরো",
+        "ডেপকোটে"
+      ],
+      "gurmukhi": [
+        "ਡਿਵਲਪਰੋਏਕ੍ਸ",
+        "ਡਿਪੋਰੇਕ੍ਸ",
+        "ਟਰੇਨਡ",
+        "ਡਿਵਾ",
+        "ਵਲਨਸੇ",
+        "ਡਿਵਲਪਰੋ",
+        "ਡੇਪਕੋਟੇ"
+      ],
+      "telugu": [
+        "డివలపరోఏక్స",
+        "డిపోరేక్స",
+        "టరేనడ",
+        "డివా",
+        "వలనసే",
+        "డివలపరో",
+        "డేపకోటే"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [
+      "mrp_mismatch"
+    ],
+    "verified_by_human": false
+  },
+  {
+    "id": "m103",
+    "salt_display": "Levothyroxine",
+    "ingredients": [
+      {
+        "name": "Levothyroxine",
+        "strength": "100mcg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "immediate",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Thyrox 100 Tablet",
+        "manufacturer": "Macleods Pharmaceuticals Pvt Ltd",
+        "pack_units": 100,
+        "price_pack": 148.41,
+        "price_per_unit": 1.4841,
+        "dataset_id": "214943"
+      },
+      {
+        "name": "Lethyrox 100mcg Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 30,
+        "price_pack": 35.32,
+        "price_per_unit": 1.1773,
+        "dataset_id": "124390"
+      },
+      {
+        "name": "Lethyrox 100 Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 100,
+        "price_pack": 148.96,
+        "price_per_unit": 1.4896,
+        "dataset_id": "122253"
+      },
+      {
+        "name": "Thyroup 100 Tablet",
+        "manufacturer": "Lupin Ltd",
+        "pack_units": 120,
+        "price_pack": 177.42,
+        "price_per_unit": 1.4785,
+        "dataset_id": "217577"
+      },
+      {
+        "name": "Thyronorm 100mcg Tablet",
+        "manufacturer": "Abbott",
+        "pack_units": 120,
+        "price_pack": 177.53,
+        "price_per_unit": 1.4794,
+        "dataset_id": "214885"
+      },
+      {
+        "name": "Thyrocip 100 Tablet",
+        "manufacturer": "Cipla Ltd",
+        "pack_units": 120,
+        "price_pack": 161.28,
+        "price_per_unit": 1.344,
+        "dataset_id": "216209"
+      },
+      {
+        "name": "Thyrofit 100 Tablet",
+        "manufacturer": "Eris Lifesciences Ltd",
+        "pack_units": 120,
+        "price_pack": 177.52,
+        "price_per_unit": 1.4793,
+        "dataset_id": "217578"
+      },
+      {
+        "name": "Thyrosurz 100mcg Tablet",
+        "manufacturer": "Novartis India Ltd",
+        "pack_units": 100,
+        "price_pack": 123.3,
+        "price_per_unit": 1.233,
+        "dataset_id": "226807"
+      }
+    ],
+    "reference_brand": {
+      "name": "Thyroup 100 Tablet",
+      "manufacturer": "Lupin Ltd",
+      "pack_units": 120,
+      "price_pack": 177.42,
+      "price_per_unit": 1.4785,
+      "dataset_id": "217577"
+    },
+    "jan_aushadhi": {
+      "drug_code": "332",
+      "generic_name": "Thyroxine Sodium Tablets IP 100 mcg",
+      "pack_units": 100,
+      "price_pack": 70.33,
+      "price_per_unit": 0.7033,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30"
+    },
+    "cheaper_brand": {
+      "name": "Roxin 100mcg Tablet",
+      "manufacturer": "Zydus Cadila",
+      "pack_units": 100,
+      "price_pack": 117.51,
+      "price_per_unit": 1.1751,
+      "dataset_id": "191752"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 52.4,
+      "per_reference_pack": 93.02,
+      "per_month_estimate": 23.26
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "lethyrox",
+      "lethyrox 100 tablet",
+      "lethyrox 100mcg tablet",
+      "levothyroxine",
+      "thyrocip",
+      "thyrocip 100 tablet",
+      "thyrofit",
+      "thyrofit 100 tablet",
+      "thyronorm",
+      "thyronorm 100mcg tablet",
+      "thyrosurz",
+      "thyrosurz 100mcg tablet",
+      "thyroup",
+      "thyroup 100 tablet",
+      "thyrox",
+      "thyrox 100 tablet"
+    ],
+    "aliases": {
+      "devanagari": [
+        "लेवोथायरोक्सिन",
+        "थयरोक्स",
+        "लेथयरोक्स",
+        "थयरोउप",
+        "थायरोनॉर्म",
+        "थयरोसिप"
+      ],
+      "bengali": [
+        "লে঵োথাযরোক্সিন",
+        "থযরোক্স",
+        "লেথযরোক্স",
+        "থযরোউপ",
+        "থাযরোনোর্ম",
+        "থযরোসিপ"
+      ],
+      "gurmukhi": [
+        "ਲੇਵੋਥਾਯਰੋਕ੍ਸਿਨ",
+        "ਥਯਰੋਕ੍ਸ",
+        "ਲੇਥਯਰੋਕ੍ਸ",
+        "ਥਯਰੋਉਪ",
+        "ਥਾਯਰੋਨੋਰ੍ਮ",
+        "ਥਯਰੋਸਿਪ"
+      ],
+      "telugu": [
+        "లేవోథాయరోక్సిన",
+        "థయరోక్స",
+        "లేథయరోక్స",
+        "థయరోఉప",
+        "థాయరోనోర్మ",
+        "థయరోసిప"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [
+      "price_outlier"
+    ],
+    "verified_by_human": false
+  },
+  {
+    "id": "m104",
+    "salt_display": "Valproate + Valproic Acid",
+    "ingredients": [
+      {
+        "name": "Valproate",
+        "strength": "200mg"
+      },
+      {
+        "name": "Valproic Acid",
+        "strength": "87mg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "sustained_release",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Valparin Chrono 300 Tablet CR",
+        "manufacturer": "Sanofi India  Ltd",
+        "pack_units": 10,
+        "price_pack": 70.29,
+        "price_per_unit": 7.029,
+        "dataset_id": "233355"
+      },
+      {
+        "name": "Torvate Chrono 300 Tablet CR",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 50.6,
+        "price_per_unit": 5.06,
+        "dataset_id": "215432"
+      },
+      {
+        "name": "Valtec CR 300 Tablet",
+        "manufacturer": "Cipla Ltd",
+        "pack_units": 10,
+        "price_pack": 63.81,
+        "price_per_unit": 6.381,
+        "dataset_id": "233621"
+      },
+      {
+        "name": "Dilex Chrono 300 Tablet CR",
+        "manufacturer": "Wockhardt Ltd",
+        "pack_units": 10,
+        "price_pack": 63.95,
+        "price_per_unit": 6.395,
+        "dataset_id": "65029"
+      },
+      {
+        "name": "Valprid CR 300 Tablet",
+        "manufacturer": "Micro Labs Ltd",
+        "pack_units": 10,
+        "price_pack": 70.67,
+        "price_per_unit": 7.067,
+        "dataset_id": "233553"
+      },
+      {
+        "name": "Kronostar 300 Tablet CR",
+        "manufacturer": "Lupin Ltd",
+        "pack_units": 10,
+        "price_pack": 73.8,
+        "price_per_unit": 7.38,
+        "dataset_id": "116653"
+      },
+      {
+        "name": "Valprol -CR 300 Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 15,
+        "price_pack": 112.66,
+        "price_per_unit": 7.5107,
+        "dataset_id": "233289"
+      },
+      {
+        "name": "Encorate Chrono 300 Tablet CR",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 10,
+        "price_pack": 78.2,
+        "price_per_unit": 7.82,
+        "dataset_id": "72386"
+      }
+    ],
+    "reference_brand": {
+      "name": "Valparin Chrono 300 Tablet CR",
+      "manufacturer": "Sanofi India  Ltd",
+      "pack_units": 10,
+      "price_pack": 70.29,
+      "price_per_unit": 7.029,
+      "dataset_id": "233355"
+    },
+    "jan_aushadhi": {
+      "drug_code": "1806",
+      "generic_name": "Sodium Valproate 200mg and Valproic acid 87mg Controlled Release Tablets",
+      "pack_units": 10,
+      "price_pack": 23.44,
+      "price_per_unit": 2.344,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30",
+      "mrp_repo_json": 25.0
+    },
+    "cheaper_brand": {
+      "name": "Torvate Chrono 300 Tablet CR",
+      "manufacturer": "Torrent Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 50.6,
+      "price_per_unit": 5.06,
+      "dataset_id": "215432"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 66.7,
+      "per_reference_pack": 46.85,
+      "per_month_estimate": 140.55
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "dilex",
+      "dilex chrono 300 tablet cr",
+      "encorate",
+      "encorate chrono 300 tablet cr",
+      "kronostar",
+      "kronostar 300 tablet cr",
+      "torvate",
+      "torvate chrono 300 tablet cr",
+      "valparin",
+      "valparin chrono 300 tablet cr",
+      "valprid",
+      "valprid cr 300 tablet",
+      "valproate",
+      "valproate + valproic acid",
+      "valproic acid",
+      "valprol",
+      "valprol -cr 300 tablet",
+      "valtec",
+      "valtec cr 300 tablet"
+    ],
+    "aliases": {
+      "devanagari": [
+        "वलपरोअटे",
+        "वलपरोइस असिड",
+        "वलपरिन",
+        "टोरवटे",
+        "वलटेस",
+        "डिलेक्स",
+        "वलपरिड",
+        "करोनोसटर"
+      ],
+      "bengali": [
+        "঵লপরোঅটে",
+        "঵লপরোইস অসিড",
+        "঵লপরিন",
+        "টোর঵টে",
+        "঵লটেস",
+        "ডিলেক্স",
+        "঵লপরিড",
+        "করোনোসটর"
+      ],
+      "gurmukhi": [
+        "ਵਲਪਰੋਅਟੇ",
+        "ਵਲਪਰੋਇਸ ਅਸਿਡ",
+        "ਵਲਪਰਿਨ",
+        "ਟੋਰਵਟੇ",
+        "ਵਲਟੇਸ",
+        "ਡਿਲੇਕ੍ਸ",
+        "ਵਲਪਰਿਡ",
+        "ਕਰੋਨੋਸਟਰ"
+      ],
+      "telugu": [
+        "వలపరోఅటే",
+        "వలపరోఇస అసిడ",
+        "వలపరిన",
+        "టోరవటే",
+        "వలటేస",
+        "డిలేక్స",
+        "వలపరిడ",
+        "కరోనోసటర"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [
+      "mrp_mismatch"
+    ],
+    "verified_by_human": false
+  },
+  {
+    "id": "m105",
+    "salt_display": "Topiramate",
+    "ingredients": [
+      {
+        "name": "Topiramate",
+        "strength": "50mg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "immediate",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Topirain 50 Tablet",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 107.0,
+        "price_per_unit": 10.7,
+        "dataset_id": "220375"
+      },
+      {
+        "name": "Nextop 50 Tablet",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 161.55,
+        "price_per_unit": 16.155,
+        "dataset_id": "151322"
+      },
+      {
+        "name": "Epitop 50 Tablet",
+        "manufacturer": "Micro Labs Ltd",
+        "pack_units": 10,
+        "price_pack": 91.0,
+        "price_per_unit": 9.1,
+        "dataset_id": "73562"
+      },
+      {
+        "name": "Torpiza 50mg Tablet",
+        "manufacturer": "Emcure Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 93.4,
+        "price_per_unit": 9.34,
+        "dataset_id": "222550"
+      },
+      {
+        "name": "Topaz 50 Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 15,
+        "price_pack": 185.0,
+        "price_per_unit": 12.3333,
+        "dataset_id": "215004"
+      },
+      {
+        "name": "Topirol 50 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 10,
+        "price_pack": 145.0,
+        "price_per_unit": 14.5,
+        "dataset_id": "215303"
+      },
+      {
+        "name": "Toprisun 50mg Tablet",
+        "manufacturer": "Sunrise Remedies Pvt Ltd",
+        "pack_units": 10,
+        "price_pack": 55.0,
+        "price_per_unit": 5.5,
+        "dataset_id": "225854"
+      },
+      {
+        "name": "Tmatecad 50mg Tablet",
+        "manufacturer": "Cadila Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 57.13,
+        "price_per_unit": 5.713,
+        "dataset_id": "223866"
+      }
+    ],
+    "reference_brand": {
+      "name": "Topirain 50 Tablet",
+      "manufacturer": "Torrent Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 107.0,
+      "price_per_unit": 10.7,
+      "dataset_id": "220375"
+    },
+    "jan_aushadhi": {
+      "drug_code": "2354",
+      "generic_name": "Topiramate 50mg Tablets",
+      "pack_units": 10,
+      "price_pack": 18.75,
+      "price_per_unit": 1.875,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30",
+      "mrp_repo_json": 20.0
+    },
+    "cheaper_brand": {
+      "name": "Toprisun 50mg Tablet",
+      "manufacturer": "Sunrise Remedies Pvt Ltd",
+      "pack_units": 10,
+      "price_pack": 55.0,
+      "price_per_unit": 5.5,
+      "dataset_id": "225854"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 82.5,
+      "per_reference_pack": 88.25,
+      "per_month_estimate": 264.75
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "epitop",
+      "epitop 50 tablet",
+      "nextop",
+      "nextop 50 tablet",
+      "tmatecad",
+      "tmatecad 50mg tablet",
+      "topaz",
+      "topaz 50 tablet",
+      "topirain",
+      "topirain 50 tablet",
+      "topiramate",
+      "topirol",
+      "topirol 50 tablet",
+      "toprisun",
+      "toprisun 50mg tablet",
+      "torpiza",
+      "torpiza 50mg tablet"
+    ],
+    "aliases": {
+      "devanagari": [
+        "टोपिरमटे",
+        "टोपिरैन",
+        "नेक्सटोप",
+        "एपिटोप",
+        "टोरपिज",
+        "टोपज",
+        "टोपिरोल"
+      ],
+      "bengali": [
+        "টোপিরমটে",
+        "টোপিরৈন",
+        "নেক্সটোপ",
+        "এপিটোপ",
+        "টোরপিজ",
+        "টোপজ",
+        "টোপিরোল"
+      ],
+      "gurmukhi": [
+        "ਟੋਪਿਰਮਟੇ",
+        "ਟੋਪਿਰੈਨ",
+        "ਨੇਕ੍ਸਟੋਪ",
+        "ਏਪਿਟੋਪ",
+        "ਟੋਰਪਿਜ",
+        "ਟੋਪਜ",
+        "ਟੋਪਿਰੋਲ"
+      ],
+      "telugu": [
+        "టోపిరమటే",
+        "టోపిరైన",
+        "నేక్సటోప",
+        "ఏపిటోప",
+        "టోరపిజ",
+        "టోపజ",
+        "టోపిరోల"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [
+      "mrp_mismatch"
+    ],
+    "verified_by_human": false
+  },
+  {
+    "id": "m106",
+    "salt_display": "Oxcarbazepine",
+    "ingredients": [
+      {
+        "name": "Oxcarbazepine",
+        "strength": "300mg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "immediate",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Oxetol 300 Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 10,
+        "price_pack": 123.0,
+        "price_per_unit": 12.3,
+        "dataset_id": "161658"
+      },
+      {
+        "name": "Oxmazetol 300 Tablet",
+        "manufacturer": "Abbott",
+        "pack_units": 10,
+        "price_pack": 143.96,
+        "price_per_unit": 14.396,
+        "dataset_id": "162263"
+      },
+      {
+        "name": "Oxcazo 300 Tablet",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 97.0,
+        "price_per_unit": 9.7,
+        "dataset_id": "164001"
+      },
+      {
+        "name": "Eoptal 300 Tablet",
+        "manufacturer": "Emcure Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 98.9,
+        "price_per_unit": 9.89,
+        "dataset_id": "74084"
+      },
+      {
+        "name": "Zenoxa 300 Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 123.5,
+        "price_per_unit": 12.35,
+        "dataset_id": "246464"
+      },
+      {
+        "name": "Oxcarb 300 Tablet",
+        "manufacturer": "Cipla Ltd",
+        "pack_units": 10,
+        "price_pack": 135.42,
+        "price_per_unit": 13.542,
+        "dataset_id": "161804"
+      },
+      {
+        "name": "Trioptal 300 Tablet",
+        "manufacturer": "Novartis India Ltd",
+        "pack_units": 10,
+        "price_pack": 178.49,
+        "price_per_unit": 17.849,
+        "dataset_id": "215896"
+      },
+      {
+        "name": "Vinlep 300 Tablet",
+        "manufacturer": "Sanofi India  Ltd",
+        "pack_units": 10,
+        "price_pack": 201.6,
+        "price_per_unit": 20.16,
+        "dataset_id": "233467"
+      }
+    ],
+    "reference_brand": {
+      "name": "Zenoxa 300 Tablet",
+      "manufacturer": "Intas Pharmaceuticals Ltd",
+      "pack_units": 10,
+      "price_pack": 123.5,
+      "price_per_unit": 12.35,
+      "dataset_id": "246464"
+    },
+    "jan_aushadhi": {
+      "drug_code": "2372",
+      "generic_name": "Oxcarbazepine Tablets IP 300mg",
+      "pack_units": 15,
+      "price_pack": 79.69,
+      "price_per_unit": 5.3127,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30",
+      "mrp_repo_json": 85.0
+    },
+    "cheaper_brand": {
+      "name": "Oxzey 300mg Tablet",
+      "manufacturer": "Sunrise Remedies Pvt Ltd",
+      "pack_units": 10,
+      "price_pack": 52.0,
+      "price_per_unit": 5.2,
+      "dataset_id": "169117"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 57.0,
+      "per_reference_pack": 70.37,
+      "per_month_estimate": 211.12
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "eoptal",
+      "eoptal 300 tablet",
+      "oxcarb",
+      "oxcarb 300 tablet",
+      "oxcarbazepine",
+      "oxcazo",
+      "oxcazo 300 tablet",
+      "oxetol",
+      "oxetol 300 tablet",
+      "oxmazetol",
+      "oxmazetol 300 tablet",
+      "trioptal",
+      "trioptal 300 tablet",
+      "vinlep",
+      "vinlep 300 tablet",
+      "zenoxa",
+      "zenoxa 300 tablet"
+    ],
+    "aliases": {
+      "devanagari": [
+        "ओक्ससरबजेपिने",
+        "ओक्सेटोल",
+        "ओक्समजेटोल",
+        "ओक्ससजो",
+        "एओपटल",
+        "जेनोक्स",
+        "ओक्ससरब"
+      ],
+      "bengali": [
+        "ওক্সসরবজেপিনে",
+        "ওক্সেটোল",
+        "ওক্সমজেটোল",
+        "ওক্সসজো",
+        "এওপটল",
+        "জেনোক্স",
+        "ওক্সসরব"
+      ],
+      "gurmukhi": [
+        "ਓਕ੍ਸਸਰਬਜੇਪਿਨੇ",
+        "ਓਕ੍ਸੇਟੋਲ",
+        "ਓਕ੍ਸਮਜੇਟੋਲ",
+        "ਓਕ੍ਸਸਜੋ",
+        "ਏਓਪਟਲ",
+        "ਜੇਨੋਕ੍ਸ",
+        "ਓਕ੍ਸਸਰਬ"
+      ],
+      "telugu": [
+        "ఓక్ససరబజేపినే",
+        "ఓక్సేటోల",
+        "ఓక్సమజేటోల",
+        "ఓక్ససజో",
+        "ఏఓపటల",
+        "జేనోక్స",
+        "ఓక్ససరబ"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [
+      "mrp_mismatch"
+    ],
+    "verified_by_human": false
+  },
+  {
+    "id": "m107",
+    "salt_display": "Azathioprine",
+    "ingredients": [
+      {
+        "name": "Azathioprine",
+        "strength": "50mg"
+      }
+    ],
+    "form": "tablet",
+    "release_type": "immediate",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Vaprin Tablet",
+        "manufacturer": "Zydus Cadila",
+        "pack_units": 10,
+        "price_pack": 97.97,
+        "price_per_unit": 9.797,
+        "dataset_id": "234855"
+      },
+      {
+        "name": "Zymurine Tablet",
+        "manufacturer": "Zydus Cadila",
+        "pack_units": 10,
+        "price_pack": 118.1,
+        "price_per_unit": 11.81,
+        "dataset_id": "246953"
+      },
+      {
+        "name": "Azapure Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 118.23,
+        "price_per_unit": 11.823,
+        "dataset_id": "954"
+      },
+      {
+        "name": "ATZ 50 Tablet",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 118.23,
+        "price_per_unit": 11.823,
+        "dataset_id": "1325"
+      },
+      {
+        "name": "Azithioprine 50mg Tablet",
+        "manufacturer": "Alkem Laboratories Ltd",
+        "pack_units": 10,
+        "price_pack": 58.5,
+        "price_per_unit": 5.85,
+        "dataset_id": "1716"
+      },
+      {
+        "name": "Azimune 50mg Tablet",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd",
+        "pack_units": 10,
+        "price_pack": 79.8,
+        "price_per_unit": 7.98,
+        "dataset_id": "4657"
+      },
+      {
+        "name": "Imuza Tablet",
+        "manufacturer": "Panacea Biotec Ltd",
+        "pack_units": 10,
+        "price_pack": 106.63,
+        "price_per_unit": 10.663,
+        "dataset_id": "109856"
+      },
+      {
+        "name": "Aretha Tablet",
+        "manufacturer": "Biocon",
+        "pack_units": 10,
+        "price_pack": 108.33,
+        "price_per_unit": 10.833,
+        "dataset_id": "1148"
+      }
+    ],
+    "reference_brand": {
+      "name": "Aretha Tablet",
+      "manufacturer": "Biocon",
+      "pack_units": 10,
+      "price_pack": 108.33,
+      "price_per_unit": 10.833,
+      "dataset_id": "1148"
+    },
+    "jan_aushadhi": {
+      "drug_code": "412",
+      "generic_name": "Azathioprine Tablets IP 50 mg",
+      "pack_units": 10,
+      "price_pack": 45.0,
+      "price_per_unit": 4.5,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30"
+    },
+    "cheaper_brand": {
+      "name": "Azithioprine 50mg Tablet",
+      "manufacturer": "Alkem Laboratories Ltd",
+      "pack_units": 10,
+      "price_pack": 58.5,
+      "price_per_unit": 5.85,
+      "dataset_id": "1716"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 58.5,
+      "per_reference_pack": 63.33,
+      "per_month_estimate": 189.99
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "aretha",
+      "aretha tablet",
+      "atz",
+      "atz 50 tablet",
+      "azapure",
+      "azapure tablet",
+      "azathioprine",
+      "azimune",
+      "azimune 50mg tablet",
+      "azithioprine",
+      "azithioprine 50mg tablet",
+      "imuza",
+      "imuza tablet",
+      "vaprin",
+      "vaprin tablet",
+      "zymurine",
+      "zymurine tablet"
+    ],
+    "aliases": {
+      "devanagari": [
+        "अजथिओपरिने",
+        "वपरिन",
+        "जयमुरिने",
+        "अजपुरे",
+        "अटज",
+        "अजिथिओपरिने",
+        "अजिमुने"
+      ],
+      "bengali": [
+        "অজথিওপরিনে",
+        "঵পরিন",
+        "জযমুরিনে",
+        "অজপুরে",
+        "অটজ",
+        "অজিথিওপরিনে",
+        "অজিমুনে"
+      ],
+      "gurmukhi": [
+        "ਅਜਥਿਓਪਰਿਨੇ",
+        "ਵਪਰਿਨ",
+        "ਜਯਮੁਰਿਨੇ",
+        "ਅਜਪੁਰੇ",
+        "ਅਟਜ",
+        "ਅਜਿਥਿਓਪਰਿਨੇ",
+        "ਅਜਿਮੁਨੇ"
+      ],
+      "telugu": [
+        "అజథిఓపరినే",
+        "వపరిన",
+        "జయమురినే",
+        "అజపురే",
+        "అటజ",
+        "అజిథిఓపరినే",
+        "అజిమునే"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [],
+    "verified_by_human": false
+  },
+  {
+    "id": "m108",
+    "salt_display": "Tacrolimus",
+    "ingredients": [
+      {
+        "name": "Tacrolimus",
+        "strength": "1mg"
+      }
+    ],
+    "form": "capsule",
+    "release_type": "immediate",
+    "category": "thyroid, gout, and other chronic",
+    "brands": [
+      {
+        "name": "Emgraf 1mg Capsule",
+        "manufacturer": "Emcure Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 351.52,
+        "price_per_unit": 35.152,
+        "dataset_id": "78153"
+      },
+      {
+        "name": "Vingraf 1 Capsule",
+        "manufacturer": "Emcure Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 431.22,
+        "price_per_unit": 43.122,
+        "dataset_id": "233676"
+      },
+      {
+        "name": "Pangraf 1 Capsule",
+        "manufacturer": "Panacea Biotec Ltd",
+        "pack_units": 10,
+        "price_pack": 406.5,
+        "price_per_unit": 40.65,
+        "dataset_id": "173730"
+      },
+      {
+        "name": "Tacrograf 1 Capsule",
+        "manufacturer": "Biocon",
+        "pack_units": 10,
+        "price_pack": 485.49,
+        "price_per_unit": 48.549,
+        "dataset_id": "215764"
+      },
+      {
+        "name": "Takfa 1 Capsule",
+        "manufacturer": "Intas Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 485.86,
+        "price_per_unit": 48.586,
+        "dataset_id": "215890"
+      },
+      {
+        "name": "Tacloran 1 Capsule",
+        "manufacturer": "Wockhardt Ltd",
+        "pack_units": 10,
+        "price_pack": 297.3,
+        "price_per_unit": 29.73,
+        "dataset_id": "218325"
+      },
+      {
+        "name": "Rolitrans 1mg Capsule",
+        "manufacturer": "Cipla Ltd",
+        "pack_units": 10,
+        "price_pack": 366.37,
+        "price_per_unit": 36.637,
+        "dataset_id": "185347"
+      },
+      {
+        "name": "Olmis 1mg Capsule",
+        "manufacturer": "Torrent Pharmaceuticals Ltd",
+        "pack_units": 10,
+        "price_pack": 380.0,
+        "price_per_unit": 38.0,
+        "dataset_id": "168194"
+      }
+    ],
+    "reference_brand": {
+      "name": "Pangraf 1 Capsule",
+      "manufacturer": "Panacea Biotec Ltd",
+      "pack_units": 10,
+      "price_pack": 406.5,
+      "price_per_unit": 40.65,
+      "dataset_id": "173730"
+    },
+    "jan_aushadhi": {
+      "drug_code": "2029",
+      "generic_name": "Tacrolimus Capsule IP 1 mg",
+      "pack_units": 10,
+      "price_pack": 103.13,
+      "price_per_unit": 10.313,
+      "mrp_source": "mirror",
+      "list_date": "2026-08-30",
+      "mrp_repo_json": 110.0
+    },
+    "cheaper_brand": {
+      "name": "Tacloran 1 Capsule",
+      "manufacturer": "Wockhardt Ltd",
+      "pack_units": 10,
+      "price_pack": 297.3,
+      "price_per_unit": 29.73,
+      "dataset_id": "218325"
+    },
+    "saving": {
+      "percent_vs_jan_aushadhi": 74.6,
+      "per_reference_pack": 303.37,
+      "per_month_estimate": 910.11
+    },
+    "use_type": "long_term",
+    "assumed_units_per_day": 1,
+    "needs_extra_care": true,
+    "care_note": "Ask your doctor or pharmacist before changing the brand",
+    "search_terms": [
+      "emgraf",
+      "emgraf 1mg capsule",
+      "olmis",
+      "olmis 1mg capsule",
+      "pangraf",
+      "pangraf 1 capsule",
+      "rolitrans",
+      "rolitrans 1mg capsule",
+      "tacloran",
+      "tacloran 1 capsule",
+      "tacrograf",
+      "tacrograf 1 capsule",
+      "tacrolimus",
+      "takfa",
+      "takfa 1 capsule",
+      "vingraf",
+      "vingraf 1 capsule"
+    ],
+    "aliases": {
+      "devanagari": [
+        "टसरोलिमुस",
+        "एमगरफ",
+        "विंगरफ",
+        "पंगरफ",
+        "टसरोगरफ",
+        "टकफ",
+        "टसलोरन"
+      ],
+      "bengali": [
+        "টসরোলিমুস",
+        "এমগরফ",
+        "঵িংগরফ",
+        "পংগরফ",
+        "টসরোগরফ",
+        "টকফ",
+        "টসলোরন"
+      ],
+      "gurmukhi": [
+        "ਟਸਰੋਲਿਮੁਸ",
+        "ਏਮਗਰਫ",
+        "ਵਿਂਗਰਫ",
+        "ਪਂਗਰਫ",
+        "ਟਸਰੋਗਰਫ",
+        "ਟਕਫ",
+        "ਟਸਲੋਰਨ"
+      ],
+      "telugu": [
+        "టసరోలిముస",
+        "ఏమగరఫ",
+        "వింగరఫ",
+        "పంగరఫ",
+        "టసరోగరఫ",
+        "టకఫ",
+        "టసలోరన"
+      ]
+    },
+    "sources": {
+      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
+      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
+    },
+    "flags": [
+      "mrp_mismatch"
+    ],
+    "verified_by_human": false
+  },
+  {
+    "id": "m109",
     "salt_display": "Deflazacort",
     "ingredients": [
       {
@@ -17732,1272 +19147,7 @@
     "verified_by_human": false
   },
   {
-    "id": "m102",
-    "salt_display": "Febuxostat",
-    "ingredients": [
-      {
-        "name": "Febuxostat",
-        "strength": "40mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Urigone 40mg Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 10,
-        "price_pack": 95.0,
-        "price_per_unit": 9.5,
-        "dataset_id": "230955"
-      },
-      {
-        "name": "Furic 40mg Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 15,
-        "price_pack": 222.4,
-        "price_per_unit": 14.8267,
-        "dataset_id": "84116"
-      },
-      {
-        "name": "Ubexa 40 Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 10,
-        "price_pack": 148.65,
-        "price_per_unit": 14.865,
-        "dataset_id": "230246"
-      },
-      {
-        "name": "Endeavours Furic 40mg Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 10,
-        "price_pack": 175.85,
-        "price_per_unit": 17.585,
-        "dataset_id": "76843"
-      },
-      {
-        "name": "Febutaz 40 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 15,
-        "price_pack": 190.0,
-        "price_per_unit": 12.6667,
-        "dataset_id": "84041"
-      },
-      {
-        "name": "Febuget 40 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 15,
-        "price_pack": 190.0,
-        "price_per_unit": 12.6667,
-        "dataset_id": "84110"
-      },
-      {
-        "name": "Feboxa 40 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 10,
-        "price_pack": 142.5,
-        "price_per_unit": 14.25,
-        "dataset_id": "84255"
-      },
-      {
-        "name": "Febucraft 40mg Tablet",
-        "manufacturer": "Mankind Pharma Ltd",
-        "pack_units": 10,
-        "price_pack": 105.0,
-        "price_per_unit": 10.5,
-        "dataset_id": "86493"
-      }
-    ],
-    "reference_brand": {
-      "name": "Febutaz 40 Tablet",
-      "manufacturer": "Sun Pharmaceutical Industries Ltd",
-      "pack_units": 15,
-      "price_pack": 190.0,
-      "price_per_unit": 12.6667,
-      "dataset_id": "84041"
-    },
-    "jan_aushadhi": {
-      "drug_code": "888",
-      "generic_name": "Febuxostat Tablets 40mg",
-      "pack_units": 10,
-      "price_pack": 20.63,
-      "price_per_unit": 2.063,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30"
-    },
-    "cheaper_brand": {
-      "name": "Belosix 40mg Tablet",
-      "manufacturer": "Alkem Laboratories Ltd",
-      "pack_units": 10,
-      "price_pack": 58.03,
-      "price_per_unit": 5.803,
-      "dataset_id": "28688"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 83.7,
-      "per_reference_pack": 159.06,
-      "per_month_estimate": 318.11
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "endeavours",
-      "endeavours furic 40mg tablet",
-      "feboxa",
-      "feboxa 40 tablet",
-      "febucraft",
-      "febucraft 40mg tablet",
-      "febuget",
-      "febuget 40 tablet",
-      "febutaz",
-      "febutaz 40 tablet",
-      "febuxostat",
-      "furic",
-      "furic 40mg tablet",
-      "ubexa",
-      "ubexa 40 tablet",
-      "urigone",
-      "urigone 40mg tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "फेबुक्सोस्टेट",
-        "उरिगोने",
-        "फुरिस",
-        "उबेक्स",
-        "एनडेअवोउरस",
-        "फेबुटज",
-        "फेबुगेट"
-      ],
-      "bengali": [
-        "ফেবুক্সোস্টেট",
-        "উরিগোনে",
-        "ফুরিস",
-        "উবেক্স",
-        "এনডেঅ঵োউরস",
-        "ফেবুটজ",
-        "ফেবুগেট"
-      ],
-      "gurmukhi": [
-        "ਫੇਬੁਕ੍ਸੋਸ੍ਟੇਟ",
-        "ਉਰਿਗੋਨੇ",
-        "ਫੁਰਿਸ",
-        "ਉਬੇਕ੍ਸ",
-        "ਏਨਡੇਅਵੋਉਰਸ",
-        "ਫੇਬੁਟਜ",
-        "ਫੇਬੁਗੇਟ"
-      ],
-      "telugu": [
-        "ఫేబుక్సోస్టేట",
-        "ఉరిగోనే",
-        "ఫురిస",
-        "ఉబేక్స",
-        "ఏనడేఅవోఉరస",
-        "ఫేబుటజ",
-        "ఫేబుగేట"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [],
-    "verified_by_human": false
-  },
-  {
-    "id": "m103",
-    "salt_display": "Diacerein + Glucosamine",
-    "ingredients": [
-      {
-        "name": "Diacerein",
-        "strength": "50mg"
-      },
-      {
-        "name": "Glucosamine",
-        "strength": "750mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Microcerin-GM Tablet",
-        "manufacturer": "Micro Labs Ltd",
-        "pack_units": 10,
-        "price_pack": 80.0,
-        "price_per_unit": 8.0,
-        "dataset_id": "135087"
-      },
-      {
-        "name": "Orthofort Tablet",
-        "manufacturer": "Sunwin Healthcare",
-        "pack_units": 10,
-        "price_pack": 139.0,
-        "price_per_unit": 13.9,
-        "dataset_id": "164476"
-      },
-      {
-        "name": "Orthosun Tablet",
-        "manufacturer": "Sunwin Healthcare",
-        "pack_units": 10,
-        "price_pack": 139.0,
-        "price_per_unit": 13.9,
-        "dataset_id": "166225"
-      },
-      {
-        "name": "Joincerin M  Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 227.0,
-        "price_per_unit": 22.7,
-        "dataset_id": "113927"
-      },
-      {
-        "name": "Ostogard Gm Tablet",
-        "manufacturer": "Micro Labs Ltd",
-        "pack_units": 10,
-        "price_pack": 227.0,
-        "price_per_unit": 22.7,
-        "dataset_id": "162013"
-      },
-      {
-        "name": "Omnicerin gm 50 mg/750 mg Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 10,
-        "price_pack": 107.68,
-        "price_per_unit": 10.768,
-        "dataset_id": "165496"
-      },
-      {
-        "name": "Glucob GM 50mg/750mg/250mg Tablet",
-        "manufacturer": "Maksun Biotech Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 133.5,
-        "price_per_unit": 13.35,
-        "dataset_id": "100039"
-      },
-      {
-        "name": "Ortholix 50 mg/750 mg Tablet",
-        "manufacturer": "Strides shasun Ltd",
-        "pack_units": 10,
-        "price_pack": 155.0,
-        "price_per_unit": 15.5,
-        "dataset_id": "166185"
-      }
-    ],
-    "reference_brand": {
-      "name": "Orthofort Tablet",
-      "manufacturer": "Sunwin Healthcare",
-      "pack_units": 10,
-      "price_pack": 139.0,
-      "price_per_unit": 13.9,
-      "dataset_id": "164476"
-    },
-    "jan_aushadhi": {
-      "drug_code": "1135",
-      "generic_name": "Diacerein 50mg and Glucosamine Sulphate 750mg Tablets",
-      "pack_units": 10,
-      "price_pack": 46.88,
-      "price_per_unit": 4.688,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30",
-      "mrp_repo_json": 50.0
-    },
-    "cheaper_brand": {
-      "name": "Microcerin-GM Tablet",
-      "manufacturer": "Micro Labs Ltd",
-      "pack_units": 10,
-      "price_pack": 80.0,
-      "price_per_unit": 8.0,
-      "dataset_id": "135087"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 66.3,
-      "per_reference_pack": 92.12,
-      "per_month_estimate": 276.36
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "diacerein",
-      "diacerein + glucosamine",
-      "glucob",
-      "glucob gm 50mg/750mg/250mg tablet",
-      "glucosamine",
-      "joincerin",
-      "joincerin m  tablet",
-      "microcerin-gm",
-      "microcerin-gm tablet",
-      "omnicerin",
-      "omnicerin gm 50 mg/750 mg tablet",
-      "orthofort",
-      "orthofort tablet",
-      "ortholix",
-      "ortholix 50 mg/750 mg tablet",
-      "orthosun",
-      "orthosun tablet",
-      "ostogard",
-      "ostogard gm tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "डिअसेरेइन",
-        "गलुसोसमिने",
-        "मिसरोसेरिंगम",
-        "ओर्थोफोरट",
-        "ओर्थोसुन",
-        "जोइनसेरिन",
-        "ओसटोगरड",
-        "ओमनिसेरिन"
-      ],
-      "bengali": [
-        "ডিঅসেরেইন",
-        "গলুসোসমিনে",
-        "মিসরোসেরিংগম",
-        "ওর্থোফোরট",
-        "ওর্থোসুন",
-        "জোইনসেরিন",
-        "ওসটোগরড",
-        "ওমনিসেরিন"
-      ],
-      "gurmukhi": [
-        "ਡਿਅਸੇਰੇਇਨ",
-        "ਗਲੁਸੋਸਮਿਨੇ",
-        "ਮਿਸਰੋਸੇਰਿਂਗਮ",
-        "ਓਰ੍ਥੋਫੋਰਟ",
-        "ਓਰ੍ਥੋਸੁਨ",
-        "ਜੋਇਨਸੇਰਿਨ",
-        "ਓਸਟੋਗਰਡ",
-        "ਓਮਨਿਸੇਰਿਨ"
-      ],
-      "telugu": [
-        "డిఅసేరేఇన",
-        "గలుసోసమినే",
-        "మిసరోసేరింగమ",
-        "ఓర్థోఫోరట",
-        "ఓర్థోసున",
-        "జోఇనసేరిన",
-        "ఓసటోగరడ",
-        "ఓమనిసేరిన"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [
-      "mrp_mismatch"
-    ],
-    "verified_by_human": false
-  },
-  {
-    "id": "m104",
-    "salt_display": "Methylprednisolone",
-    "ingredients": [
-      {
-        "name": "Methylprednisolone",
-        "strength": "4mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Ivepred 4 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 10,
-        "price_pack": 54.0,
-        "price_per_unit": 5.4,
-        "dataset_id": "107761"
-      },
-      {
-        "name": "Predmet 4 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 10,
-        "price_pack": 54.0,
-        "price_per_unit": 5.4,
-        "dataset_id": "173598"
-      },
-      {
-        "name": "Zempred 4 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 10,
-        "price_pack": 54.0,
-        "price_per_unit": 5.4,
-        "dataset_id": "246520"
-      },
-      {
-        "name": "Lupisolone 4mg Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 10,
-        "price_pack": 17.21,
-        "price_per_unit": 1.721,
-        "dataset_id": "122796"
-      },
-      {
-        "name": "Stirio 4mg Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 10,
-        "price_pack": 37.58,
-        "price_per_unit": 3.758,
-        "dataset_id": "207476"
-      },
-      {
-        "name": "Sterio 4mg Tablet",
-        "manufacturer": "Lupin Ltd",
-        "pack_units": 10,
-        "price_pack": 62.85,
-        "price_per_unit": 6.285,
-        "dataset_id": "200429"
-      },
-      {
-        "name": "Cortinet M 4mg Tablet",
-        "manufacturer": "Mankind Pharma Ltd",
-        "pack_units": 10,
-        "price_pack": 38.0,
-        "price_per_unit": 3.8,
-        "dataset_id": "37192"
-      },
-      {
-        "name": "Predace 4 Tablet",
-        "manufacturer": "Micro Labs Ltd",
-        "pack_units": 10,
-        "price_pack": 38.0,
-        "price_per_unit": 3.8,
-        "dataset_id": "174201"
-      }
-    ],
-    "reference_brand": {
-      "name": "Cortinet M 4mg Tablet",
-      "manufacturer": "Mankind Pharma Ltd",
-      "pack_units": 10,
-      "price_pack": 38.0,
-      "price_per_unit": 3.8,
-      "dataset_id": "37192"
-    },
-    "jan_aushadhi": {
-      "drug_code": "1348",
-      "generic_name": "Methylprednisolone Tablets IP 4mg",
-      "pack_units": 10,
-      "price_pack": 17.02,
-      "price_per_unit": 1.702,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30"
-    },
-    "cheaper_brand": {
-      "name": "Lupisolone 4mg Tablet",
-      "manufacturer": "Lupin Ltd",
-      "pack_units": 10,
-      "price_pack": 17.21,
-      "price_per_unit": 1.721,
-      "dataset_id": "122796"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 55.2,
-      "per_reference_pack": 20.98,
-      "per_month_estimate": 62.94
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "cortinet",
-      "cortinet m 4mg tablet",
-      "ivepred",
-      "ivepred 4 tablet",
-      "lupisolone",
-      "lupisolone 4mg tablet",
-      "methylprednisolone",
-      "predace",
-      "predace 4 tablet",
-      "predmet",
-      "predmet 4 tablet",
-      "sterio",
-      "sterio 4mg tablet",
-      "stirio",
-      "stirio 4mg tablet",
-      "zempred",
-      "zempred 4 tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "मेथयलपरेडनिसोलोने",
-        "इवेपरेड",
-        "परेडमेट",
-        "जेमपरेड",
-        "लुपिसोलोने",
-        "सटिरिओ",
-        "सटेरिओ"
-      ],
-      "bengali": [
-        "মেথযলপরেডনিসোলোনে",
-        "ই঵েপরেড",
-        "পরেডমেট",
-        "জেমপরেড",
-        "লুপিসোলোনে",
-        "সটিরিও",
-        "সটেরিও"
-      ],
-      "gurmukhi": [
-        "ਮੇਥਯਲਪਰੇਡਨਿਸੋਲੋਨੇ",
-        "ਇਵੇਪਰੇਡ",
-        "ਪਰੇਡਮੇਟ",
-        "ਜੇਮਪਰੇਡ",
-        "ਲੁਪਿਸੋਲੋਨੇ",
-        "ਸਟਿਰਿਓ",
-        "ਸਟੇਰਿਓ"
-      ],
-      "telugu": [
-        "మేథయలపరేడనిసోలోనే",
-        "ఇవేపరేడ",
-        "పరేడమేట",
-        "జేమపరేడ",
-        "లుపిసోలోనే",
-        "సటిరిఓ",
-        "సటేరిఓ"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [],
-    "verified_by_human": false
-  },
-  {
-    "id": "m105",
-    "salt_display": "Escitalopram",
-    "ingredients": [
-      {
-        "name": "Escitalopram",
-        "strength": "10mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Jolivel 10mg Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 60.5,
-        "price_per_unit": 6.05,
-        "dataset_id": "114611"
-      },
-      {
-        "name": "Feliz-S 10 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 99.4,
-        "price_per_unit": 9.94,
-        "dataset_id": "84146"
-      },
-      {
-        "name": "C-Pram S 10 Tablet",
-        "manufacturer": "Torrent Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 100.65,
-        "price_per_unit": 10.065,
-        "dataset_id": "35071"
-      },
-      {
-        "name": "SC Talo 10mg Tablet",
-        "manufacturer": "Alkem Laboratories Ltd",
-        "pack_units": 10,
-        "price_pack": 61.0,
-        "price_per_unit": 6.1,
-        "dataset_id": "208016"
-      },
-      {
-        "name": "Newcita 10 Tablet",
-        "manufacturer": "Alkem Laboratories Ltd",
-        "pack_units": 15,
-        "price_pack": 151.03,
-        "price_per_unit": 10.0687,
-        "dataset_id": "150579"
-      },
-      {
-        "name": "Depranex 10 Tablet",
-        "manufacturer": "Intas Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 100.69,
-        "price_per_unit": 10.069,
-        "dataset_id": "58692"
-      },
-      {
-        "name": "Rexipra 10 Tablet",
-        "manufacturer": "Intas Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 100.69,
-        "price_per_unit": 10.069,
-        "dataset_id": "184180"
-      },
-      {
-        "name": "Ezepam 10mg Tablet",
-        "manufacturer": "Eris Lifesciences Ltd",
-        "pack_units": 10,
-        "price_pack": 81.9,
-        "price_per_unit": 8.19,
-        "dataset_id": "76662"
-      }
-    ],
-    "reference_brand": {
-      "name": "Feliz-S 10 Tablet",
-      "manufacturer": "Torrent Pharmaceuticals Ltd",
-      "pack_units": 10,
-      "price_pack": 99.4,
-      "price_per_unit": 9.94,
-      "dataset_id": "84146"
-    },
-    "jan_aushadhi": {
-      "drug_code": "321",
-      "generic_name": "Escitalopram Tablets IP 10 mg",
-      "pack_units": 10,
-      "price_pack": 10.32,
-      "price_per_unit": 1.032,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30"
-    },
-    "cheaper_brand": {
-      "name": "Articalm 10mg Tablet",
-      "manufacturer": "Cadila Pharmaceuticals Ltd",
-      "pack_units": 10,
-      "price_pack": 54.4,
-      "price_per_unit": 5.44,
-      "dataset_id": "7320"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 89.6,
-      "per_reference_pack": 89.08,
-      "per_month_estimate": 267.24
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "c-pram",
-      "c-pram s 10 tablet",
-      "depranex",
-      "depranex 10 tablet",
-      "escitalopram",
-      "ezepam",
-      "ezepam 10mg tablet",
-      "feliz-s",
-      "feliz-s 10 tablet",
-      "jolivel",
-      "jolivel 10mg tablet",
-      "newcita",
-      "newcita 10 tablet",
-      "rexipra",
-      "rexipra 10 tablet",
-      "sc talo 10mg tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "एससिटलोपरम",
-        "जोलिवेल",
-        "फेलिजस",
-        "सपरम",
-        "सस",
-        "नेवसिट",
-        "डेपरनेक्स"
-      ],
-      "bengali": [
-        "এসসিটলোপরম",
-        "জোলি঵েল",
-        "ফেলিজস",
-        "সপরম",
-        "সস",
-        "নে঵সিট",
-        "ডেপরনেক্স"
-      ],
-      "gurmukhi": [
-        "ਏਸਸਿਟਲੋਪਰਮ",
-        "ਜੋਲਿਵੇਲ",
-        "ਫੇਲਿਜਸ",
-        "ਸਪਰਮ",
-        "ਸਸ",
-        "ਨੇਵਸਿਟ",
-        "ਡੇਪਰਨੇਕ੍ਸ"
-      ],
-      "telugu": [
-        "ఏససిటలోపరమ",
-        "జోలివేల",
-        "ఫేలిజస",
-        "సపరమ",
-        "సస",
-        "నేవసిట",
-        "డేపరనేక్స"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [],
-    "verified_by_human": false
-  },
-  {
-    "id": "m106",
-    "salt_display": "Citicoline",
-    "ingredients": [
-      {
-        "name": "Citicoline",
-        "strength": "500mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Citisure 500mg Tablet",
-        "manufacturer": "Alkem Laboratories Ltd",
-        "pack_units": 10,
-        "price_pack": 332.38,
-        "price_per_unit": 33.238,
-        "dataset_id": "41852"
-      },
-      {
-        "name": "Citelec 500mg Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 10,
-        "price_pack": 573.3,
-        "price_per_unit": 57.33,
-        "dataset_id": "40208"
-      },
-      {
-        "name": "Strocit 500 Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 10,
-        "price_pack": 699.0,
-        "price_per_unit": 69.9,
-        "dataset_id": "199569"
-      },
-      {
-        "name": "Ceham 500 Tablet",
-        "manufacturer": "Alkem Laboratories Ltd",
-        "pack_units": 10,
-        "price_pack": 715.0,
-        "price_per_unit": 71.5,
-        "dataset_id": "34996"
-      },
-      {
-        "name": "Prexaron 500 Tablet",
-        "manufacturer": "Intas Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 719.0,
-        "price_per_unit": 71.9,
-        "dataset_id": "174799"
-      },
-      {
-        "name": "Storax 500 Tablet",
-        "manufacturer": "Intas Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 719.0,
-        "price_per_unit": 71.9,
-        "dataset_id": "200251"
-      },
-      {
-        "name": "Strolife Mono 500mg Tablet",
-        "manufacturer": "Wockhardt Ltd",
-        "pack_units": 10,
-        "price_pack": 360.0,
-        "price_per_unit": 36.0,
-        "dataset_id": "210926"
-      },
-      {
-        "name": "Megacholin RF Tablet",
-        "manufacturer": "Aristo Pharmaceuticals Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 383.0,
-        "price_per_unit": 38.3,
-        "dataset_id": "134409"
-      }
-    ],
-    "reference_brand": {
-      "name": "Citelec 500mg Tablet",
-      "manufacturer": "Sun Pharmaceutical Industries Ltd",
-      "pack_units": 10,
-      "price_pack": 573.3,
-      "price_per_unit": 57.33,
-      "dataset_id": "40208"
-    },
-    "jan_aushadhi": {
-      "drug_code": "840",
-      "generic_name": "Citicoline Tablets IP 500mg",
-      "pack_units": 10,
-      "price_pack": 207.28,
-      "price_per_unit": 20.728,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30",
-      "mrp_repo_json": 221.1
-    },
-    "cheaper_brand": {
-      "name": "Citisure 500mg Tablet",
-      "manufacturer": "Alkem Laboratories Ltd",
-      "pack_units": 10,
-      "price_pack": 332.38,
-      "price_per_unit": 33.238,
-      "dataset_id": "41852"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 63.8,
-      "per_reference_pack": 366.02,
-      "per_month_estimate": 1098.06
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "ceham",
-      "ceham 500 tablet",
-      "citelec",
-      "citelec 500mg tablet",
-      "citicoline",
-      "citisure",
-      "citisure 500mg tablet",
-      "megacholin",
-      "megacholin rf tablet",
-      "prexaron",
-      "prexaron 500 tablet",
-      "storax",
-      "storax 500 tablet",
-      "strocit",
-      "strocit 500 tablet",
-      "strolife",
-      "strolife mono 500mg tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "सिटिसोलिने",
-        "सिटिसुरे",
-        "सिटेलेस",
-        "सटरोसिट",
-        "सेहम",
-        "परेक्सरोन",
-        "सटोरक्स"
-      ],
-      "bengali": [
-        "সিটিসোলিনে",
-        "সিটিসুরে",
-        "সিটেলেস",
-        "সটরোসিট",
-        "সেহম",
-        "পরেক্সরোন",
-        "সটোরক্স"
-      ],
-      "gurmukhi": [
-        "ਸਿਟਿਸੋਲਿਨੇ",
-        "ਸਿਟਿਸੁਰੇ",
-        "ਸਿਟੇਲੇਸ",
-        "ਸਟਰੋਸਿਟ",
-        "ਸੇਹਮ",
-        "ਪਰੇਕ੍ਸਰੋਨ",
-        "ਸਟੋਰਕ੍ਸ"
-      ],
-      "telugu": [
-        "సిటిసోలినే",
-        "సిటిసురే",
-        "సిటేలేస",
-        "సటరోసిట",
-        "సేహమ",
-        "పరేక్సరోన",
-        "సటోరక్స"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [
-      "mrp_mismatch",
-      "price_outlier"
-    ],
-    "verified_by_human": false
-  },
-  {
-    "id": "m107",
-    "salt_display": "Flunarizine",
-    "ingredients": [
-      {
-        "name": "Flunarizine",
-        "strength": "10mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Migarid 10 Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 10,
-        "price_pack": 35.3,
-        "price_per_unit": 3.53,
-        "dataset_id": "133999"
-      },
-      {
-        "name": "Profigran 10mg Tablet",
-        "manufacturer": "Alkem Laboratories Ltd",
-        "pack_units": 10,
-        "price_pack": 49.6,
-        "price_per_unit": 4.96,
-        "dataset_id": "177338"
-      },
-      {
-        "name": "Migon Tablet",
-        "manufacturer": "Cadila Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 53.37,
-        "price_per_unit": 5.337,
-        "dataset_id": "133910"
-      },
-      {
-        "name": "Flunarin 10 Tablet",
-        "manufacturer": "FDC Ltd",
-        "pack_units": 10,
-        "price_pack": 54.25,
-        "price_per_unit": 5.425,
-        "dataset_id": "84063"
-      },
-      {
-        "name": "Migranex 10 Tablet",
-        "manufacturer": "Intas Pharmaceuticals Ltd",
-        "pack_units": 10,
-        "price_pack": 58.91,
-        "price_per_unit": 5.891,
-        "dataset_id": "133552"
-      },
-      {
-        "name": "Eximig 10mg Tablet",
-        "manufacturer": "NeoSun Biotech India Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 42.0,
-        "price_per_unit": 4.2,
-        "dataset_id": "79454"
-      },
-      {
-        "name": "Zerograin 10 Tablet",
-        "manufacturer": "Mankind Pharma Ltd",
-        "pack_units": 10,
-        "price_pack": 45.02,
-        "price_per_unit": 4.502,
-        "dataset_id": "246448"
-      },
-      {
-        "name": "Megrim 10mg Tablet",
-        "manufacturer": "Sunways India Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 46.9,
-        "price_per_unit": 4.69,
-        "dataset_id": "136395"
-      }
-    ],
-    "reference_brand": {
-      "name": "Profigran 10mg Tablet",
-      "manufacturer": "Alkem Laboratories Ltd",
-      "pack_units": 10,
-      "price_pack": 49.6,
-      "price_per_unit": 4.96,
-      "dataset_id": "177338"
-    },
-    "jan_aushadhi": {
-      "drug_code": "323",
-      "generic_name": "Flunarizine Tablets IP 10 mg",
-      "pack_units": 10,
-      "price_pack": 7.5,
-      "price_per_unit": 0.75,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30",
-      "mrp_repo_json": 8.0
-    },
-    "cheaper_brand": {
-      "name": "Migarid 10 Tablet",
-      "manufacturer": "Cipla Ltd",
-      "pack_units": 10,
-      "price_pack": 35.3,
-      "price_per_unit": 3.53,
-      "dataset_id": "133999"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 84.9,
-      "per_reference_pack": 42.1,
-      "per_month_estimate": 126.3
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "eximig",
-      "eximig 10mg tablet",
-      "flunarin",
-      "flunarin 10 tablet",
-      "flunarizine",
-      "megrim",
-      "megrim 10mg tablet",
-      "migarid",
-      "migarid 10 tablet",
-      "migon",
-      "migon tablet",
-      "migranex",
-      "migranex 10 tablet",
-      "profigran",
-      "profigran 10mg tablet",
-      "zerograin",
-      "zerograin 10 tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "फलुनरिजिने",
-        "मिगरिड",
-        "परोफिगरन",
-        "मिगोन",
-        "फलुनरिन",
-        "मिगरनेक्स",
-        "एक्सिमिग"
-      ],
-      "bengali": [
-        "ফলুনরিজিনে",
-        "মিগরিড",
-        "পরোফিগরন",
-        "মিগোন",
-        "ফলুনরিন",
-        "মিগরনেক্স",
-        "এক্সিমিগ"
-      ],
-      "gurmukhi": [
-        "ਫਲੁਨਰਿਜਿਨੇ",
-        "ਮਿਗਰਿਡ",
-        "ਪਰੋਫਿਗਰਨ",
-        "ਮਿਗੋਨ",
-        "ਫਲੁਨਰਿਨ",
-        "ਮਿਗਰਨੇਕ੍ਸ",
-        "ਏਕ੍ਸਿਮਿਗ"
-      ],
-      "telugu": [
-        "ఫలునరిజినే",
-        "మిగరిడ",
-        "పరోఫిగరన",
-        "మిగోన",
-        "ఫలునరిన",
-        "మిగరనేక్స",
-        "ఏక్సిమిగ"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [
-      "mrp_mismatch",
-      "price_outlier"
-    ],
-    "verified_by_human": false
-  },
-  {
-    "id": "m108",
-    "salt_display": "Artemether + Lumefantrine",
-    "ingredients": [
-      {
-        "name": "Artemether",
-        "strength": "80mg"
-      },
-      {
-        "name": "Lumefantrine",
-        "strength": "480mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "thyroid, gout, and other chronic",
-    "brands": [
-      {
-        "name": "Actizo 80 mg/480 mg Tablet",
-        "manufacturer": "Sun Pharmaceutical Industries Ltd",
-        "pack_units": 8,
-        "price_pack": 164.0,
-        "price_per_unit": 20.5,
-        "dataset_id": "10686"
-      },
-      {
-        "name": "Alltee 80mg/480mg Tablet",
-        "manufacturer": "Maksun Biotech Pvt Ltd",
-        "pack_units": 6,
-        "price_pack": 147.5,
-        "price_per_unit": 24.5833,
-        "dataset_id": "25171"
-      },
-      {
-        "name": "Lumet 80 Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 6,
-        "price_pack": 156.01,
-        "price_per_unit": 26.0017,
-        "dataset_id": "121104"
-      },
-      {
-        "name": "Lumerax 80 Tablet",
-        "manufacturer": "Ipca Laboratories Ltd",
-        "pack_units": 6,
-        "price_pack": 172.83,
-        "price_per_unit": 28.805,
-        "dataset_id": "120824"
-      },
-      {
-        "name": "Milether 80mg/480mg Tablet",
-        "manufacturer": "Indian Drug Distributors Private Limited",
-        "pack_units": 6,
-        "price_pack": 150.0,
-        "price_per_unit": 25.0,
-        "dataset_id": "147265"
-      },
-      {
-        "name": "Rether L 80mg/480mg Tablet",
-        "manufacturer": "Indian Drug Distributors Private Limited",
-        "pack_units": 6,
-        "price_pack": 155.0,
-        "price_per_unit": 25.8333,
-        "dataset_id": "198730"
-      },
-      {
-        "name": "Leemether 80mg/480mg Tablet",
-        "manufacturer": "Johnlee Pharmaceuticals Pvt Ltd",
-        "pack_units": 6,
-        "price_pack": 180.0,
-        "price_per_unit": 30.0,
-        "dataset_id": "126748"
-      },
-      {
-        "name": "Artson 80mg/480mg Tablet",
-        "manufacturer": "Johnlee Pharmaceuticals Pvt Ltd",
-        "pack_units": 6,
-        "price_pack": 182.0,
-        "price_per_unit": 30.3333,
-        "dataset_id": "20569"
-      }
-    ],
-    "reference_brand": {
-      "name": "Lumet 80 Tablet",
-      "manufacturer": "Cipla Ltd",
-      "pack_units": 6,
-      "price_pack": 156.01,
-      "price_per_unit": 26.0017,
-      "dataset_id": "121104"
-    },
-    "jan_aushadhi": {
-      "drug_code": "1222",
-      "generic_name": "Artemether 80mg and Lumefantrine 480mg Tablets",
-      "pack_units": 6,
-      "price_pack": 28.13,
-      "price_per_unit": 4.6883,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30",
-      "mrp_repo_json": 30.0
-    },
-    "cheaper_brand": {
-      "name": "Actizo 80 mg/480 mg Tablet",
-      "manufacturer": "Sun Pharmaceutical Industries Ltd",
-      "pack_units": 8,
-      "price_pack": 164.0,
-      "price_per_unit": 20.5,
-      "dataset_id": "10686"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 82.0,
-      "per_reference_pack": 127.88,
-      "per_month_estimate": 639.4
-    },
-    "use_type": "long_term",
-    "assumed_units_per_day": 1,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "actizo",
-      "actizo 80 mg/480 mg tablet",
-      "alltee",
-      "alltee 80mg/480mg tablet",
-      "artemether",
-      "artemether + lumefantrine",
-      "artson",
-      "artson 80mg/480mg tablet",
-      "leemether",
-      "leemether 80mg/480mg tablet",
-      "lumefantrine",
-      "lumerax",
-      "lumerax 80 tablet",
-      "lumet",
-      "lumet 80 tablet",
-      "milether",
-      "milether 80mg/480mg tablet",
-      "rether",
-      "rether l 80mg/480mg tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "अरटेमेथेर",
-        "लुमेफनटरिने",
-        "असटिजो",
-        "अललटी",
-        "लुमेट",
-        "लुमेरक्स",
-        "मिलेथेर",
-        "रेथेर"
-      ],
-      "bengali": [
-        "অরটেমেথের",
-        "লুমেফনটরিনে",
-        "অসটিজো",
-        "অললটী",
-        "লুমেট",
-        "লুমেরক্স",
-        "মিলেথের",
-        "রেথের"
-      ],
-      "gurmukhi": [
-        "ਅਰਟੇਮੇਥੇਰ",
-        "ਲੁਮੇਫਨਟਰਿਨੇ",
-        "ਅਸਟਿਜੋ",
-        "ਅਲਲਟੀ",
-        "ਲੁਮੇਟ",
-        "ਲੁਮੇਰਕ੍ਸ",
-        "ਮਿਲੇਥੇਰ",
-        "ਰੇਥੇਰ"
-      ],
-      "telugu": [
-        "అరటేమేథేర",
-        "లుమేఫనటరినే",
-        "అసటిజో",
-        "అలలటీ",
-        "లుమేట",
-        "లుమేరక్స",
-        "మిలేథేర",
-        "రేథేర"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [
-      "mrp_mismatch"
-    ],
-    "verified_by_human": false
-  },
-  {
-    "id": "m109",
+    "id": "m110",
     "salt_display": "Itraconazole",
     "ingredients": [
       {
@@ -19169,186 +19319,6 @@
       "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
     },
     "flags": [],
-    "verified_by_human": false
-  },
-  {
-    "id": "m110",
-    "salt_display": "Cefuroxime",
-    "ingredients": [
-      {
-        "name": "Cefuroxime",
-        "strength": "250mg"
-      }
-    ],
-    "form": "tablet",
-    "release_type": "immediate",
-    "category": "antibiotics, antifungal, and antiparasitic",
-    "brands": [
-      {
-        "name": "Cefasyn 250 Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 4,
-        "price_pack": 111.1,
-        "price_per_unit": 27.775,
-        "dataset_id": "34467"
-      },
-      {
-        "name": "Cefadur CA 250mg Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 4,
-        "price_pack": 112.68,
-        "price_per_unit": 28.17,
-        "dataset_id": "46704"
-      },
-      {
-        "name": "Omnixim 250mg Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 4,
-        "price_pack": 120.0,
-        "price_per_unit": 30.0,
-        "dataset_id": "170517"
-      },
-      {
-        "name": "Novacef 250 Tablet",
-        "manufacturer": "Cipla Ltd",
-        "pack_units": 10,
-        "price_pack": 302.5,
-        "price_per_unit": 30.25,
-        "dataset_id": "151651"
-      },
-      {
-        "name": "Covatil 250 Tablet",
-        "manufacturer": "Macleods Pharmaceuticals Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 227.0,
-        "price_per_unit": 22.7,
-        "dataset_id": "35004"
-      },
-      {
-        "name": "Oratil 250mg Tablet",
-        "manufacturer": "Macleods Pharmaceuticals Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 227.0,
-        "price_per_unit": 22.7,
-        "dataset_id": "161792"
-      },
-      {
-        "name": "Stafcure 250 Tablet",
-        "manufacturer": "Macleods Pharmaceuticals Pvt Ltd",
-        "pack_units": 10,
-        "price_pack": 227.0,
-        "price_per_unit": 22.7,
-        "dataset_id": "200120"
-      },
-      {
-        "name": "Cefactin 250mg Tablet",
-        "manufacturer": "Glenmark Pharmaceuticals Ltd",
-        "pack_units": 4,
-        "price_pack": 35.0,
-        "price_per_unit": 8.75,
-        "dataset_id": "51380"
-      }
-    ],
-    "reference_brand": {
-      "name": "Covatil 250 Tablet",
-      "manufacturer": "Macleods Pharmaceuticals Pvt Ltd",
-      "pack_units": 10,
-      "price_pack": 227.0,
-      "price_per_unit": 22.7,
-      "dataset_id": "35004"
-    },
-    "jan_aushadhi": {
-      "drug_code": "78",
-      "generic_name": "Cefuroxime Axetil Tablets IP 250 mg",
-      "pack_units": 10,
-      "price_pack": 70.31,
-      "price_per_unit": 7.031,
-      "mrp_source": "mirror",
-      "list_date": "2026-08-30",
-      "mrp_repo_json": 75.0
-    },
-    "cheaper_brand": {
-      "name": "Cef 250mg Tablet",
-      "manufacturer": "Alkem Laboratories Ltd",
-      "pack_units": 10,
-      "price_pack": 86.95,
-      "price_per_unit": 8.695,
-      "dataset_id": "36359"
-    },
-    "saving": {
-      "percent_vs_jan_aushadhi": 69.0,
-      "per_reference_pack": 156.69,
-      "per_month_estimate": null
-    },
-    "use_type": "short_course",
-    "assumed_units_per_day": null,
-    "needs_extra_care": false,
-    "care_note": null,
-    "search_terms": [
-      "cefactin",
-      "cefactin 250mg tablet",
-      "cefadur",
-      "cefadur ca 250mg tablet",
-      "cefasyn",
-      "cefasyn 250 tablet",
-      "cefuroxime",
-      "covatil",
-      "covatil 250 tablet",
-      "novacef",
-      "novacef 250 tablet",
-      "omnixim",
-      "omnixim 250mg tablet",
-      "oratil",
-      "oratil 250mg tablet",
-      "stafcure",
-      "stafcure 250 tablet"
-    ],
-    "aliases": {
-      "devanagari": [
-        "सेफुरोक्सिमे",
-        "सेफसयन",
-        "सेफडुर",
-        "ओमनिक्सिम",
-        "नोवसेफ",
-        "सोवटिल",
-        "ओरटिल"
-      ],
-      "bengali": [
-        "সেফুরোক্সিমে",
-        "সেফসযন",
-        "সেফডুর",
-        "ওমনিক্সিম",
-        "নো঵সেফ",
-        "সো঵টিল",
-        "ওরটিল"
-      ],
-      "gurmukhi": [
-        "ਸੇਫੁਰੋਕ੍ਸਿਮੇ",
-        "ਸੇਫਸਯਨ",
-        "ਸੇਫਡੁਰ",
-        "ਓਮਨਿਕ੍ਸਿਮ",
-        "ਨੋਵਸੇਫ",
-        "ਸੋਵਟਿਲ",
-        "ਓਰਟਿਲ"
-      ],
-      "telugu": [
-        "సేఫురోక్సిమే",
-        "సేఫసయన",
-        "సేఫడుర",
-        "ఓమనిక్సిమ",
-        "నోవసేఫ",
-        "సోవటిల",
-        "ఓరటిల"
-      ]
-    },
-    "sources": {
-      "brand_prices": "Indian Medicine Dataset (MIT), retrieved 2026-11-30",
-      "jan_aushadhi": "third-party mirror page, updated 30 Aug 2026; verify at janaushadhi.gov.in"
-    },
-    "flags": [
-      "mrp_mismatch",
-      "price_outlier"
-    ],
     "verified_by_human": false
   }
 ]

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B6B3A" />
+  <title>DawaVani · दवावाणी — Voice Medicine Savings</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-light.svg" id="app-favicon" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact 68px Header Banner -->
+    <header class="app-header">
+      <div class="brand-lockup" id="btn-home-logo" role="button" tabindex="0" aria-label="DawaVani Home">
+        <img src="assets/logo-light.svg" alt="DawaVani" class="brand-logo" id="header-logo" />
+        <div class="brand-text">
+          <span class="brand-name">DawaVani <span class="brand-hi">· दवावाणी</span></span>
+          <span class="brand-tag" id="hdr-tagline">Say medicine. Save monthly.</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="icon-pill" id="btn-theme" aria-label="Toggle Dark or Light Mode" title="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button type="button" class="lang-pill" id="btn-open-lang" aria-label="Change Language">
+          <span id="current-lang-label">हिन्दी</span> ▾
+        </button>
+      </div>
+    </header>
+
+    <!-- Offline / Reminder Active Banner -->
+    <div id="offline-banner" class="banner-warn hidden" role="status">
+      <span>📡 <span id="txt-offline">Offline mode — using local dataset. Prices may be old.</span></span>
+    </div>
+    <div id="active-alarm-banner" class="banner-alarm hidden" role="alert">
+      <div class="alarm-body">
+        <span class="alarm-title" id="alarm-text">⏰ Time for your medicine!</span>
+        <div class="alarm-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-alarm-done">✓ हो गया / Done</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="app-main">
+      <!-- SCREEN 1: Language Picker -->
+      <section id="screen-lang" class="screen active" aria-labelledby="lang-heading">
+        <div class="screen-intro">
+          <h1 id="lang-heading" class="h1-title">अपनी भाषा चुनें · Choose Language</h1>
+          <p class="sub-text" id="lang-sub">Tap a language to hear and speak in it.</p>
+        </div>
+        <div class="lang-grid" id="lang-buttons">
+          <button type="button" class="lang-btn" data-lang="hi">
+            <span class="lang-native">हिन्दी</span>
+            <span class="lang-meta">Hindi · <span class="badge-polished">Full</span> 🔊</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en">
+            <span class="lang-native">English (India)</span>
+            <span class="lang-meta">Indian English · <span class="badge-polished">Full</span> 🔊</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="bn">
+            <span class="lang-native">বাংলা</span>
+            <span class="lang-meta">Bengali · Auto-translated 🔊</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="pa">
+            <span class="lang-native">ਪੰਜਾਬੀ</span>
+            <span class="lang-meta">Punjabi · Auto-translated 🔊</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="te">
+            <span class="lang-native">తెలుగు</span>
+            <span class="lang-meta">Telugu · Auto-translated 🔊</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Voice Input (Home) -->
+      <section id="screen-listen" class="screen" aria-labelledby="listen-prompt">
+        <div class="listen-top-row">
+          <button type="button" class="pill-toggle" id="btn-say-english">
+            🌐 <span id="txt-say-english">Say medicine in English</span>
+          </button>
+          <button type="button" class="pill-toggle" id="btn-allergy-toggle">
+            🩺 <span id="txt-allergy-btn">Allergies</span>
+          </button>
+        </div>
+
+        <!-- Optional Allergy Quick Input -->
+        <div id="allergy-drawer" class="card-tan hidden">
+          <label for="input-allergy" class="field-label" id="lbl-allergy">Any medicine allergy? (saved in memory only)</label>
+          <div class="inline-row">
+            <input type="text" id="input-allergy" class="text-input" placeholder="e.g. Paracetamol, Sulfa, Penicillin" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-allergy">Save</button>
+          </div>
+          <div id="allergy-chips" class="chip-row"></div>
+        </div>
+
+        <div class="mic-stage">
+          <h1 id="listen-prompt" class="h1-title center">दवाई का नाम बोलें</h1>
+          <p class="sub-text center" id="listen-hint">Tap the microphone and speak clearly</p>
+
+          <button type="button" id="btn-mic" class="mic-orb" aria-label="Start Voice Input">
+            <span class="mic-ring"></span>
+            <span class="mic-icon">🎙️</span>
+            <span class="mic-label" id="txt-mic-label">Speak</span>
+          </button>
+
+          <!-- Live Waveform & Noise Meter -->
+          <div id="waveform-wrap" class="waveform-wrap hidden" aria-hidden="true">
+            <div class="wave-bars" id="wave-bars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div id="noise-warning" class="noise-warn hidden">🔊 High background noise — move closer to mic</div>
+          </div>
+
+          <!-- Recognized Transcript Bubble -->
+          <div id="transcript-box" class="transcript-bubble hidden">
+            <span class="transcript-label" id="lbl-heard">Heard:</span>
+            <strong id="transcript-text">...</strong>
+          </div>
+
+          <!-- Voice Status / Retry Error Box -->
+          <div id="voice-status" class="status-msg hidden" role="status"></div>
+        </div>
+
+        <!-- Alternative Input: Type, Spell, Quick Demo Chips -->
+        <div class="alt-input-box">
+          <div class="type-row">
+            <input type="text" id="input-manual" class="text-input" placeholder="Or type medicine name..." aria-label="Type medicine name" />
+            <button type="button" class="btn btn-primary" id="btn-manual-search">Search</button>
+          </div>
+          <div class="secondary-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-open-spell">🔤 <span id="txt-spell-btn">Spell It</span></button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-photo-mock">📷 <span id="txt-photo-btn">Prescription</span></button>
+          </div>
+          <div id="quick-demo-wrap" class="demo-chips-wrap">
+            <span class="demo-chips-label" id="lbl-try-examples">Try example:</span>
+            <div class="chip-row">
+              <button type="button" class="demo-chip" data-query="Metformin 500">Metformin 500</button>
+              <button type="button" class="demo-chip" data-query="Thyrox 100">Thyrox 100</button>
+              <button type="button" class="demo-chip" data-query="Augmentin 625">Augmentin 625</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spell-it Modal/Drawer -->
+        <div id="spell-drawer" class="card-tan hidden">
+          <p class="field-label" id="lbl-spell-help">Speak letters one by one or tap below:</p>
+          <div id="spell-chips" class="chip-row"></div>
+          <div class="inline-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-spell-mic">🎙️ Speak Letter</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-spell-back">⌫ Back</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-spell-go">Go →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Confirmation & Top-3 Disambiguation -->
+      <section id="screen-confirm" class="screen" aria-labelledby="confirm-question">
+        <div id="confirm-single-card" class="card-surface">
+          <div class="confirm-header">
+            <h1 id="confirm-question" class="h1-title">Did you say Glycomet 500?</h1>
+            <button type="button" class="icon-btn-round" id="btn-replay-confirm" aria-label="Replay question">🔊</button>
+          </div>
+          <p class="salt-preview" id="confirm-salt-sub">Metformin 500mg · Tablet (Sustained Release)</p>
+          <div class="yes-no-grid">
+            <button type="button" class="btn btn-primary btn-xl" id="btn-confirm-yes">✓ <span id="txt-yes">Yes / हाँ</span></button>
+            <button type="button" class="btn btn-accent-outline btn-xl" id="btn-confirm-no">✕ <span id="txt-no">No / नहीं</span></button>
+          </div>
+          <p class="hint-voice" id="lbl-voice-yesno">You can also say "Haan" or "Nahi"</p>
+        </div>
+
+        <div id="disambiguate-wrap" class="disambiguate-wrap hidden">
+          <h2 class="h2-title" id="lbl-pick-match">Choose the closest medicine:</h2>
+          <div id="top3-list" class="candidate-list"></div>
+          <button type="button" class="btn btn-outline btn-full" id="btn-retry-mic">🎙️ <span id="txt-try-again">Speak Again</span></button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Results & Safety Banner -->
+      <section id="screen-results" class="screen" aria-labelledby="res-salt-title">
+        <div id="allergy-alert-box" class="banner-danger hidden" role="alert"></div>
+
+        <!-- Salt & Reference Brand (Warm Tan) -->
+        <div class="card-tan">
+          <div class="res-top-meta">
+            <span class="cat-badge" id="res-category">diabetes</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-replay-result">🔊 <span id="txt-replay">Replay</span></button>
+          </div>
+          <h1 id="res-salt-title" class="h1-title">Metformin 500mg</h1>
+          <p class="salt-sub" id="res-form-sub">Tablet · Immediate Release</p>
+          <div class="price-row">
+            <div>
+              <div class="price-label" id="lbl-ref-brand">Reference Brand</div>
+              <strong id="res-ref-name">Glycomet 500 (10 tabs)</strong>
+            </div>
+            <div class="price-val" id="res-ref-price">₹45</div>
+          </div>
+          <div class="source-note" id="res-brand-source">Source: Indian Medicine Dataset (MIT)</div>
+        </div>
+
+        <!-- Jan Aushadhi Option (Soft Sage + Forest Green) -->
+        <div class="card-sage">
+          <div class="price-row">
+            <div>
+              <div class="ja-badge">Jan Aushadhi Generic</div>
+              <strong class="ja-name" id="res-ja-name">Metformin Tablets IP 500 mg</strong>
+            </div>
+            <div class="price-val-green" id="res-ja-price">₹8</div>
+          </div>
+          <div class="savings-pill" id="res-savings-pill">Save 82% · ₹220/month</div>
+          <div class="source-note" id="res-ja-source">Code #142 · Jan Aushadhi Mirror (Aug 2026)</div>
+        </div>
+
+        <!-- Cheaper Large-Mfr Brand (if available) -->
+        <div id="cheaper-brand-card" class="card-surface hidden">
+          <div class="price-row">
+            <div>
+              <div class="price-label" id="lbl-cheaper-brand">Cheaper Trusted Brand</div>
+              <strong id="res-cb-name">Brand X</strong>
+            </div>
+            <div class="price-val" id="res-cb-price">₹18</div>
+          </div>
+        </div>
+
+        <!-- Mandatory Medical Safety & Narrow-Range Banner -->
+        <div id="extra-care-box" class="banner-danger hidden" role="alert">
+          ⚠️ <span id="txt-extra-care">Narrow-range medicine: Ask your doctor or pharmacist before changing the brand.</span>
+        </div>
+        <div class="banner-safety" id="mandatory-safety-box">
+          🩺 <span id="txt-confirm-doctor">Please confirm with your doctor or pharmacist before switching.</span>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="action-grid">
+          <button type="button" class="btn btn-primary" id="btn-go-remind">⏰ <span id="txt-remind-btn">Remind Me</span></button>
+          <button type="button" class="btn btn-accent" id="btn-go-order">🛒 <span id="txt-order-btn">Order (Demo)</span></button>
+        </div>
+
+        <!-- Kendra & Pharmacy Deep Links -->
+        <div class="card-surface links-card">
+          <div class="field-label" id="lbl-where-buy">Compare &amp; Locate Pharmacies:</div>
+          <div class="chip-row" id="pharmacy-links"></div>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-full" id="btn-check-another">🔄 <span id="txt-check-another">Check Another Medicine</span></button>
+      </section>
+
+      <!-- SCREEN 5: Reminder & Demo Order -->
+      <section id="screen-action" class="screen" aria-labelledby="action-title">
+        <div id="panel-reminder" class="card-surface hidden">
+          <h1 id="action-title" class="h1-title">⏰ Set Daily Reminder</h1>
+          <p class="sub-text" id="lbl-remind-sub">Say a time like "subah 8 baje" or tap a preset:</p>
+          <div class="inline-row">
+            <input type="text" id="input-remind-time" class="text-input" placeholder="e.g. subah 8 baje / 21:00" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-remind-mic">🎙️</button>
+          </div>
+          <div class="chip-row" style="margin:10px 0;">
+            <button type="button" class="demo-chip remind-preset" data-time="08:00">🌅 8:00 AM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="13:00">☀️ 1:00 PM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="21:00">🌙 9:00 PM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="demo10s">⚡ Test in 5s</button>
+          </div>
+
+          <!-- Optional Family Voice Reminder (MediaRecorder) -->
+          <div class="family-voice-box">
+            <span class="field-label">👨‍👩‍👧 Optional: Record a family member's voice</span>
+            <div class="inline-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-rec-family">● Record Note</button>
+              <span id="family-rec-status" class="sub-text"></span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="btn-save-reminder">✓ <span id="txt-save-rem">Save Reminder</span></button>
+          <div id="saved-reminders-list" class="reminders-list"></div>
+        </div>
+
+        <div id="panel-order" class="card-sage hidden">
+          <span class="demo-stamp">DEMO ONLY · PROTOTYPE</span>
+          <h1 class="h1-title" id="order-title">Order Request Placed (Demo)</h1>
+          <p id="order-summary" class="sub-text"></p>
+          <div class="order-meta">
+            <div>🚚 <strong id="lbl-eta">Estimated Delivery:</strong> Tomorrow, 10 AM – 2 PM</div>
+            <div>💵 <strong id="lbl-cod">Payment:</strong> Cash on Delivery available</div>
+            <div>📋 <strong id="lbl-rx">Note:</strong> Licensed pharmacy verifies prescription before dispatch.</div>
+          </div>
+        </div>
+
+        <div class="action-grid" style="margin-top:12px;">
+          <button type="button" class="btn btn-outline" id="btn-back-results">← <span id="txt-back-res">Back</span></button>
+          <button type="button" class="btn btn-primary" id="btn-new-search">🔄 <span id="txt-new-search">New Medicine</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/matcher.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
