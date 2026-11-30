@@ -158,9 +158,9 @@
   }
 
   function openReminderScreen(prefillMed = "", prefillTime = "") {
-    showScreen("screen-action");
-    $("panel-reminder").classList.remove("hidden");
-    $("panel-order").classList.add("hidden");
+    if ($("reminder-modal")) {
+      $("reminder-modal").classList.remove("hidden");
+    }
     if ($("input-remind-med")) {
       $("input-remind-med").value = prefillMed || (state.selectedMedicine ? state.selectedMedicine.salt_display : "");
     }
@@ -991,7 +991,6 @@
       if (!state.selectedMedicine) return;
       const ord = global.DawaOrders.placeOrder(state.selectedMedicine);
       showScreen("screen-action");
-      $("panel-reminder").classList.add("hidden");
       $("panel-order").classList.remove("hidden");
       $("order-summary").textContent = `${ord.orderId} · ${ord.medicineName} (${ord.packUnits}'s) — ₹${ord.pricePack}`;
     };
@@ -1081,6 +1080,22 @@
           $("sos-profile-status").textContent = "SOS emergency profile saved.";
         }
       };
+    }
+    if ($("btn-close-reminder")) {
+      $("btn-close-reminder").onclick = () => $("reminder-modal").classList.add("hidden");
+    }
+    // Tap outside blurred backdrop to dismiss popups (Settings, Reminder List, SOS)
+    ["settings-drawer", "reminder-modal"].forEach((id) => {
+      if ($(id)) {
+        $(id).addEventListener("click", (e) => {
+          if (e.target === $(id)) $(id).classList.add("hidden");
+        });
+      }
+    });
+    if ($("sos-modal")) {
+      $("sos-modal").addEventListener("click", (e) => {
+        if (e.target === $("sos-modal")) closeSosModal();
+      });
     }
     $("btn-close-settings").onclick = () => $("settings-drawer").classList.add("hidden");
 

@@ -45,44 +45,81 @@
       </button>
     </nav>
 
-    <!-- Settings Drawer (Language, Theme & System Status) -->
-    <div id="settings-drawer" class="settings-drawer hidden" role="dialog" aria-label="Settings">
-      <div class="settings-head">
-        <strong><span data-icon="settings"></span> Settings</strong>
-        <button type="button" class="icon-pill-dark" id="btn-close-settings" aria-label="Close"><span data-icon="close"></span></button>
-      </div>
+    <!-- Settings Popup (Material 3 Bottom Sheet on Mobile / Dialog on Desktop) -->
+    <div id="settings-drawer" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="settings-head">
+          <strong><span data-icon="settings"></span> Settings</strong>
+          <button type="button" class="icon-pill-dark" id="btn-close-settings" aria-label="Close"><span data-icon="close"></span></button>
+        </div>
 
-      <div class="settings-section">
-        <span class="field-label">Language · भाषा</span>
-        <div class="chip-row" id="settings-lang-row">
-          <button type="button" class="demo-chip settings-lang-btn" data-lang="hi">हिन्दी</button>
-          <button type="button" class="demo-chip settings-lang-btn" data-lang="en">English</button>
-          <button type="button" class="demo-chip settings-lang-btn" data-lang="mr">मराठी</button>
+        <div class="settings-section">
+          <span class="field-label">Language · भाषा</span>
+          <div class="chip-row" id="settings-lang-row">
+            <button type="button" class="demo-chip settings-lang-btn" data-lang="hi">हिन्दी</button>
+            <button type="button" class="demo-chip settings-lang-btn" data-lang="en">English</button>
+            <button type="button" class="demo-chip settings-lang-btn" data-lang="mr">मराठी</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <span class="field-label">Theme · थीम</span>
+          <button type="button" class="btn btn-outline btn-sm settings-theme-btn" id="btn-theme">
+            <span id="theme-icon" data-icon="sun"></span>
+            <span id="txt-theme-label">Switch to Light Mode</span>
+          </button>
+        </div>
+
+        <div class="settings-section">
+          <span class="field-label">Emergency SOS Profile · आपातकालीन संपर्क</span>
+          <input type="text" id="input-sos-name" class="text-input" placeholder="Family contact name (e.g. Son / Beta)" />
+          <input type="tel" id="input-sos-phone" class="text-input" placeholder="Family phone (e.g. +919876543210)" />
+          <div class="inline-row">
+            <input type="text" id="input-sos-blood" class="text-input" placeholder="Blood group (e.g. O+)" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-sos-profile">Save</button>
+          </div>
+          <div id="sos-profile-status" class="sub-text"></div>
+        </div>
+
+        <div class="settings-section">
+          <span class="field-label">Voice &amp; AI Status</span>
+          <div id="key-status-msg" class="sub-text"></div>
         </div>
       </div>
+    </div>
 
-      <div class="settings-section">
-        <span class="field-label">Theme · थीम</span>
-        <button type="button" class="btn btn-outline btn-sm settings-theme-btn" id="btn-theme">
-          <span id="theme-icon" data-icon="sun"></span>
-          <span id="txt-theme-label">Switch to Light Mode</span>
-        </button>
-      </div>
-
-      <div class="settings-section">
-        <span class="field-label">Emergency SOS Profile · आपातकालीन संपर्क</span>
-        <input type="text" id="input-sos-name" class="text-input" placeholder="Family contact name (e.g. Son / Beta)" />
-        <input type="tel" id="input-sos-phone" class="text-input" placeholder="Family phone (e.g. +919876543210)" />
-        <div class="inline-row">
-          <input type="text" id="input-sos-blood" class="text-input" placeholder="Blood group (e.g. O+)" />
-          <button type="button" class="btn btn-primary btn-sm" id="btn-save-sos-profile">Save</button>
+    <!-- Reminder Popup (Material 3 Bottom Sheet on Mobile / Dialog on Desktop) -->
+    <div id="reminder-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Reminders">
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="settings-head">
+          <strong id="action-title"><span data-icon="clock"></span> Medicine Reminders</strong>
+          <button type="button" class="icon-pill-dark" id="btn-close-reminder" aria-label="Close"><span data-icon="close"></span></button>
         </div>
-        <div id="sos-profile-status" class="sub-text"></div>
-      </div>
-
-      <div class="settings-section">
-        <span class="field-label">Voice &amp; AI Status</span>
-        <div id="key-status-msg" class="sub-text"></div>
+        <div id="panel-reminder" class="reminder-popup-body">
+          <p class="sub-text" id="lbl-remind-sub">Say a time like "subah 8 baje" or tap a preset:</p>
+          <input type="text" id="input-remind-med" class="text-input" placeholder="Medicine name (e.g. Metformin 500)" />
+          <div class="inline-row">
+            <input type="text" id="input-remind-time" class="text-input" placeholder="e.g. subah 8 baje / 21:00" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-remind-mic" aria-label="Speak reminder time"><span data-icon="mic"></span></button>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="demo-chip remind-preset" data-time="08:00">8:00 AM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="13:00">1:00 PM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="21:00">9:00 PM</button>
+            <button type="button" class="demo-chip remind-preset" data-time="demo10s">Test in 5s</button>
+          </div>
+          <div class="family-voice-box">
+            <span class="field-label"><span data-icon="family"></span> Optional: Record a family member's voice</span>
+            <div class="inline-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-rec-family">Record Note</button>
+              <span id="family-rec-status" class="sub-text"></span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="btn-save-reminder"><span data-icon="check"></span> <span id="txt-save-rem">Save Reminder</span></button>
+          <div id="saved-reminders-list" class="reminders-list"></div>
+        </div>
       </div>
     </div>
 
@@ -389,36 +426,8 @@
         <button type="button" class="btn btn-outline btn-full" id="btn-check-another"><span data-icon="refresh"></span> <span id="txt-check-another">Check Another Medicine</span></button>
       </section>
 
-      <!-- SCREEN 5: Reminder & Demo Order -->
-      <section id="screen-action" class="screen" aria-labelledby="action-title">
-        <div id="panel-reminder" class="card-surface hidden">
-          <h1 id="action-title" class="h1-title"><span data-icon="clock"></span> Set Daily Reminder</h1>
-          <p class="sub-text" id="lbl-remind-sub">Say a time like "subah 8 baje" or tap a preset:</p>
-          <input type="text" id="input-remind-med" class="text-input" placeholder="Medicine name (e.g. Metformin 500)" style="margin-bottom:8px;" />
-          <div class="inline-row">
-            <input type="text" id="input-remind-time" class="text-input" placeholder="e.g. subah 8 baje / 21:00" />
-            <button type="button" class="btn btn-primary btn-sm" id="btn-remind-mic" aria-label="Speak reminder time"><span data-icon="mic"></span></button>
-          </div>
-          <div class="chip-row" style="margin:10px 0;">
-            <button type="button" class="demo-chip remind-preset" data-time="08:00">8:00 AM</button>
-            <button type="button" class="demo-chip remind-preset" data-time="13:00">1:00 PM</button>
-            <button type="button" class="demo-chip remind-preset" data-time="21:00">9:00 PM</button>
-            <button type="button" class="demo-chip remind-preset" data-time="demo10s">Test in 5s</button>
-          </div>
-
-          <!-- Optional Family Voice Reminder (MediaRecorder) -->
-          <div class="family-voice-box">
-            <span class="field-label"><span data-icon="family"></span> Optional: Record a family member's voice</span>
-            <div class="inline-row">
-              <button type="button" class="btn btn-outline btn-sm" id="btn-rec-family">Record Note</button>
-              <span id="family-rec-status" class="sub-text"></span>
-            </div>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-full" id="btn-save-reminder"><span data-icon="check"></span> <span id="txt-save-rem">Save Reminder</span></button>
-          <div id="saved-reminders-list" class="reminders-list"></div>
-        </div>
-
+      <!-- SCREEN 5: Demo Order -->
+      <section id="screen-action" class="screen" aria-labelledby="order-title">
         <div id="panel-order" class="card-sage hidden">
           <span class="demo-stamp">DEMO ONLY · PROTOTYPE</span>
           <h1 class="h1-title" id="order-title">Order Request Placed (Demo)</h1>
