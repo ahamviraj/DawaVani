@@ -1,0 +1,24 @@
+{
+  "name": "DawaVani — Voice Medicine Savings",
+  "short_name": "DawaVani",
+  "description": "Say the medicine. Hear the cheaper same-salt option. Save.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F2",
+  "theme_color": "#1B6B3A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/logo-light.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
