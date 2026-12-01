@@ -1,4 +1,5 @@
 .env
+cloudflare-worker/.wrangler/
 .DS_Store
 Thumbs.db
 __pycache__/
