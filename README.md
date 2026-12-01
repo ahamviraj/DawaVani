@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo-dark.svg" alt="DawaVani Logo" width="84" height="84" />
+<img src="docs/assets/banner-dark.png" alt="DawaVani Banner" width="760" />
 
 # DawaVani · दवावाणी
 
@@ -9,7 +9,7 @@
 *A voice-first Indian medicine price-comparison, health advisor, smart reminder & emergency SOS companion — built for everyday families, seniors, and regional-language speakers.*
 
 [![Scaler × Wispr Flow Hackathon](https://img.shields.io/badge/Hackathon-Scaler%20%C3%97%20Wispr%20Flow-10B981?style=for-the-badge)](https://github.com/zyron-astra/DawaVani)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=for-the-badge&logo=github)](https://ahamviraj.github.io/DawaVani/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=for-the-badge&logo=github)](https://zyron-astra.github.io/DawaVani/)
 [![Video Demo](https://img.shields.io/badge/Video%20Demo-YouTube-EF4444?style=for-the-badge&logo=youtube)](https://youtu.be/ZKkYkhK6Sys)
 [![Team ZYRON ASTRA](https://img.shields.io/badge/Team-ZYRON%20ASTRA-0F172A?style=for-the-badge&logo=github)](https://github.com/zyron-astra)
 
@@ -17,9 +17,10 @@
 ![Gemini API](https://img.shields.io/badge/Gemini-v1%2Finteractions%20%2B%20Search%20Grounding-4285F4?style=flat-square&logo=google)
 ![ElevenLabs](https://img.shields.io/badge/ElevenLabs-Pre--Recorded%20%2B%20Live%20Fallback-111827?style=flat-square)
 ![Sarvam AI](https://img.shields.io/badge/Sarvam%20AI-bulbul%3Av3%20Streaming%20TTS-F59E0B?style=flat-square)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-Encrypted%20API%20Proxy-F38020?style=flat-square&logo=cloudflare)
 ![Docker](https://img.shields.io/badge/Docker-Ready%20(nginx%3Aalpine)-2496ED?style=flat-square&logo=docker)
 
-[Live Demo](https://ahamviraj.github.io/DawaVani/) • [Video Demo](https://youtu.be/ZKkYkhK6Sys) • [Architecture](#-architecture--dual-voice-pipeline) • [Judge Cheat-Sheet](#-try-these-voice-commands-judge-demo-cheat-sheet) • [UI Showcase](#-ui-showcase) • [Quick Start](#-quick-start-docker--local) • [Team](#-team--zyron-astra)
+[Live Demo](https://zyron-astra.github.io/DawaVani/) • [Video Demo](https://youtu.be/ZKkYkhK6Sys) • [API Security](#-zero-leak-api-security-cloudflare-worker-proxy) • [Architecture](#-architecture--dual-voice-pipeline) • [Judge Cheat-Sheet](#-try-these-voice-commands-judge-demo-cheat-sheet) • [UI Showcase](#-ui-showcase) • [Team](#-team--zyron-astra)
 
 </div>
 
@@ -47,6 +48,18 @@ Millions of Indian families overpay **50%–85%** for branded prescriptions simp
 
 ---
 
+## Zero-Leak API Security (Cloudflare Worker Proxy)
+
+Static sites on GitHub Pages cannot safely embed raw API keys in client-side JavaScript (public keys get scraped and auto-revoked). To make the live GitHub Pages demo work out of the box for judges while keeping all keys **100% hidden**:
+
+- **Encrypted Cloudflare Secrets:** `GEMINI_API_KEY`, `SARVAM_API_KEY`, and `ELEVENLABS_API_KEY` are stored as encrypted secrets inside Cloudflare Workers (`wrangler secret put`), never in Git.
+- **CORS-Locked Serverless Proxy (`cloudflare-worker/src/index.js`):** Exposes `/api/gemini`, `/api/sarvam/chat`, `/api/sarvam/tts`, and `/api/elevenlabs/tts`, restricted via CORS to `https://zyron-astra.github.io`, `https://ahamviraj.github.io`, and `localhost`.
+- **Dual-Mode Frontend (`env-config.js`):**
+  - **GitHub Pages (Live Demo):** Routes automatically through `API_PROXY_URL` (`https://dawavani-api-proxy.testtube596.workers.dev`).
+  - **Local Docker (`docker-entrypoint-env.sh`):** Injects keys directly from `.env` at container startup.
+
+---
+
 ## Architecture & Dual-Voice Pipeline
 
 ```mermaid
@@ -54,14 +67,15 @@ flowchart TD
     U["User Voice / Text / Photo"] --> M{"Deterministic Matcher<br/>110 Medicines (0ms, 0 API)"}
     M -->|"Confidence >= 0.88"| R["Results Screen + Savings Card"]
     M -->|"Reminder / SOS Trigger"| ACT["Reminder List (Snooze + BGM)<br/>or Emergency SOS (108/112 + GPS)"]
-    M -->|"Low Confidence / Question"| G["Gemini v1/interactions<br/>gemini-3.5-flash-lite (store: false)"]
+    M -->|"Low Confidence / Question"| CF["Cloudflare Worker Proxy<br/>(Encrypted Secrets, CORS-Locked)"]
+    CF --> G["Gemini v1/interactions<br/>gemini-3.5-flash-lite (store: false)"]
     G -->|"find_medicine / OCR"| R
     G -->|"health_question"| ADV["Health Advisor Chat"]
 
-    R -->|"Find Medicine Tab"| EL["ElevenLabs Clips (hi/en/mr)<br/>-> Live ElevenLabs -> Sarvam Backup"]
+    R -->|"Find Medicine Tab"| EL["ElevenLabs Clips (hi/en/mr)<br/>-> Live ElevenLabs (via Proxy) -> Sarvam"]
     EL -->|"onended"| SAF["Auto-Play safety.mp3"]
     R -->|"City + State (IndexedDB)"| GS["Gemini Google Search Grounding<br/>+ Google Search & Maps Links"]
-    ADV -->|"Sentence-Chunked Pipeline"| SAR["Sarvam AI bulbul:v3 (priya, pace 1.15)<br/>with '...' Loading Indicator"]
+    ADV -->|"Sentence-Chunked Pipeline"| SAR["Sarvam AI bulbul:v3 (priya, pace 1.15)<br/>via Proxy with '...' Loading Dots"]
 ```
 
 ### User Journey
@@ -166,6 +180,9 @@ DawaVani/
 ├── Dockerfile                  # nginx:alpine + runtime env injection
 ├── docker-compose.yml          # Exposes port 3000 with .env passthrough
 ├── docker-entrypoint-env.sh    # Writes docs/js/env-config.js at startup
+├── cloudflare-worker/          # Serverless API proxy (encrypted secrets)
+│   ├── wrangler.toml           # Cloudflare Worker config
+│   └── src/index.js            # CORS-locked Gemini, Sarvam & ElevenLabs proxy
 ├── scripts/
 │   ├── generate_audio.py       # Batch TTS generator for static clips
 │   └── sync_audio_index.py     # Rebuilds docs/audio/index.json manifest
