@@ -2,12 +2,22 @@
 (function (global) {
   const KEY_STORAGE = "dawavani_sarvam_key";
 
-  function getApiKey() {
+  function getProxyUrl() {
+    return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.API_PROXY_URL) || "").trim().replace(/\/+$/, "");
+  }
+
+  function getDirectKey() {
     try {
       const local = (localStorage.getItem(KEY_STORAGE) || "").trim();
       if (local) return local;
     } catch {}
     return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.SARVAM_API_KEY) || "").trim();
+  }
+
+  function getApiKey() {
+    const direct = getDirectKey();
+    if (direct) return direct;
+    return getProxyUrl() ? "__PROXY__" : "";
   }
 
   function setApiKey(key) {
@@ -97,8 +107,9 @@
    * otherwise return safe offline response.
    */
   async function chat(history, userText, langKey, activeMedicine, dataset) {
-    const apiKey = getApiKey();
-    if (!apiKey) {
+    const directKey = getDirectKey();
+    const proxyUrl = getProxyUrl();
+    if (!directKey && !proxyUrl) {
       return {
         reply: offlineSafeFallback(userText, langKey, activeMedicine, dataset),
         mode: "offline_no_key",
@@ -113,15 +124,15 @@
 
     const modelsToTry = ["sarvam-m", "sarvam-105b"];
     let lastErr = null;
+    const chatUrl = directKey ? "https://api.sarvam.ai/v1/chat/completions" : `${proxyUrl}/api/sarvam/chat`;
+    const headers = { "Content-Type": "application/json" };
+    if (directKey) headers["api-subscription-key"] = directKey;
 
     for (const model of modelsToTry) {
       try {
-        const resp = await fetch("https://api.sarvam.ai/v1/chat/completions", {
+        const resp = await fetch(chatUrl, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "api-subscription-key": apiKey,
-          },
+          headers,
           body: JSON.stringify({
             model,
             messages,
@@ -155,15 +166,16 @@
    * Returns an Audio object URL or null on error.
    */
   async function synthesizeSpeech(text, langCode, pace = 0.95) {
-    const apiKey = getApiKey();
-    if (!apiKey || !text) return null;
+    const directKey = getDirectKey();
+    const proxyUrl = getProxyUrl();
+    if ((!directKey && !proxyUrl) || !text) return null;
     try {
-      const resp = await fetch("https://api.sarvam.ai/text-to-speech", {
+      const ttsUrl = directKey ? "https://api.sarvam.ai/text-to-speech" : `${proxyUrl}/api/sarvam/tts`;
+      const headers = { "Content-Type": "application/json" };
+      if (directKey) headers["api-subscription-key"] = directKey;
+      const resp = await fetch(ttsUrl, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "api-subscription-key": apiKey,
-        },
+        headers,
         body: JSON.stringify({
           inputs: [text.slice(0, 480)],
           target_language_code: langCode === "pa-Guru-IN" ? "pa-IN" : langCode,

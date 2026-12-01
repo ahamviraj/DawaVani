@@ -7,12 +7,22 @@
   const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-4-argon", "gemini-4-hydrogen"];
   const sessionCache = new Map();
 
-  function getApiKey() {
+  function getProxyUrl() {
+    return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.API_PROXY_URL) || "").trim().replace(/\/+$/, "");
+  }
+
+  function getDirectKey() {
     try {
       const local = (localStorage.getItem(KEY_STORAGE) || "").trim();
       if (local) return local;
     } catch {}
     return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.GEMINI_API_KEY) || "").trim();
+  }
+
+  function getApiKey() {
+    const direct = getDirectKey();
+    if (direct) return direct;
+    return getProxyUrl() ? "__PROXY__" : "";
   }
 
   function setApiKey(key) {
@@ -45,8 +55,9 @@
   }
 
   async function createInteraction({ model = MODEL_FAST, systemInstruction, input, responseFormat, tools }) {
-    const apiKey = getApiKey();
-    if (!apiKey) throw new Error("NO_GEMINI_KEY");
+    const directKey = getDirectKey();
+    const proxyUrl = getProxyUrl();
+    if (!directKey && !proxyUrl) throw new Error("NO_GEMINI_KEY");
 
     const candidates = [model, ...FALLBACK_MODELS.filter((m) => m !== model)];
     let lastErr = null;
@@ -61,12 +72,13 @@
       if (responseFormat) body.response_format = responseFormat;
       if (tools) body.tools = tools;
 
-      const resp = await fetch(ENDPOINT, {
+      const targetUrl = directKey ? ENDPOINT : `${proxyUrl}/api/gemini`;
+      const headers = { "Content-Type": "application/json" };
+      if (directKey) headers["x-goog-api-key"] = directKey;
+
+      const resp = await fetch(targetUrl, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
+        headers,
         body: JSON.stringify(body),
       });
 

@@ -14,12 +14,22 @@
 
   let apiBlocked = false;
 
-  function getApiKey() {
+  function getProxyUrl() {
+    return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.API_PROXY_URL) || "").trim().replace(/\/+$/, "");
+  }
+
+  function getDirectKey() {
     try {
       const local = (localStorage.getItem(KEY_STORAGE) || "").trim();
       if (local) return local;
     } catch {}
     return ((global.__DAWAVANI_ENV__ && global.__DAWAVANI_ENV__.ELEVENLABS_API_KEY) || "").trim();
+  }
+
+  function getApiKey() {
+    const direct = getDirectKey();
+    if (direct) return direct;
+    return getProxyUrl() ? "__PROXY__" : "";
   }
 
   function setApiKey(key) {
@@ -41,8 +51,9 @@
    * Returns a Blob URL (audio/mpeg) or null on error.
    */
   async function synthesizeSpeech(text, langCode) {
-    const apiKey = getApiKey();
-    if (!apiKey || !text || apiBlocked) return null;
+    const directKey = getDirectKey();
+    const proxyUrl = getProxyUrl();
+    if ((!directKey && !proxyUrl) || !text || apiBlocked) return null;
 
     const voiceId = getVoiceId(langCode);
     const shortLang = (langCode || "hi-IN").split("-")[0].toLowerCase();
@@ -50,24 +61,32 @@
 
     for (const modelId of models) {
       try {
-        const resp = await fetch(
-          `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "xi-api-key": apiKey,
-            },
-            body: JSON.stringify({
-              text: text.slice(0, 500),
-              model_id: modelId,
-              voice_settings: {
-                stability: 0.55,
-                similarity_boost: 0.75,
-              },
-            }),
-          }
-        );
+        const resp = directKey
+          ? await fetch(
+              `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "xi-api-key": directKey,
+                },
+                body: JSON.stringify({
+                  text: text.slice(0, 500),
+                  model_id: modelId,
+                  voice_settings: { stability: 0.55, similarity_boost: 0.75 },
+                }),
+              }
+            )
+          : await fetch(`${proxyUrl}/api/elevenlabs/tts`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                voiceId,
+                text: text.slice(0, 500),
+                model_id: modelId,
+                voice_settings: { stability: 0.55, similarity_boost: 0.75 },
+              }),
+            });
         if (resp.status === 401 || resp.status === 402 || resp.status === 429) {
           // Quota/plan limit reached — disable live ElevenLabs for this session to avoid repeated console errors
           apiBlocked = true;
