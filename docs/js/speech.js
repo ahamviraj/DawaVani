@@ -8,6 +8,7 @@
   let activeAudio = null;
   let activeUtterance = null;
   let activeRecognition = null;
+  let pendingPlayResolve = null;
   let audioManifest = {};
   let manifestLoaded = false;
   let speakSeq = 0; // monotonic token to cancel stale async speaks
@@ -39,6 +40,11 @@
   function stopSpeaking() {
     speakSeq += 1;
     activeUtterance = null;
+    if (pendingPlayResolve) {
+      const r = pendingPlayResolve;
+      pendingPlayResolve = null;
+      r();
+    }
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -100,16 +106,42 @@
 
   /* ─── Provider-aware speak ─── */
 
+  function cleanForSpeech(text) {
+    return (text || "")
+      .replace(/[*_`#]+/g, "")
+      .replace(/^\s*[-•]\s+/gm, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   /**
-   * Split text into sentence chunks on full stops (।, ., ?, !) for pipelined TTS.
+   * Split text into sentence chunks on full stops (।, ., ?, !) for pipelined TTS,
+   * also wrapping any chunk > 400 chars so Sarvam's 480-char limit never truncates.
    */
   function splitSentences(text) {
-    const parts = (text || "")
+    const cleaned = cleanForSpeech(text);
+    const rawParts = cleaned
       .replace(/([।.!?]+)\s+/g, "$1\n")
       .split("\n")
       .map((s) => s.trim())
       .filter(Boolean);
-    return parts.length ? parts : [(text || "").trim()].filter(Boolean);
+    const out = [];
+    for (const part of rawParts) {
+      if (part.length <= 400) {
+        out.push(part);
+      } else {
+        let rest = part;
+        while (rest.length > 400) {
+          let cut = rest.lastIndexOf(",", 400);
+          if (cut < 120) cut = rest.lastIndexOf(" ", 400);
+          if (cut < 120) cut = 400;
+          out.push(rest.slice(0, cut + 1).trim());
+          rest = rest.slice(cut + 1).trim();
+        }
+        if (rest) out.push(rest);
+      }
+    }
+    return out.length ? out : [cleaned].filter(Boolean);
   }
 
   /**
@@ -120,7 +152,7 @@
   async function speak(text, langCode, audioKey, tab, onEnded, hooks = {}) {
     stopSpeaking();
     const mySeq = speakSeq;
-    const cleanText = (text || "").trim();
+    const cleanText = cleanForSpeech(text);
     if (!cleanText && !audioKey) {
       if (onEnded) onEnded();
       return;
@@ -188,7 +220,12 @@
 
           if (i === 0) hooks.onPlaybackStart?.();
           await new Promise((resolve) => {
-            playUrl(uri, resolve, resolve, mySeq);
+            pendingPlayResolve = resolve;
+            const done = () => {
+              if (pendingPlayResolve === resolve) pendingPlayResolve = null;
+              resolve();
+            };
+            playUrl(uri, done, done, mySeq);
           });
           if (mySeq !== speakSeq) return;
           currentPromise = nextPromise;
